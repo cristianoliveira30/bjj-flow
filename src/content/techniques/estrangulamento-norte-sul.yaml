@@ -1,0 +1,15 @@
+nome: { pt: Estrangulamento norte-sul, en: North-south choke }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [North-south choke, Norte-sul]
+finalizacao: { tipo: estrangulamento, alvo: pescoco }
+transicoes:
+  - id: estrangulamento-norte-sul
+    de: norte-sul/cima
+    para: null
+passos:
+  - texto: { pt: "Encaixe o braço em volta do pescoço dele, prendendo o pescoço entre o seu bíceps e a lateral do seu tronco", en: "Wrap your arm around their neck, trapping it between your biceps and the side of your torso" }
+  - texto: { pt: "Feche a pegada: palma com palma ou segurando o próprio punho", en: "Close the grip: palm-to-palm or grabbing your own wrist" }
+  - texto: { pt: "Abaixe o quadril, abra as pernas e gire levemente em direção aos pés dele", en: "Drop your hips, sprawl your legs and turn slightly toward their feet" }
+    erro: { pt: "Apertar só com o braço, sem usar o peso do tronco", en: "Squeezing with your arm only, without your torso's weight" }
+    detalhe: { pt: "O estrangulamento vem da pressão do seu lado do tronco contra o pescoço", en: "The choke comes from the side of your torso pressing into the neck" }

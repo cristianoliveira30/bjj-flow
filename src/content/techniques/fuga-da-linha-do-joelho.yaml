@@ -1,0 +1,20 @@
+nome: { pt: Limpar a linha do joelho, en: Clearing the knee line }
+tipo: fuga
+faixa_minima: branca
+apelidos: [Knee line escape, Fuga de entrelaçamento, Boot escape]
+transicoes:
+  - id: fuga-do-ashi-garami
+    de: ashi-garami/defensor
+    para: guarda-aberta/cima
+  - id: fuga-do-saddle
+    de: saddle/defensor
+    para: guarda-aberta/cima
+  - id: fuga-da-single-leg-x
+    de: single-leg-x/cima
+    para: guarda-aberta/cima
+passos:
+  - texto: { pt: "Antes de tudo, esconda o calcanhar e lute com as mãos para tirar as pegadas dele do seu pé", en: "First hide your heel and hand-fight to strip their grips from your foot" }
+  - texto: { pt: "Tire o seu joelho de entre as pernas dele, passando da linha do quadril dele", en: "Pull your knee out from between their legs, past the line of their hips" }
+    erro: { pt: "Girar o corpo com o joelho ainda preso: é assim que o joelho se machuca", en: "Spinning while your knee is still trapped: that's how knees get hurt" }
+  - texto: { pt: "Empurre a perna de cima dele para baixo e puxe a sua perna para fora", en: "Push their top leg down and pull your leg out" }
+  - texto: { pt: "Fique por cima, de frente para as pernas dele, e comece a passagem", en: "Come up on top facing their legs and start passing" }

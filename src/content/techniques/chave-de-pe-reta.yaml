@@ -1,0 +1,23 @@
+nome: { pt: Chave de pé reta, en: Straight ankle lock }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Botinha, Chave de pé, Straight foot lock, Straight ankle lock]
+finalizacao: { tipo: chave, alvo: tornozelo }
+transicoes:
+  - id: chave-de-pe-do-ashi-garami
+    de: ashi-garami/atacante
+    para: null
+  - id: chave-de-pe-da-single-leg-x
+    de: single-leg-x/baixo
+    para: null
+  - id: chave-de-pe-da-50-50
+    de: 50-50/neutro
+    para: null
+passos:
+  - texto: { pt: "Prenda o pé dele sob a sua axila, com os dedos dele apontando para trás", en: "Trap their foot under your armpit, toes pointing behind you" }
+  - texto: { pt: "Passe o antebraço por baixo do tendão de Aquiles, com o osso do punho contra o tendão", en: "Slide your forearm under their Achilles tendon, the bony edge of your wrist against it" }
+    erro: { pt: "Lâmina na panturrilha em vez do tendão: não há chave", en: "Forearm on the calf instead of the tendon: there's no lock" }
+  - texto: { pt: "Feche a pegada (figura 4 ou palma com palma) e aperte os joelhos em volta da perna dele", en: "Lock your grip (figure four or palm-to-palm) and squeeze your knees around their leg" }
+  - texto: { pt: "Arqueie as costas, levando o quadril para frente, devagar", en: "Arch your back, driving your hips forward, slowly" }
+    detalhe: { pt: "IBJJF: girar o corpo para o lado do pé que não está sendo atacado é ilegal abaixo da faixa marrom", en: "IBJJF: turning toward the foot that is not being attacked is illegal below brown belt" }
+encadeia: [mata-leao-no-pe]

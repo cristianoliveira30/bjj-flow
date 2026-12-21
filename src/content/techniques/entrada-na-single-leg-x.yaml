@@ -1,0 +1,19 @@
+nome: { pt: Entrada na single leg X, en: Single leg X entry }
+tipo: transicao
+faixa_minima: branca
+apelidos: [Entrada na SLX, Entrada no ashi garami]
+transicoes:
+  - id: entrada-na-single-leg-x-da-borboleta
+    de: borboleta/baixo
+    para: single-leg-x/baixo
+    exige: [gancho-borboleta]
+  - id: entrada-na-single-leg-x-da-guarda-x
+    de: guarda-x/baixo
+    para: single-leg-x/baixo
+passos:
+  - texto: { pt: "Levante uma perna dele com o gancho para tirar o peso dela", en: "Lift one of their legs with your hook to take the weight off it" }
+  - texto: { pt: "Abrace essa perna e prenda o pé dele junto ao seu quadril", en: "Hug that leg and trap their foot against your hip" }
+  - texto: { pt: "Passe a perna de dentro por trás do joelho dele e coloque o pé de fora no quadril dele", en: "Wrap your inside leg behind their knee and put your outside foot on their hip" }
+    erro: { pt: "Deixar o joelho dele livre: ele se ajoelha e passa por cima", en: "Leaving their knee free: they kneel down and pass over you" }
+  - texto: { pt: "Com a perna isolada, escolha entre raspar ou atacar o pé", en: "With the leg isolated, choose between sweeping or attacking the foot" }
+encadeia: [raspagem-da-single-leg-x, chave-de-pe-reta]

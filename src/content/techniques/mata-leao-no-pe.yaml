@@ -1,0 +1,21 @@
+nome: { pt: Mata-leão no pé, en: Toe hold }
+tipo: finalizacao
+faixa_minima: marrom
+apelidos: [Toe hold, Kimura no pé]
+finalizacao: { tipo: chave, alvo: tornozelo }
+transicoes:
+  - id: mata-leao-no-pe-do-ashi-garami
+    de: ashi-garami/atacante
+    para: null
+  - id: mata-leao-no-pe-da-50-50
+    de: 50-50/neutro
+    para: null
+  - id: mata-leao-no-pe-da-meia-guarda
+    de: meia-guarda/cima
+    para: null
+passos:
+  - texto: { pt: "Segure a parte de fora do pé dele, perto dos dedos", en: "Grab the outside edge of their foot near the toes" }
+  - texto: { pt: "Passe o outro braço por trás do tornozelo dele e segure o seu próprio punho (figura 4, como na kimura)", en: "Thread your other arm behind their ankle and grab your own wrist (figure four, like a kimura)" }
+  - texto: { pt: "Controle o joelho dele para ele não rolar e aliviar a pressão", en: "Control their knee so they can't roll to relieve the pressure" }
+  - texto: { pt: "Torça o pé para dentro, levando os dedos em direção ao bumbum dele, devagar", en: "Twist the foot inward, toes toward their glutes, slowly" }
+    detalhe: { pt: "IBJJF: permitida a partir da faixa marrom; torcer o pé para fora só é permitido sem kimono, para marrom e preta adulto", en: "IBJJF: legal from brown belt; twisting the foot outward is only allowed in no-gi for adult brown and black belts" }

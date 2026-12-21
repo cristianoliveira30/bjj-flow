@@ -1,0 +1,22 @@
+nome: { pt: Raspagem velha escola, en: Old school sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Old school]
+transicoes:
+  - id: raspagem-velha-escola
+    de: meia-guarda/baixo
+    para: meia-guarda/cima
+    pontos: 2
+    exige: [underhook]
+  - id: raspagem-velha-escola-do-lockdown
+    de: lockdown/baixo
+    para: meia-guarda/cima
+    pontos: 2
+    exige: [trava-lockdown, underhook]
+passos:
+  - texto: { pt: "Pegue o underhook e fique de lado, com o ombro por baixo da axila dele", en: "Get the underhook and come up on your side, shoulder under their armpit" }
+    erro: { pt: "Ficar de costas no chão: ele pega o cross-face e amassa você", en: "Staying flat on your back: they get the cross-face and flatten you" }
+  - texto: { pt: "Segure o tornozelo (ou a calça) da perna dele que está presa entre as suas", en: "Grab the ankle (or pants) of the leg trapped between yours" }
+  - texto: { pt: "Puxe o tornozelo e empurre com o ombro para o lado da perna presa", en: "Pull the ankle and drive with your shoulder toward the trapped leg's side" }
+    detalhe: { pt: "Ele não consegue dar o passo para se apoiar, porque a perna está presa", en: "They can't step out to post because that leg is trapped" }
+  - texto: { pt: "Suba por cima e estabilize", en: "Come up on top and stabilize" }

@@ -1,0 +1,24 @@
+nome: { pt: O-soto-gari, en: Osoto gari }
+tipo: queda
+faixa_minima: branca
+apelidos: [Osoto gari, Major outer reap, Grande ceifada externa]
+transicoes:
+  - id: osoto-gari-kimono
+    modalidade: kimono
+    de: em-pe/neutro
+    para: 100kg/cima
+    pontos: 2
+    exige: [pegada-gola, pegada-manga]
+  - id: osoto-gari-sem-kimono
+    modalidade: sem-kimono
+    de: em-pe/neutro
+    para: 100kg/cima
+    pontos: 2
+    exige: [collar-tie, controle-punho]
+passos:
+  - texto: { pt: "Desequilibre: puxe a manga e empurre com a gola, levando o peso dele para o calcanhar do lado que você vai ceifar", en: "Break their balance: pull the sleeve and drive with the collar grip, loading their weight onto the heel of the leg you will reap" }
+  - texto: { pt: "Dê um passo ao lado do pé de apoio dele, peito no peito", en: "Step beside their supporting foot, chest to chest" }
+  - texto: { pt: "Passe a perna por fora e ceife a parte de trás da coxa dele, levando a perna para trás e para cima", en: "Swing your leg past theirs and reap the back of their thigh, driving it back and up" }
+    detalhe: { pt: "Sua cabeça desce enquanto a perna sobe, como uma gangorra", en: "Your head goes down as your leg goes up, like a seesaw" }
+    erro: { pt: "Ceifar sem desequilibrar: sem peso na perna, ele só a tira do caminho", en: "Reaping without kuzushi: with no weight on the leg they simply step away" }
+  - texto: { pt: "Acompanhe a queda sem soltar a manga (ou o punho) e estabilize no 100kg", en: "Follow them down without releasing the sleeve (or wrist) and settle into side control" }

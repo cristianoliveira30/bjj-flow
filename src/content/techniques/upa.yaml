@@ -1,0 +1,16 @@
+nome: { pt: Upa, en: Bridge and roll }
+tipo: fuga
+faixa_minima: branca
+apelidos: [Upa, Trap and roll, Bridge escape]
+transicoes:
+  - id: upa
+    de: montada/baixo
+    para: guarda-fechada/cima
+passos:
+  - texto: { pt: "Prenda um braço dele: segure o punho ou a manga e cole o cotovelo dele ao seu corpo", en: "Trap one arm: grip the wrist or sleeve and pull their elbow tight to your body" }
+  - texto: { pt: "Prenda o pé do mesmo lado, colocando o seu pé por fora do dele", en: "Trap the foot on the same side by placing your foot outside theirs" }
+    detalhe: { pt: "Braço e perna presos do mesmo lado: ele não tem onde se apoiar", en: "Arm and leg trapped on the same side: they have nothing to post with" }
+  - texto: { pt: "Faça uma ponte explosiva, com o quadril alto, por cima do seu ombro do lado preso", en: "Bridge explosively, hips high, over your shoulder on the trapped side" }
+    erro: { pt: "Ponte reta para cima: sem direção, ele só se equilibra", en: "Bridging straight up: with no direction they just rebalance" }
+  - texto: { pt: "Role por cima e fique dentro da guarda dele, com postura", en: "Roll over and come up inside their guard with good posture" }
+encadeia: [fuga-cotovelo-joelho]

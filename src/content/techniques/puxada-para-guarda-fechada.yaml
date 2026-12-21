@@ -1,0 +1,15 @@
+nome: { pt: Puxada para a guarda fechada, en: Pull to closed guard }
+tipo: puxada
+faixa_minima: branca
+apelidos: [Puxar para a guarda, Guard pull]
+transicoes:
+  - id: puxada-para-guarda-fechada
+    de: em-pe/neutro
+    para: guarda-fechada/baixo
+passos:
+  - texto: { pt: "Garanta as pegadas: gola e manga (sem kimono: nuca e punho)", en: "Secure your grips: collar and sleeve (no-gi: neck and wrist)" }
+  - texto: { pt: "Coloque um pé no quadril dele e sente perto do seu calcanhar de apoio", en: "Put one foot on their hip and sit down close to your supporting heel" }
+    erro: { pt: "Sentar longe dele: ele contorna as suas pernas antes de você fechar a guarda", en: "Sitting far away: they walk around your legs before you can close the guard" }
+  - texto: { pt: "Puxe-o para dentro com as pegadas enquanto passa as pernas pela cintura dele", en: "Pull them in with your grips as you wrap your legs around their waist" }
+  - texto: { pt: "Cruze os pés e quebre a postura dele imediatamente", en: "Cross your ankles and break their posture right away" }
+    detalhe: { pt: "Pular direto na guarda fechada com o oponente em pé é proibido para faixas brancas na IBJJF", en: "Jumping straight into closed guard while the opponent stands is illegal for white belts under IBJJF rules" }

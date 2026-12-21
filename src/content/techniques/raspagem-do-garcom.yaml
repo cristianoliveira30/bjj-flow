@@ -1,0 +1,15 @@
+nome: { pt: Raspagem do garçom, en: Waiter sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Waiter sweep, Garçom]
+transicoes:
+  - id: raspagem-do-garcom
+    de: meia-guarda-profunda/baixo
+    para: meia-guarda/cima
+    pontos: 2
+passos:
+  - texto: { pt: "Na meia-guarda profunda, abrace a perna dele e trave-a com as suas pernas", en: "In deep half guard, hug their leg and lock it with your legs" }
+  - texto: { pt: "Passe a mão de fora, com a palma para cima, por baixo da outra perna dele, como um garçom segurando a bandeja", en: "Slide your free hand, palm up, under their other leg, like a waiter carrying a tray" }
+  - texto: { pt: "Levante essa perna e estenda as suas pernas ao mesmo tempo: ele cai de lado", en: "Lift that leg as you extend your legs at the same time: they tip over to the side" }
+    erro: { pt: "Levantar sem estender as pernas: ele mantém a base", en: "Lifting without extending your legs: they keep their base" }
+  - texto: { pt: "Saia por baixo e suba por cima, ainda controlando a perna", en: "Come out from underneath and up on top, still controlling the leg" }

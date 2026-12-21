@@ -1,0 +1,26 @@
+nome: { pt: Chave de calcanhar, en: Heel hook }
+tipo: finalizacao
+faixa_minima: marrom
+apelidos: [Heel hook, Inside heel hook, Outside heel hook]
+finalizacao: { tipo: chave, alvo: calcanhar }
+transicoes:
+  - id: chave-de-calcanhar-do-saddle
+    modalidade: sem-kimono
+    de: saddle/atacante
+    para: null
+  - id: chave-de-calcanhar-do-ashi-garami
+    modalidade: sem-kimono
+    de: ashi-garami/atacante
+    para: null
+  - id: chave-de-calcanhar-da-50-50
+    modalidade: sem-kimono
+    de: 50-50/neutro
+    para: null
+passos:
+  - texto: { pt: "Controle a perna dele com o entrelaçamento, prendendo o joelho para que ele não gire para fora", en: "Control their leg with your entanglement, pinning the knee so they can't rotate out" }
+    erro: { pt: "Atacar o calcanhar sem controlar o joelho: ele gira e escapa", en: "Attacking the heel without controlling the knee: they spin out" }
+  - texto: { pt: "Prenda o calcanhar dele na dobra do seu cotovelo", en: "Cup their heel in the crook of your elbow" }
+  - texto: { pt: "Junte as mãos e mantenha o calcanhar colado ao seu peito", en: "Connect your hands and keep the heel tight to your chest" }
+  - texto: { pt: "Gire o tronco devagar, levando o calcanhar no sentido que o joelho dele não acompanha", en: "Rotate your torso slowly, turning the heel in the direction their knee can't follow" }
+    detalhe: { pt: "A lesão no joelho vem antes da dor: aplique devagar e solte ao primeiro toque. IBJJF: só sem kimono, faixas marrom e preta adulto", en: "Knee damage comes before pain: apply slowly and release at the first tap. IBJJF: no-gi only, adult brown and black belts" }
+encadeia: [chave-de-pe-reta]

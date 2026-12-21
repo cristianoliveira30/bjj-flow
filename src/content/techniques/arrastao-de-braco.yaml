@@ -1,0 +1,24 @@
+nome: { pt: Arm drag, en: Arm drag }
+tipo: pegada-costas
+faixa_minima: branca
+apelidos: [Arrastão de braço, Arrastar o braço]
+transicoes:
+  - id: arrastao-de-braco-da-guarda-sentada
+    de: guarda-sentada/baixo
+    para: costas/atacante
+    pontos: 4
+    exige: [controle-punho]
+  - id: arrastao-de-braco-da-borboleta
+    de: borboleta/baixo
+    para: costas/atacante
+    pontos: 4
+    exige: [controle-punho]
+passos:
+  - texto: { pt: "Controle o punho dele com uma mão e segure o tríceps do mesmo braço com a outra", en: "Control their wrist with one hand and grab the triceps of that same arm with the other" }
+  - texto: { pt: "Puxe o braço através do seu corpo enquanto desliza o quadril para fora", en: "Drag the arm across your body while sliding your hips to the outside" }
+    detalhe: { pt: "Puxar e sair com o quadril é um movimento só", en: "Pulling and moving your hips is one motion" }
+    erro: { pt: "Puxar o braço sem mexer o quadril: você fica na frente dele", en: "Pulling the arm without moving your hips: you stay in front of them" }
+  - texto: { pt: "Alcance as costas dele (axila do outro lado ou faixa) e suba para as costas", en: "Reach around their back (far armpit or belt) and climb onto their back" }
+  - texto: { pt: "Pegue o cinto de segurança e coloque os ganchos", en: "Take the seat belt and insert your hooks" }
+    detalhe: { pt: "Os 4 pontos só contam com os ganchos colocados por 3 segundos", en: "The 4 points only count with your hooks in for 3 seconds" }
+encadeia: [mata-leao]

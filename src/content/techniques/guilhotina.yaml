@@ -1,0 +1,23 @@
+nome: { pt: Guilhotina, en: Guillotine choke }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Guillotine, Mae hadaka jime]
+finalizacao: { tipo: estrangulamento, alvo: pescoco }
+transicoes:
+  - id: guilhotina-em-pe
+    de: em-pe/neutro
+    para: null
+  - id: guilhotina-da-guarda
+    de: guarda-fechada/baixo
+    para: null
+  - id: guilhotina-da-guarda-sentada
+    de: guarda-sentada/baixo
+    para: null
+passos:
+  - texto: { pt: "Envolva o pescoço dele com o braço, com a lâmina do antebraço sob o queixo", en: "Wrap their neck with your arm, the blade of your forearm under their chin" }
+    erro: { pt: "Pegar o queixo em vez do pescoço: vira uma pegada no rosto e não estrangula", en: "Catching the chin instead of the neck: it becomes a face crank and doesn't choke" }
+  - texto: { pt: "Segure a mão do braço que estrangula com a outra mão, cotovelo colado no seu corpo", en: "Grab your choking hand with your other hand, elbow tight to your body" }
+  - texto: { pt: "Da guarda, feche as pernas na cintura dele e puxe-o para baixo; em pé, puxe a cabeça para o seu peito", en: "From guard, close your legs around their waist and pull them down; standing, pull their head into your chest" }
+  - texto: { pt: "Estenda o corpo (quadril para frente na guarda, peito para cima em pé) e puxe o antebraço para cima", en: "Extend your body (hips forward in guard, chest up when standing) and pull your forearm upward" }
+    detalhe: { pt: "O aperto vem do corpo inteiro, não só dos braços", en: "The squeeze comes from your whole body, not just your arms" }
+encadeia: [raspagem-de-quadril, kimura]

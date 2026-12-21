@@ -1,0 +1,18 @@
+nome: { pt: Raspagem da aranha, en: Spider guard sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Spider sweep, Tesoura da aranha]
+transicoes:
+  - id: raspagem-de-aranha
+    modalidade: kimono
+    de: aranha/baixo
+    para: montada/cima
+    pontos: 2
+    exige: [pegada-manga, pe-no-biceps]
+passos:
+  - texto: { pt: "Segure as duas mangas, com um pé no bíceps dele", en: "Grip both sleeves with one foot on their biceps" }
+  - texto: { pt: "Tire o outro pé do bíceps e enganche-o atrás do joelho dele, ficando de lado", en: "Drop your other foot from the biceps and hook it behind their knee, turning onto your side" }
+  - texto: { pt: "Puxe a manga do lado do gancho e estenda a perna do bíceps em diagonal, cortando com o gancho", en: "Pull the sleeve on the hooked side and extend your biceps leg diagonally while chopping with the hook" }
+    erro: { pt: "Soltar as mangas: ele apoia as mãos e trava o giro", en: "Losing the sleeves: they post their hands and stop the roll" }
+  - texto: { pt: "Acompanhe o giro e suba na montada", en: "Follow the roll and come up to mount" }
+encadeia: [triangulo, omoplata]

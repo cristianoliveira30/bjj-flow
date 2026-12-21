@@ -1,0 +1,17 @@
+nome: { pt: Raspagem da single leg X, en: Single leg X sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [SLX sweep, Raspagem da SLX]
+transicoes:
+  - id: raspagem-da-single-leg-x
+    de: single-leg-x/baixo
+    para: guarda-aberta/cima
+    pontos: 2
+passos:
+  - texto: { pt: "Abrace a perna presa, mantendo o pé dele colado no seu quadril", en: "Hug the trapped leg, keeping their foot tight to your hip" }
+  - texto: { pt: "Estenda as pernas: o pé de fora empurra o quadril dele e o gancho de dentro levanta atrás do joelho", en: "Extend your legs: your outside foot pushes their hip while your inside hook lifts behind the knee" }
+    detalhe: { pt: "Ele cai sentado para trás", en: "They fall back onto their seat" }
+    erro: { pt: "Soltar o pé dele do quadril: ele tira a perna e escapa", en: "Letting their foot slip off your hip: they pull the leg out" }
+  - texto: { pt: "Levantada técnica mantendo a perna dele presa", en: "Technical stand-up while keeping their leg trapped" }
+  - texto: { pt: "Controle a perna e estabilize por cima", en: "Control the leg and stabilize on top" }
+encadeia: [chave-de-pe-reta]

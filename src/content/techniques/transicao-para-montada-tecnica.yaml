@@ -1,0 +1,14 @@
+nome: { pt: Transição para a montada técnica, en: Technical mount transition }
+tipo: transicao
+faixa_minima: branca
+apelidos: [S-mount]
+transicoes:
+  - id: montada-tecnica-da-montada
+    de: montada/cima
+    para: montada-tecnica/cima
+passos:
+  - texto: { pt: "Quando ele virar de lado para fugir, acompanhe o movimento", en: "When they turn on their side to escape, follow them" }
+  - texto: { pt: "Leve um joelho para trás, colado nas costas dele, e suba o outro pé perto da cabeça dele", en: "Bring one knee back tight against their back and step your other foot up near their head" }
+  - texto: { pt: "Controle o braço de cima dele, mantendo o peso no quadril", en: "Control their top arm and keep your weight on their hips" }
+    erro: { pt: "Deixar espaço entre os seus joelhos e o corpo dele: ele volta de costas para o chão", en: "Leaving space between your knees and their body: they flatten back out" }
+encadeia: [armlock, pegada-de-costas]

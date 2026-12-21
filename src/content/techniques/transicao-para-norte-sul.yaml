@@ -1,0 +1,13 @@
+nome: { pt: Transição para o norte-sul, en: North-south transition }
+tipo: transicao
+faixa_minima: branca
+apelidos: [North-south]
+transicoes:
+  - id: norte-sul-do-100kg
+    de: 100kg/cima
+    para: norte-sul/cima
+passos:
+  - texto: { pt: "Mantenha o peito colado e o peso sobre ele", en: "Keep chest-to-chest pressure and your weight on them" }
+  - texto: { pt: "Caminhe em volta da cabeça dele sem tirar o peso", en: "Walk around their head without taking your weight off" }
+    erro: { pt: "Levantar o peito para girar: ele vira de frente ou recupera a guarda", en: "Lifting your chest to turn: they face you or recover guard" }
+  - texto: { pt: "Chegue no norte-sul com os braços controlando os dele", en: "Arrive in north-south with your arms controlling theirs" }

@@ -1,0 +1,20 @@
+nome: { pt: Passagem X, en: X-pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [X-pass, X pass]
+transicoes:
+  - id: passagem-x
+    de: guarda-sentada/cima
+    para: 100kg/cima
+    pontos: 3
+  - id: passagem-x-da-borboleta
+    de: borboleta/cima
+    para: 100kg/cima
+    pontos: 3
+passos:
+  - texto: { pt: "Em pé, controle os joelhos dele empurrando-os para baixo", en: "Standing, control their knees, pushing them down" }
+  - texto: { pt: "Dê um passo cruzado: o pé de trás passa por trás do pé da frente, para fora da perna dele", en: "Take a cross-step: your back foot steps behind your front foot to the outside of their leg" }
+    detalhe: { pt: "O movimento é rápido e em diagonal, criando ângulo", en: "The step is quick and diagonal, creating an angle" }
+    erro: { pt: "Ficar parado na frente dos pés dele, ao alcance dos ganchos", en: "Standing still in front of their feet, within reach of their hooks" }
+  - texto: { pt: "Empurre o joelho dele para o chão enquanto contorna para o lado", en: "Push their knee to the mat as you circle to the side" }
+  - texto: { pt: "Desça com o peito no 100kg", en: "Drop your chest into side control" }

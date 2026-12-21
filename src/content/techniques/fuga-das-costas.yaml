@@ -1,0 +1,15 @@
+nome: { pt: Fuga das costas, en: Back escape }
+tipo: fuga
+faixa_minima: branca
+apelidos: [Back escape, Sair das costas]
+transicoes:
+  - id: fuga-das-costas
+    de: costas/defensor
+    para: guarda-aberta/cima
+passos:
+  - texto: { pt: "Proteja o pescoço: as duas mãos no braço do estrangulamento e o queixo baixo", en: "Protect your neck: both hands on the choking arm, chin down" }
+  - texto: { pt: "Escorregue o quadril e leve os ombros ao chão do lado do braço que passa por cima do seu ombro", en: "Slide your hips down and bring your shoulders to the mat on the side of their top (choking) arm" }
+    detalhe: { pt: "Desse lado o braço de cima dele fica preso embaixo e o cinto de segurança perde força", en: "On that side their top arm gets pinned under you and the seat belt loses its power" }
+    erro: { pt: "Cair para o lado do braço de baixo: ele mantém o cinto e encaixa o mata-leão", en: "Falling to the bottom-arm side: they keep the seat belt and sink the choke" }
+  - texto: { pt: "Tire o gancho de baixo com a mão ou o pé e coloque as costas no chão", en: "Clear the bottom hook with your hand or foot and put your back on the mat" }
+  - texto: { pt: "Vire de frente para ele e suba por cima, dentro da guarda", en: "Turn to face them and come up on top, inside their guard" }

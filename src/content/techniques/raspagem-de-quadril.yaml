@@ -14,4 +14,5 @@ passos:
   - texto: { pt: Levante o quadril e empurre para cima e para trás dele, en: Lift your hips and drive up and behind them }
     erro: { pt: Ficar sentado sem tirar o quadril do chão, en: Staying seated without lifting your hips }
   - texto: { pt: Gire por cima e caia na montada, en: Roll over and land in mount }
+encadeia: [kimura, guilhotina]
 midia: { animacao: raspagem-de-quadril }

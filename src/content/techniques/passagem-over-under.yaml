@@ -1,0 +1,19 @@
+nome: { pt: Passagem over-under, en: Over-under pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [Over under, Por cima e por baixo]
+transicoes:
+  - id: passagem-over-under
+    de: guarda-aberta/cima
+    para: 100kg/cima
+    pontos: 3
+  - id: passagem-over-under-da-borboleta
+    de: borboleta/cima
+    para: 100kg/cima
+    pontos: 3
+passos:
+  - texto: { pt: "Passe um braço por baixo de uma perna dele (under) e o outro por cima da outra (over)", en: "Thread one arm under one of their legs (under) and the other over the other leg (over)" }
+  - texto: { pt: "Segure a calça ou a faixa, ou junte as mãos, prendendo o quadril dele", en: "Grip the pants or belt, or connect your hands, locking their hips" }
+  - texto: { pt: "Pressione a coxa da perna de baixo com o ombro, empilhando o quadril dele", en: "Drive your shoulder into the 'under' leg's thigh, stacking their hips" }
+    erro: { pt: "Tentar passar sem empilhar: ele gira o quadril e recompõe a guarda", en: "Passing without stacking: they turn their hips and recover guard" }
+  - texto: { pt: "Caminhe para o lado do braço de cima e desça para o 100kg", en: "Walk toward the 'over' side and come down into side control" }

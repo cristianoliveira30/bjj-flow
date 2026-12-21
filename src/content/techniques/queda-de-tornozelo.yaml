@@ -1,0 +1,17 @@
+nome: { pt: Ankle pick, en: Ankle pick }
+tipo: queda
+faixa_minima: branca
+apelidos: [Pegada no tornozelo, Queda de tornozelo, Kibisu gaeshi]
+transicoes:
+  - id: queda-de-tornozelo
+    de: em-pe/neutro
+    para: guarda-aberta/cima
+    pontos: 2
+    exige: [collar-tie]
+passos:
+  - texto: { pt: "Com a amarração na nuca, puxe a cabeça dele para baixo e para frente", en: "With a collar tie, snap their head down and forward" }
+    detalhe: { pt: "O objetivo é colocar o peso dele na perna da frente, que fica presa no chão", en: "The goal is to load their weight onto the lead leg, pinning it to the mat" }
+  - texto: { pt: "Dobre os joelhos, dê um passo em diagonal e agarre o tornozelo da perna da frente", en: "Bend your knees, step diagonally and grab the ankle of their lead leg" }
+    erro: { pt: "Curvar as costas para alcançar o pé em vez de dobrar os joelhos", en: "Bending at the waist to reach the foot instead of bending your knees" }
+  - texto: { pt: "Puxe o tornozelo enquanto empurra a cabeça dele para trás com a amarração", en: "Pull the ankle as you drive their head back with the collar tie" }
+  - texto: { pt: "Ele cai sentado: segure o pé e já trabalhe a passagem", en: "They fall onto their seat: keep the foot and start passing" }

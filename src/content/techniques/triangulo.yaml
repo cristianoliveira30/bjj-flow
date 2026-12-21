@@ -1,0 +1,32 @@
+nome: { pt: Triângulo, en: Triangle choke }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Sankaku jime, Triângulo de pernas, Triangle]
+finalizacao: { tipo: estrangulamento, alvo: pescoco }
+transicoes:
+  - id: triangulo-da-guarda
+    de: guarda-fechada/baixo
+    para: null
+    exige: [controle-punho]
+  - id: triangulo-da-aranha
+    modalidade: kimono
+    de: aranha/baixo
+    para: null
+    exige: [pegada-manga, pe-no-biceps]
+  - id: triangulo-da-gola-e-manga
+    modalidade: kimono
+    de: gola-e-manga/baixo
+    para: null
+    exige: [pegada-gola, pegada-manga]
+  - id: triangulo-da-montada
+    de: montada/cima
+    para: null
+passos:
+  - texto: { pt: "Deixe um braço dele dentro e empurre o outro para fora", en: "Leave one of their arms in and push the other one out" }
+    erro: { pt: "Prender os dois braços dentro ou deixar os dois fora: não há triângulo", en: "Both arms in or both out: there is no triangle" }
+  - texto: { pt: "Passe a perna por cima do ombro e da nuca dele, do lado do braço que ficou fora", en: "Throw your leg over their shoulder and neck on the side of the arm that is out" }
+  - texto: { pt: "Gire o quadril para criar ângulo e prenda a canela atrás da nuca dele", en: "Turn your hips to create an angle and lock your shin behind their neck" }
+    erro: { pt: "Ficar reto de frente para ele: sem ângulo o estrangulamento não fecha", en: "Staying square to them: without the angle the choke won't close" }
+  - texto: { pt: "Trave o pé atrás do seu outro joelho e puxe o braço preso para o outro lado do pescoço dele", en: "Lock your foot behind your other knee and pull the trapped arm across their neck" }
+  - texto: { pt: "Puxe a cabeça dele para baixo, aperte os joelhos e levante o quadril", en: "Pull their head down, squeeze your knees and lift your hips" }
+encadeia: [armlock, omoplata]

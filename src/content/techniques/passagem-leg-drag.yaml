@@ -1,0 +1,21 @@
+nome: { pt: Passagem leg drag, en: Leg drag pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [Leg drag, Arrastar a perna]
+transicoes:
+  - id: passagem-leg-drag
+    de: guarda-aberta/cima
+    para: 100kg/cima
+    pontos: 3
+  - id: passagem-leg-drag-da-de-la-riva
+    de: de-la-riva/cima
+    para: 100kg/cima
+    pontos: 3
+passos:
+  - texto: { pt: "Segure a perna dele (calça ou tornozelo e joelho) e arraste-a para o outro lado do seu corpo", en: "Grab their leg (pants, or ankle and knee) and drag it across your body" }
+  - texto: { pt: "Prenda a perna cruzada com o seu quadril colado atrás da coxa dele", en: "Pin the crossed leg with your hip tight against the back of their thigh" }
+    erro: { pt: "Soltar a perna cedo: ele vira de frente e recupera a guarda", en: "Letting go of the leg too early: they square up and recover guard" }
+  - texto: { pt: "Controle o outro lado (underhook ou gola) e baixe o peito", en: "Control the far side (underhook or collar) and drop your chest" }
+  - texto: { pt: "Estabilize no 100kg", en: "Settle into side control" }
+    detalhe: { pt: "O leg drag deixa as costas dele expostas: se ele virar de lado, pegue as costas", en: "The leg drag exposes their back: if they turn away, take the back" }
+encadeia: [pegada-de-costas]

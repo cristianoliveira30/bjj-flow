@@ -1,0 +1,17 @@
+nome: { pt: Levantada técnica, en: Technical stand-up }
+tipo: transicao
+faixa_minima: branca
+apelidos: [Technical stand-up, Levantar em base]
+transicoes:
+  - id: levantada-tecnica
+    de: guarda-sentada/baixo
+    para: em-pe/neutro
+  - id: levantada-tecnica-da-guarda-aberta
+    de: guarda-aberta/baixo
+    para: em-pe/neutro
+passos:
+  - texto: { pt: "Sente, apoie a mão de trás no chão e plante o pé do lado oposto", en: "Sit up, post your back hand on the mat and plant the opposite foot" }
+  - texto: { pt: "Com a mão livre, proteja o rosto e mantenha a distância", en: "Frame with your free hand to protect your face and keep distance" }
+  - texto: { pt: "Levante o quadril e passe a outra perna para trás, entre a mão e o pé de apoio", en: "Lift your hips and swing your other leg back between your posted hand and foot" }
+    erro: { pt: "Levantar de frente para ele, sem apoio: ele empurra você ou entra na queda", en: "Standing straight up in front of them with no posts: they push you over or shoot" }
+  - texto: { pt: "Fique em base, de frente para ele e fora do alcance", en: "Land in your stance, facing them and out of reach" }

@@ -1,0 +1,20 @@
+nome: { pt: Baiana, en: Double leg takedown }
+tipo: queda
+faixa_minima: branca
+apelidos: [Double leg, Queda de duas pernas, Morote gari]
+transicoes:
+  - id: queda-de-duas-pernas
+    de: em-pe/neutro
+    para: guarda-aberta/cima
+    pontos: 2
+passos:
+  - texto: { pt: "Mude de nível: dobre os joelhos e abaixe o quadril, sem curvar as costas", en: "Change levels: bend your knees and drop your hips without rounding your back" }
+    detalhe: { pt: "Cabeça erguida e olhar para frente", en: "Head up, eyes forward" }
+  - texto: { pt: "Dê o passo de penetração entre os pés dele, com o joelho de trás descendo ao chão", en: "Take a penetration step between their feet, letting your back knee touch the mat" }
+  - texto: { pt: "Abrace as duas pernas atrás dos joelhos, com a cabeça colada na lateral do corpo dele", en: "Wrap both legs behind the knees with your head tight to the side of their body" }
+    erro: { pt: "Cabeça na frente do corpo dele, deixando o pescoço exposto para a guilhotina", en: "Head in front of their body, leaving your neck open to a guillotine" }
+  - texto: { pt: "Empurre com a cabeça e o ombro enquanto puxa as pernas, girando para o lado da sua cabeça", en: "Drive with your head and shoulder while pulling the legs, turning the corner toward your head side" }
+  - texto: { pt: "Caia por cima, entre as pernas dele, e já comece a passagem", en: "Land on top between their legs and start passing right away" }
+    detalhe: { pt: "Para os 2 pontos ele precisa cair de costas, sentado ou de lado e você estabilizar por cima por 3 segundos", en: "To score 2 they must land on their back, seat or side and you must stabilize on top for 3 seconds" }
+contras: [guilhotina]
+encadeia: [queda-de-uma-perna]

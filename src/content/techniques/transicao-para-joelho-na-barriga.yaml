@@ -1,0 +1,16 @@
+nome: { pt: Subida para o joelho na barriga, en: Knee on belly transition }
+tipo: transicao
+faixa_minima: branca
+apelidos: [Knee on belly, Knee mount]
+transicoes:
+  - id: joelho-na-barriga-do-100kg
+    de: 100kg/cima
+    para: joelho-na-barriga/cima
+    pontos: 2
+passos:
+  - texto: { pt: "Do 100kg, garanta uma pegada na gola ou no braço de longe", en: "From side control, secure a grip on the collar or the far arm" }
+  - texto: { pt: "Suba rápido e coloque o joelho na barriga dele, com a canela atravessada", en: "Pop up quickly and put your knee on their belly, shin across it" }
+  - texto: { pt: "Estenda a outra perna para o lado, com a base larga", en: "Post your other leg out to the side with a wide base" }
+    erro: { pt: "Ficar com o peso todo para trás: ele empurra o joelho e foge", en: "Leaning back with no weight on the knee: they push it off and escape" }
+  - texto: { pt: "Pese pelo joelho e pelas pegadas, ajustando conforme ele se mexe", en: "Drive weight through the knee and grips, adjusting as they move" }
+    detalhe: { pt: "IBJJF: 2 pontos após 3 segundos estabilizado", en: "IBJJF: 2 points after 3 seconds of stable control" }

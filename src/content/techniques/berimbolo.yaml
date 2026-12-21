@@ -1,0 +1,26 @@
+nome: { pt: Berimbolo, en: Berimbolo }
+tipo: pegada-costas
+faixa_minima: branca
+apelidos: [Bolo]
+transicoes:
+  - id: berimbolo-kimono
+    modalidade: kimono
+    de: de-la-riva/baixo
+    para: costas/atacante
+    pontos: 4
+    exige: [gancho-de-la-riva, pegada-calca]
+  - id: berimbolo-sem-kimono
+    modalidade: sem-kimono
+    de: de-la-riva/baixo
+    para: costas/atacante
+    pontos: 4
+    exige: [gancho-de-la-riva, controle-tornozelo]
+passos:
+  - texto: { pt: "Com o gancho De La Riva, pegue a calça (ou o tornozelo) da perna de trás dele e desequilibre-o até ele sentar", en: "From De La Riva, grab their far pant leg (or ankle) and off-balance them until they sit" }
+    detalhe: { pt: "O berimbolo começa quando ele cai sentado; em pé, ele só se afasta", en: "The berimbolo starts once they sit; if they stay standing they just back away" }
+  - texto: { pt: "Inverta: role sobre o ombro de dentro, mantendo o gancho e a pegada", en: "Invert: roll over your inside shoulder, keeping the hook and the grip" }
+    erro: { pt: "Rolar sobre a cabeça e o pescoço em vez do ombro", en: "Rolling over your head and neck instead of your shoulder" }
+  - texto: { pt: "Use o gancho para girar o quadril dele enquanto você passa por baixo e sai atrás dele", en: "Use the hook to spin their hips as you pass underneath and come out behind them" }
+  - texto: { pt: "Pegue o cinto de segurança e coloque os ganchos", en: "Take the seat belt and insert your hooks" }
+    detalhe: { pt: "Os 4 pontos exigem os dois ganchos por dentro das coxas (ou o triângulo de pernas) por 3 segundos", en: "The 4 points require both hooks inside the thighs (or a body triangle) for 3 seconds" }
+encadeia: [mata-leao]

@@ -1,0 +1,17 @@
+nome: { pt: Raspagem da guarda X, en: X-guard sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Raspagem de levantada técnica, Technical stand-up sweep]
+transicoes:
+  - id: raspagem-da-guarda-x
+    de: guarda-x/baixo
+    para: guarda-aberta/cima
+    pontos: 2
+    exige: [gancho-x]
+passos:
+  - texto: { pt: "Na guarda X, abrace a perna dele que está sobre você", en: "In X-guard, hug the leg that is over you" }
+  - texto: { pt: "Estenda os dois ganchos ao mesmo tempo, abrindo as pernas dele", en: "Extend both hooks at once, spreading their legs apart" }
+    detalhe: { pt: "Sem base, ele cai para trás", en: "With no base, they fall backward" }
+  - texto: { pt: "Faça a levantada técnica sem soltar a perna dele", en: "Do a technical stand-up without letting go of their leg" }
+    erro: { pt: "Soltar a perna ao levantar: ele recompõe a guarda", en: "Releasing the leg as you stand: they recover guard" }
+  - texto: { pt: "Fique por cima controlando a perna e estabilize para pontuar", en: "Come up on top controlling the leg and stabilize to score" }

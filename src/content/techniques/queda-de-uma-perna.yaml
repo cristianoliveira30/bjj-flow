@@ -1,0 +1,18 @@
+nome: { pt: Queda de uma perna, en: Single leg takedown }
+tipo: queda
+faixa_minima: branca
+apelidos: [Single leg, Single]
+transicoes:
+  - id: queda-de-uma-perna
+    de: em-pe/neutro
+    para: guarda-aberta/cima
+    pontos: 2
+passos:
+  - texto: { pt: "Mude de nível e entre na perna da frente dele, com a cabeça por dentro, colada no peito", en: "Change levels and shoot on their lead leg with your head inside, tight to their chest" }
+    erro: { pt: "Cabeça por fora do corpo dele: expõe o pescoço à guilhotina, e a IBJJF proíbe essa variação para faixas brancas", en: "Head outside their body: it exposes your neck to the guillotine, and IBJJF prohibits this variation for white belts" }
+  - texto: { pt: "Prenda a perna com as duas mãos e levante-a, prendendo-a entre as suas pernas ou junto ao quadril", en: "Secure the leg with both hands and lift it, trapping it between your legs or against your hip" }
+  - texto: { pt: "Mantenha a cabeça alta e as costas retas para ele não pesar em cima de você", en: "Keep your head up and back straight so they can't sprawl on you" }
+  - texto: { pt: "Finalize girando o corpo para o lado ou varrendo o pé de apoio dele", en: "Finish by turning the corner or sweeping their standing foot" }
+  - texto: { pt: "Caia por cima, controlando a perna, e estabilize para pontuar", en: "Land on top controlling the leg and stabilize to score" }
+contras: [guilhotina]
+encadeia: [queda-de-duas-pernas]

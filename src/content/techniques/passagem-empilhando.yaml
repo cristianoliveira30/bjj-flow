@@ -1,0 +1,15 @@
+nome: { pt: Passagem empilhando, en: Double under pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [Double under, Stack pass, Passagem de duas por baixo]
+transicoes:
+  - id: passagem-empilhando
+    de: guarda-aberta/cima
+    para: 100kg/cima
+    pontos: 3
+passos:
+  - texto: { pt: "Passe os dois braços por baixo das pernas dele e segure a gola ou a faixa (sem kimono: junte as mãos em volta do quadril)", en: "Slide both arms under their legs and grip the collar or belt (no-gi: lock your hands around their hips)" }
+    erro: { pt: "Deixar um braço entre as pernas dele: é a porta do triângulo", en: "Leaving one arm between their legs: that's the door to the triangle" }
+  - texto: { pt: "Levante o quadril dele e empilhe-o sobre os ombros, joelhos dele perto do rosto", en: "Lift their hips and stack them onto their shoulders, knees toward their face" }
+  - texto: { pt: "Contorne para um lado sem tirar a pressão", en: "Circle to one side without releasing the pressure" }
+  - texto: { pt: "Libere as pernas e estabilize no 100kg", en: "Clear the legs and settle into side control" }

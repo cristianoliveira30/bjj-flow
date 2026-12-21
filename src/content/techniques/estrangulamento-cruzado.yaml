@@ -1,0 +1,23 @@
+nome: { pt: Estrangulamento cruzado, en: Cross collar choke }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Cross choke, Juji jime, Cruzado]
+finalizacao: { tipo: estrangulamento, alvo: pescoco }
+transicoes:
+  - id: estrangulamento-cruzado-da-guarda
+    modalidade: kimono
+    de: guarda-fechada/baixo
+    para: null
+    exige: [pegada-gola]
+  - id: estrangulamento-cruzado-da-montada
+    modalidade: kimono
+    de: montada/cima
+    para: null
+    exige: [pegada-gola]
+passos:
+  - texto: { pt: "Coloque a primeira mão bem no fundo da gola, polegar por dentro, o mais perto possível da nuca", en: "Feed your first hand deep into the collar, thumb inside, as close to the back of the neck as possible" }
+    erro: { pt: "Pegada rasa na gola: não sobra lâmina para estrangular", en: "A shallow collar grip: there's no blade left to choke with" }
+  - texto: { pt: "Coloque a segunda mão na gola do outro lado, cruzando por cima do primeiro braço", en: "Put your second hand in the opposite collar, crossing over your first arm" }
+  - texto: { pt: "Traga-o para perto e abra os cotovelos, girando os punhos como uma tesoura", en: "Bring them close and flare your elbows, rotating your wrists like scissors" }
+    detalhe: { pt: "Da montada, baixe a cabeça até o chão ao lado da dele para fechar o espaço", en: "From mount, drop your head to the mat beside theirs to close the space" }
+encadeia: [armlock]
