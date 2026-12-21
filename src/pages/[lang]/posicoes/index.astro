@@ -1,0 +1,106 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageMotion from '../../../components/content/PageMotion.astro';
+import PositionTree from '../../../components/content/PositionTree.astro';
+import '../../../components/content/content.css';
+import { langs, type Lang } from '../../../i18n/ui';
+import { categoriaLabel, categoriaOrder, label } from '../../../i18n/terms';
+import { pg } from '../../../i18n/pages';
+import { allStates, loadGraph, parseState, type Position } from '../../../lib/graph';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const p = pg(lang);
+const g = await loadGraph();
+
+// distinct techniques that start from each position (any role)
+const starts = new Map<string, Set<string>>();
+for (const tr of g.transitions) {
+  const id = parseState(tr.de).posicao;
+  starts.set(id, (starts.get(id) ?? new Set()).add(tr.tecnica));
+}
+const counts = new Map([...starts].map(([id, set]) => [id, set.size]));
+
+const byName = (a: Position, b: Position) => a.data.nome[lang].localeCompare(b.data.nome[lang], lang);
+const isRoot = (pos: Position) => {
+  const parent = pos.data.pai && g.position.get(pos.data.pai.id);
+  return !parent || parent.data.categoria !== pos.data.categoria;
+};
+const groups = categoriaOrder
+  .map((c) => ({ id: c, roots: g.positions.filter((pos) => pos.data.categoria === c && isRoot(pos)).sort(byName) }))
+  .filter((grp) => grp.roots.length > 0);
+---
+
+<Base lang={lang} title={p('pos.title')} description={p('pos.intro')}>
+  <PageMotion />
+  <section class="c-hero container">
+    <p class="eyebrow" data-hero-item>{p('pos.eyebrow')}</p>
+    <h1 class="c-hero-title" data-split>{p('pos.title')}</h1>
+    <div class="hero-grid">
+      <p class="c-lead" data-hero-item>{p('pos.intro')}</p>
+      <figure class="formula" data-hero-item>
+        <div class="formula-eq" aria-hidden="true">
+          <span class="f-box">{p('pos.formula.position')}</span>
+          <span class="f-op">+</span>
+          <span class="f-box f-box--role">{p('pos.formula.role')}</span>
+          <span class="f-op">=</span>
+          <span class="f-box f-box--state">{p('pos.formula.state')}</span>
+        </div>
+        <figcaption>{p('pos.formula.example')}</figcaption>
+      </figure>
+    </div>
+    <dl class="c-stats" data-hero-item>
+      <div><dt>{p('pos.stat.positions')}</dt><dd data-count={g.positions.length}>{g.positions.length}</dd></div>
+      <div><dt>{p('pos.stat.states')}</dt><dd data-count={allStates(g.positions).length}>{allStates(g.positions).length}</dd></div>
+      <div><dt>{p('pos.stat.techniques')}</dt><dd data-count={g.techniques.length}>{g.techniques.length}</dd></div>
+    </dl>
+  </section>
+
+  <nav class="cat-nav container" aria-label={p('pos.title')} data-hero-item>
+    <ul role="list">
+      {groups.map((grp, i) => (
+        <li><a class="chip" href={`#${grp.id}`}><span class="cat-nav-n">{String(i + 1).padStart(2, '0')}</span>{label(categoriaLabel, grp.id, lang)}</a></li>
+      ))}
+    </ul>
+    <p class="legend muted">{p('pos.legend')}</p>
+  </nav>
+
+  {groups.map((grp, i) => (
+    <section class="cat container" id={grp.id} aria-labelledby={`h-${grp.id}`}>
+      <header class="c-head cat-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h2 id={`h-${grp.id}`}>{label(categoriaLabel, grp.id, lang)}</h2>
+      </header>
+      <PositionTree nodes={grp.roots} all={g.positions} counts={counts} lang={lang} />
+    </section>
+  ))}
+</Base>
+
+<style>
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-5); align-items: end; }
+  .formula { border-top: 1px solid var(--text); padding-top: var(--space-3); }
+  .formula-eq { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .f-box {
+    font-family: var(--font-display); text-transform: uppercase; font-size: var(--step-1); line-height: 1;
+    padding: 0.45em 0.7em 0.4em; border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .f-box--role { border-style: dashed; }
+  .f-box--state { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .f-op { font-family: var(--font-display); font-size: var(--step-1); color: var(--muted); }
+  .formula figcaption { margin-top: var(--space-3); font-size: var(--step--1); color: var(--muted); }
+
+  .cat-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3) var(--space-5); padding-block: var(--space-3); border-block: 1px solid var(--line); }
+  .cat-nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .cat-nav-n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85em; }
+  .legend { font-size: var(--step--1); max-width: 44ch; }
+
+  .cat { padding-top: var(--space-7); scroll-margin-top: var(--header-h); }
+  .cat-head { border-bottom: 2px solid var(--text); padding-bottom: var(--space-3); margin-bottom: 0; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .cat { padding-top: var(--space-6); }
+  }
+</style>

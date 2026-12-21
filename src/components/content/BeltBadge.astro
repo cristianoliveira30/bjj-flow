@@ -1,0 +1,35 @@
+---
+// A belt end: belt color + bar (black bar on colored belts, red bar on the black belt).
+// Belt colors appear only here: they always mean "belt level".
+import { faixaLabel, label } from '../../i18n/terms';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { faixa: string; lang: Lang; /** label only for screen readers */ barOnly?: boolean }
+const { faixa, lang, barOnly = false } = Astro.props;
+
+const fills: Record<string, string> = {
+  branca: 'var(--belt-white)',
+  azul: 'var(--belt-blue)',
+  roxa: 'var(--belt-purple)',
+  marrom: 'var(--belt-brown)',
+  preta: 'var(--belt-black)',
+};
+---
+
+<span class="belt" data-faixa={faixa}>
+  <svg class="belt-bar" viewBox="0 0 56 14" aria-hidden="true" focusable="false">
+    <rect class="belt-fill" x="0.5" y="0.5" width="55" height="13" rx="1.5" fill={fills[faixa] ?? fills.branca} />
+    <path class="belt-stitch" d="M1 4.5h54M1 9.5h54" />
+    <rect x="36" y="0.5" width="12" height="13" fill={faixa === 'preta' ? 'var(--red)' : 'var(--belt-black)'} />
+  </svg>
+  <span class={barOnly ? 'visually-hidden' : 'belt-label'}>{label(faixaLabel, faixa, lang)}</span>
+</span>
+
+<style>
+  .belt { display: inline-flex; align-items: center; gap: 0.55em; font-size: var(--step--1); font-weight: 600; white-space: nowrap; }
+  .belt-bar { width: 2.6em; height: auto; flex: none; overflow: visible; }
+  /* hairline keeps the white belt visible on the light theme and the black belt on the dark one */
+  .belt-fill { stroke: color-mix(in srgb, var(--text) 35%, transparent); stroke-width: 1; }
+  .belt-stitch { stroke: rgb(0 0 0 / 0.18); stroke-width: 0.6; fill: none; }
+  [data-faixa='preta'] .belt-stitch { stroke: rgb(255 255 255 / 0.08); }
+</style>

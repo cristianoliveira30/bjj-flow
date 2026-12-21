@@ -1,0 +1,46 @@
+---
+// One glyph per technique tipo, so the kind of move reads by SHAPE (never by color).
+// Decorative: always rendered next to a text label.
+interface Props { tipo: string; size?: number; class?: string }
+const { tipo, size = 24, class: cls } = Astro.props;
+
+const glyphs: Record<string, string> = {
+  // circular arrow: the bottom player rolls the top player over
+  raspagem: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.6v4.1h-4.1"/>',
+  // arrow arcing over an obstacle (the legs)
+  passagem: '<path d="M8 20a4 4 0 0 1 8 0"/><path d="M3 14C6 3.5 18 3.5 21 14"/><path d="M17.8 11.5 21 14l1.2-3.8"/>',
+  // target: the fight ends here
+  finalizacao: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/>',
+  // leaving a bracket
+  fuga: '<path d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10"/><path d="M10 12h10.5"/><path d="m16.5 8 4 4-4 4"/>',
+  // straight down to the mat
+  queda: '<path d="M12 3v13"/><path d="m7 11 5 5 5-5"/><path d="M3.5 21h17"/>',
+  // sit and slide into guard
+  puxada: '<path d="M6 3v8a5 5 0 0 0 5 5h9"/><path d="m16 12 4 4-4 4"/>',
+  // state to state
+  transicao: '<circle cx="4.5" cy="12" r="2.2"/><circle cx="19.5" cy="12" r="2.2" fill="currentColor"/><path d="M6.7 12h10.6"/><path d="m11 9 3 3-3 3"/>',
+  // a back with two hooks coming in
+  'pegada-costas': '<circle cx="12" cy="5.5" r="2.6"/><path d="M7.5 21v-5.5a4.5 4.5 0 0 1 9 0V21"/><path d="M3 12.5c2 0 3.3 1.3 4.5 3"/><path d="M21 12.5c-2 0-3.3 1.3-4.5 3"/>',
+  // U-turn: back to guard
+  reposicao: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  // two opposing arrows
+  inversao: '<path d="M8 20V5"/><path d="m4 9 4-4 4 4"/><path d="M16 4v15"/><path d="m12 15 4 4 4-4"/>',
+};
+const glyph = glyphs[tipo] ?? glyphs.transicao;
+---
+
+<svg
+  class:list={['tipo-icon', cls]}
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  data-tipo={tipo}
+  set:html={glyph}
+/>

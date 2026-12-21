@@ -1,0 +1,38 @@
+/* Layout pieces shared by the positions/techniques pages (imported by those pages only). */
+
+.c-hero { padding-block: var(--space-6) var(--space-5); container-type: inline-size; }
+/* Fits the longest word (--chars, set inline) to the container so words never break mid-way.
+   0.48em ≈ widest average Anton uppercase advance. */
+.c-hero-title {
+  font-size: min(var(--step-5), calc(100cqi / (var(--chars, 8) * 0.48)));
+  line-height: 0.86; margin-block: 0.22em var(--space-5); hyphens: manual; /* top room for accents (É, Ã) */
+}
+.c-crumbs + .eyebrow { margin-top: var(--space-4); }
+.c-lead { font-size: var(--step-1); line-height: 1.45; max-width: 38ch; }
+
+.c-stats { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin-top: var(--space-5); }
+.c-stats div { display: flex; flex-direction: column-reverse; }
+.c-stats dd { font-family: var(--font-display); font-size: var(--step-3); line-height: 1; }
+.c-stats dt { font-size: var(--step--1); color: var(--muted); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* big section heading: index number + Anton title + optional side note */
+.c-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); }
+.c-head-n { font-family: var(--font-display); font-size: var(--step-3); line-height: 0.8; color: transparent; -webkit-text-stroke: 1px var(--muted); }
+.c-head h2 { font-size: var(--step-3); }
+.c-head p { grid-column: 2; color: var(--muted); }
+
+/* breadcrumb */
+.c-crumbs ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; font-size: var(--step--1); color: var(--muted); }
+.c-crumbs li + li::before { content: '/'; margin-right: 0.6rem; color: var(--line); }
+.c-crumbs a { text-decoration: none; }
+.c-crumbs a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.c-crumbs [aria-current] { color: var(--text); }
+
+.c-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: var(--space-3); }
+
+@media (max-width: 640px) {
+  .c-hero { padding-block: var(--space-5) var(--space-4); }
+  .c-head { grid-template-columns: minmax(0, 1fr); }
+  .c-head p { grid-column: 1; }
+  .c-stats { gap: var(--space-4) var(--space-5); }
+}

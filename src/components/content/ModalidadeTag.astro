@@ -1,0 +1,26 @@
+---
+// Gi / no-gi marker: a lapel glyph for kimono, a round neckline for no-gi.
+import { modalidadeLabel, label } from '../../i18n/terms';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { modalidade: string; lang: Lang; /** custom text instead of the ruleset label */ text?: string }
+const { modalidade, lang, text } = Astro.props;
+const gi = modalidade !== 'sem-kimono';
+const nogi = modalidade !== 'kimono';
+---
+
+<span class="mod" data-mod={modalidade}>
+  <svg viewBox={gi && nogi ? '0 0 34 16' : '0 0 16 16'} aria-hidden="true" focusable="false">
+    {gi && <path d="M3 2l5 6.5L13 2M8 8.5V15" />}
+    {nogi && <path d={gi ? 'M21 3a5 5 0 0 0 10 0M21 3v12M31 3v12' : 'M3 3a5 5 0 0 0 10 0M3 3v12M13 3v12'} />}
+  </svg>
+  {text ?? label(modalidadeLabel, modalidade, lang)}
+</span>
+
+<style>
+  .mod {
+    display: inline-flex; align-items: center; gap: 0.45em;
+    font-size: var(--step--1); font-weight: 600; color: var(--muted); white-space: nowrap;
+  }
+  .mod svg { height: 1em; width: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+</style>
