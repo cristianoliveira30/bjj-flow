@@ -6,8 +6,8 @@ import ModalidadeTag from '../../../components/content/ModalidadeTag.astro';
 import TechniqueCard from '../../../components/content/TechniqueCard.astro';
 import TipoIcon from '../../../components/content/TipoIcon.astro';
 import '../../../components/content/content.css';
-import { langs, type Lang } from '../../../i18n/ui';
-import { alvoLabel, faixaLabel, finalizacaoTipoLabel, faixaOrder, label, papelLabel, tipoLabel, tipoPlural } from '../../../i18n/terms';
+import { href, langs, type Lang } from '../../../i18n/ui';
+import { alvoLabel, faixaIdadeMin, faixaLabel, finalizacaoTipoLabel, faixaOrder, label, papelLabel, tipoLabel, tipoPlural } from '../../../i18n/terms';
 import { pg } from '../../../i18n/pages';
 import { loadGraph, parseState, type Technique } from '../../../lib/graph';
 import { normalize, sortTechniques, techniqueMode, tipoOrder } from '../../../components/content/helpers';
@@ -85,12 +85,19 @@ const subs = list.filter((t) => t.data.finalizacao).length;
         <fieldset class="f-group">
           <legend>{p('tec.faixa')}</legend>
           <div class="f-chips">
-            {faixaOrder.map((f, i) => (
-              <button class="chip f-belt" type="button" aria-pressed="false" data-f-faixa={i} title={label(faixaLabel, f, lang)}>
-                <BeltBadge faixa={f} lang={lang} barOnly />
-              </button>
-            ))}
+            {faixaOrder.map((f, i) => {
+              const age = faixaIdadeMin[f];
+              const name = label(faixaLabel, f, lang);
+              return (
+                <button class="chip f-belt" type="button" aria-pressed="false" data-f-faixa={i}
+                        title={age ? `${name} · ${p('tec.ageSr', { n: age })}` : name}>
+                  <BeltBadge faixa={f} lang={lang} barOnly />
+                  {age && <span class="f-age"><span aria-hidden="true">{p('tec.age', { n: age })}</span><span class="visually-hidden">, {p('tec.ageSr', { n: age })}</span></span>}
+                </button>
+              );
+            })}
           </div>
+          <p class="f-note">{p('tec.ageNote')} <a href={`${href.fundamentals(lang)}#faixas`}>{p('tec.ageLink')}</a></p>
         </fieldset>
       </div>
       <div class="f-status">
@@ -146,6 +153,8 @@ const subs = list.filter((t) => t.data.finalizacao).length;
   /* chips invert when pressed: keep nested tags readable */
   .chip[aria-pressed='true'] :global(.mod) { color: inherit; }
   .f-belt { padding-inline: 0.7em; }
+  .f-age { font-variant-numeric: tabular-nums; font-size: 0.9em; opacity: 0.75; }
+  .f-note { margin-top: var(--space-2); font-size: 0.78rem; color: var(--muted); }
   .f-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
   .f-count { font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
   .f-reset { border: 0; background: none; padding: 0; font-size: var(--step--1); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

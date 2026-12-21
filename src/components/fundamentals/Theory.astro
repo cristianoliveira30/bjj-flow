@@ -1,0 +1,104 @@
+---
+import { fu, hierarchy, principles } from '../../i18n/fundamentals';
+import { href, tx, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; n: string }
+const { lang, n } = Astro.props;
+const f = fu(lang);
+---
+
+<section class="fu-section" id="teoria" aria-labelledby="teoria-title">
+  <header class="c-head fu-head" data-reveal>
+    <span class="c-head-n" aria-hidden="true">{n}</span>
+    <h2 id="teoria-title">{f('teoria.title')}</h2>
+    <p>{f('teoria.lead')}</p>
+  </header>
+
+  <figure class="ladder" data-reveal>
+    <figcaption>
+      <h3>{f('teoria.ladder')}</h3>
+      <p class="muted">{f('teoria.ladderHint')}</p>
+    </figcaption>
+    <ol class="ladder-steps" role="list" data-stagger>
+      {hierarchy.map((step, i) => (
+        <li class:list={['ladder-step', { 'is-end': i === hierarchy.length - 1 }]}>
+          <span class="ladder-n">{i + 1}</span>
+          <span class="ladder-name">{tx(step, lang)}</span>
+        </li>
+      ))}
+    </ol>
+  </figure>
+
+  <ol class="principles" role="list" data-stagger>
+    {principles.map((p, i) => (
+      <li class="principle">
+        <span class="principle-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{tx(p.title, lang)}</h3>
+        <p>{tx(p.text, lang)}</p>
+      </li>
+    ))}
+  </ol>
+
+  <aside class="state-card" data-reveal>
+    <svg class="state-svg" viewBox="0 0 220 60" aria-hidden="true" data-draw>
+      <circle cx="20" cy="30" r="10" />
+      <path d="M32 30 C 70 0, 110 60, 150 30" />
+      <circle cx="162" cy="30" r="10" />
+      <path d="M174 30 H 196" />
+      <circle class="state-end" cx="206" cy="30" r="7" />
+    </svg>
+    <div>
+      <h3>{f('teoria.state.title')}</h3>
+      <p>{f('teoria.state.body')}</p>
+      <p class="state-links">
+        <a class="btn btn--primary" href={`${href.home(lang)}#explorer`}>{f('teoria.state.explore')}</a>
+        <a class="btn" href={href.positions(lang)}>{f('teoria.state.positions')}</a>
+      </p>
+    </div>
+  </aside>
+</section>
+
+<style>
+  .ladder { margin-block: var(--space-5) var(--space-6); }
+  .ladder figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
+  .ladder figcaption p { font-size: var(--step--1); }
+  .ladder-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; gap: var(--space-2); }
+  .ladder-step {
+    display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3);
+    padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  }
+  /* each rung a bit taller: the climb */
+  .ladder-step:nth-child(1) { min-height: 5.5rem; }
+  .ladder-step:nth-child(2) { min-height: 6.5rem; }
+  .ladder-step:nth-child(3) { min-height: 7.5rem; }
+  .ladder-step:nth-child(4) { min-height: 8.5rem; }
+  .ladder-step:nth-child(5) { min-height: 9.5rem; }
+  .ladder-step:nth-child(6) { min-height: 10.5rem; }
+  .ladder-n { font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ladder-name { font-family: var(--font-display); text-transform: uppercase; font-size: var(--step-1); line-height: 1; overflow-wrap: anywhere; }
+  /* the submission ends the fight: the one place red appears in this section's diagram */
+  .is-end { border-color: var(--red); }
+  .is-end .ladder-n::before { content: ''; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.4em; border-radius: 50%; background: var(--red); }
+
+  .principles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--space-5) var(--space-4); }
+  .principle { border-top: 2px solid var(--text); padding-top: var(--space-3); }
+  .principle-n { display: block; font-family: var(--font-display); font-size: var(--step-2); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--muted); margin-bottom: var(--space-2); }
+  .principle h3 { margin-bottom: var(--space-2); }
+  .principle p { color: var(--muted); }
+
+  .state-card {
+    margin-top: var(--space-6); display: grid; grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr); gap: var(--space-5); align-items: center;
+    padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  }
+  .state-card h3 { font-size: var(--step-2); margin-bottom: var(--space-3); }
+  .state-svg { width: 100%; overflow: visible; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+  .state-end { stroke: var(--red); fill: var(--red); }
+  .state-links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+
+  @media (max-width: 860px) {
+    .ladder-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ladder-step { min-height: 0 !important; }
+    .state-card { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); }
+    .state-svg { max-width: 14rem; }
+  }
+</style>

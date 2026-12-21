@@ -11,6 +11,7 @@ const nav = [
   { href: href.home(lang), label: tr('nav.home'), match: (p: string) => p === href.home(lang) },
   { href: href.positions(lang), label: tr('nav.positions'), match: (p: string) => p.startsWith(href.positions(lang)) },
   { href: href.techniques(lang), label: tr('nav.techniques'), match: (p: string) => p.startsWith(href.techniques(lang)) },
+  { href: href.fundamentals(lang), label: tr('nav.fundamentals'), match: (p: string) => p.startsWith(href.fundamentals(lang)) },
 ];
 const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
 ---
@@ -40,7 +41,7 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
             <rect x="2" y="12" width="28" height="8" rx="1" fill="currentColor" />
             <rect x="20" y="12" width="7" height="8" fill="var(--red)" />
           </svg>
-          BJJ Flow
+          <span class="brand-name">BJJ Flow</span>
         </a>
         <nav class="main-nav" aria-label={tr('nav.main')}>
           {nav.map((n) => <a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a>)}
@@ -73,6 +74,8 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
       document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
         a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang!)),
       );
+      // narrow screens scroll the nav sideways: bring the current section into view
+      document.querySelector('.main-nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
       const sync = () => {
         const dark = document.documentElement.dataset.theme !== 'light';
@@ -117,7 +120,12 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
   @media (max-width: 640px) {
     .header-inner { gap: var(--space-3); }
     .brand { font-size: 1.1rem; }
-    .main-nav { gap: var(--space-3); }
+    .brand-name { display: none; } /* the mark stays; the link keeps its aria-label */
+    /* four sections don't fit next to the tools: the nav scrolls sideways */
+    .main-nav {
+      gap: var(--space-3); min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding: 4px 0.75rem;
+      mask-image: linear-gradient(90deg, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
+    }
     .main-nav a:first-child { display: none; }
   }
 </style>

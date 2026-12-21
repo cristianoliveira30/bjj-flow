@@ -1,0 +1,70 @@
+---
+// Sticky in-page table of contents. Desktop: a side column; below 960px: a horizontal strip under
+// the header. The link of the section in view gets aria-current (script below).
+import { fu } from '../../i18n/fundamentals';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; items: { id: string; label: string }[] }
+const { lang, items } = Astro.props;
+const f = fu(lang);
+---
+
+<nav class="toc" aria-label={f('toc')} data-toc>
+  <p class="toc-title eyebrow">{f('toc')}</p>
+  <ol role="list">
+    {items.map((it, i) => (
+      <li><a href={`#${it.id}`}><span class="toc-n">{String(i + 1).padStart(2, '0')}</span>{it.label}</a></li>
+    ))}
+  </ol>
+</nav>
+
+<script>
+  import { ScrollTrigger } from '../../scripts/motion';
+
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+  if (toc) {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const list = toc.querySelector('ol')!;
+    const activate = (a: HTMLAnchorElement) => {
+      links.forEach((l) => (l === a ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current')));
+      // mobile strip: keep the active link visible without moving the page vertically
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: a.offsetLeft - list.offsetLeft - 16, behavior: 'smooth' });
+    };
+    for (const a of links) {
+      const section = document.getElementById(a.hash.slice(1));
+      if (!section) continue;
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top 40%',
+        end: 'bottom 40%',
+        onToggle: (self) => self.isActive && activate(a),
+      });
+    }
+  }
+</script>
+
+<style>
+  .toc { position: sticky; top: calc(var(--header-h) + var(--space-4)); align-self: start; }
+  .toc-title { margin-bottom: var(--space-3); }
+  .toc ol { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); border-left: 1px solid var(--line); }
+  .toc a {
+    display: flex; align-items: baseline; gap: 0.7em; padding: 0.35em 0 0.35em var(--space-3); margin-left: -1px;
+    border-left: 2px solid transparent; text-decoration: none; font-size: var(--step--1); font-weight: 500; color: var(--muted);
+    transition: color 0.2s, border-color 0.3s var(--ease-out);
+  }
+  .toc a:hover { color: var(--text); }
+  .toc a[aria-current] { color: var(--text); border-left-color: var(--text); }
+  .toc-n { font-variant-numeric: tabular-nums; font-size: 0.85em; opacity: 0.7; }
+
+  @media (max-width: 960px) {
+    .toc {
+      top: var(--header-h); z-index: 40; margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4);
+      background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .toc-title { display: none; }
+    .toc ol { flex-direction: row; gap: var(--space-4); border-left: 0; overflow-x: auto; scrollbar-width: none; }
+    .toc a { padding: 0.8em 0; margin: 0; border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .toc a[aria-current] { border-bottom-color: var(--text); }
+  }
+</style>

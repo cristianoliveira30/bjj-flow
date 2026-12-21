@@ -13,6 +13,7 @@ const ui = {
     'nav.home': 'Home',
     'nav.positions': 'Positions',
     'nav.techniques': 'Techniques',
+    'nav.fundamentals': 'Fundamentals',
     'nav.main': 'Main',
     'lang.switch': 'Language',
     'theme.toggle': 'Toggle theme',
@@ -29,6 +30,7 @@ const ui = {
     'nav.home': 'Início',
     'nav.positions': 'Posições',
     'nav.techniques': 'Técnicas',
+    'nav.fundamentals': 'Fundamentos',
     'nav.main': 'Principal',
     'lang.switch': 'Idioma',
     'theme.toggle': 'Alternar tema',
@@ -55,4 +57,5 @@ export const href = {
   position: (lang: Lang, id: string) => `/${lang}/posicoes/${id}/`,
   techniques: (lang: Lang) => `/${lang}/tecnicas/`,
   technique: (lang: Lang, id: string) => `/${lang}/tecnicas/${id}/`,
+  fundamentals: (lang: Lang) => `/${lang}/fundamentos/`,
 };

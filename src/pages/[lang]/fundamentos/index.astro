@@ -1,0 +1,63 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageMotion from '../../../components/content/PageMotion.astro';
+import Toc from '../../../components/fundamentals/Toc.astro';
+import Theory from '../../../components/fundamentals/Theory.astro';
+import Belts from '../../../components/fundamentals/Belts.astro';
+import Practices from '../../../components/fundamentals/Practices.astro';
+import History from '../../../components/fundamentals/History.astro';
+import '../../../components/content/content.css';
+import { langs, type Lang } from '../../../i18n/ui';
+import { badPractices, fu, goodPractices } from '../../../i18n/fundamentals';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const f = fu(lang);
+// section ids stay in Portuguese in both languages (same rule as the URL segments)
+const toc = [
+  { id: 'teoria', label: f('toc.teoria') },
+  { id: 'faixas', label: f('toc.faixas') },
+  { id: 'boas-praticas', label: f('toc.boas') },
+  { id: 'mas-praticas', label: f('toc.mas') },
+  { id: 'historia', label: f('toc.historia') },
+];
+// +1: Anton's M/N/D run wider than the 0.48em average content.css assumes
+const chars = Math.max(...f('title').split(/\s+/).map((w) => w.length)) + 1;
+---
+
+<Base lang={lang} title={f('title')} description={f('intro')}>
+  <PageMotion />
+  <section class="c-hero container">
+    <p class="eyebrow" data-hero-item>{f('eyebrow')}</p>
+    <h1 class="c-hero-title" data-split style={`--chars:${chars}`}>{f('title')}</h1>
+    <p class="c-lead" data-hero-item>{f('intro')}</p>
+  </section>
+
+  <div class="container fu-layout">
+    <Toc lang={lang} items={toc} />
+    <div class="fu-body">
+      <Theory lang={lang} n="01" />
+      <Belts lang={lang} n="02" />
+      <Practices lang={lang} n="03" id="boas-praticas" kind="do" title={f('boas.title')} lead={f('boas.lead')} items={goodPractices} />
+      <Practices lang={lang} n="04" id="mas-praticas" kind="dont" title={f('mas.title')} lead={f('mas.lead')} items={badPractices} />
+      <History lang={lang} n="05" />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .fu-layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .fu-body { min-width: 0; }
+  .fu-body :global(.fu-section) { padding-block: var(--space-6); scroll-margin-top: calc(var(--header-h) + var(--space-3)); }
+  .fu-body :global(.fu-section + .fu-section) { border-top: 1px solid var(--line); }
+  .fu-body :global(.fu-head) { margin-bottom: var(--space-5); }
+  .fu-body :global(.fu-sub) { font-size: var(--step-2); margin-top: var(--space-6); }
+  .fu-body :global(.fu-hint) { margin-block: var(--space-2) var(--space-4); }
+  .fu-body :global(.fu-note) { margin-top: var(--space-4); padding-left: var(--space-3); border-left: 2px solid var(--line); }
+
+  @media (max-width: 960px) {
+    .fu-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    /* below the sticky TOC strip */
+    .fu-body :global(.fu-section) { scroll-margin-top: calc(var(--header-h) + 3.5rem); }
+  }
+</style>

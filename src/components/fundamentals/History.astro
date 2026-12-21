@@ -1,0 +1,85 @@
+---
+// Vertical timeline. With motion, the rail draws with scroll (DrawSVG, scrubbed) and each dot fills
+// as the line reaches it. Without JS or with reduced motion everything is drawn and filled.
+import { fu, timeline, today } from '../../i18n/fundamentals';
+import { tx, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; n: string }
+const { lang, n } = Astro.props;
+const f = fu(lang);
+---
+
+<section class="fu-section" id="historia" aria-labelledby="historia-title">
+  <header class="c-head fu-head" data-reveal>
+    <span class="c-head-n" aria-hidden="true">{n}</span>
+    <h2 id="historia-title">{f('historia.title')}</h2>
+    <p>{f('historia.lead')}</p>
+  </header>
+
+  <div class="tl" data-timeline>
+    <svg class="tl-rail" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true">
+      <line class="tl-rail-bg" x1="1" y1="0" x2="1" y2="100" vector-effect="non-scaling-stroke" />
+      <line class="tl-rail-fg" x1="1" y1="0" x2="1" y2="100" vector-effect="non-scaling-stroke" data-tl-line />
+    </svg>
+    <ol role="list">
+      {timeline.map((e) => (
+        <li class="tl-item" data-tl-item>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <p class="tl-year">{e.year}</p>
+          <div class="tl-body">
+            <h3>{tx(e.title, lang)}</h3>
+            <p class="muted">{tx(e.text, lang)}</p>
+          </div>
+        </li>
+      ))}
+      <li class="tl-item tl-today" data-tl-item>
+        <span class="tl-dot" aria-hidden="true"></span>
+        <p class="tl-year">{f('historia.today')}</p>
+        <div class="tl-body"><p>{tx(today, lang)}</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger, reducedMotion } from '../../scripts/motion';
+
+  const tl = document.querySelector<HTMLElement>('[data-timeline]');
+  if (tl && !reducedMotion) {
+    tl.classList.add('tl-armed'); // dots start empty; CSS fills them on .is-on
+    gsap.fromTo(tl.querySelector('[data-tl-line]'), { drawSVG: '0%' }, {
+      drawSVG: '100%',
+      ease: 'none',
+      scrollTrigger: { trigger: tl, start: 'top 60%', end: 'bottom 60%', scrub: 0.6 },
+    });
+    for (const item of tl.querySelectorAll<HTMLElement>('[data-tl-item]'))
+      ScrollTrigger.create({ trigger: item, start: 'top 60%', toggleClass: { targets: item, className: 'is-on' } });
+  }
+</script>
+
+<style>
+  .tl { position: relative; --dot: 14px; --gutter: 2.5rem; }
+  .tl-rail { position: absolute; left: calc(var(--dot) / 2 - 1px); top: 0.6rem; bottom: 0.6rem; width: 2px; height: calc(100% - 1.2rem); overflow: visible; }
+  .tl-rail line { stroke-width: 2px; }
+  .tl-rail-bg { stroke: var(--line); }
+  .tl-rail-fg { stroke: var(--text); }
+  .tl ol { list-style: none; padding: 0; display: grid; gap: var(--space-5); }
+  .tl-item { position: relative; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-2) var(--space-4); padding-left: var(--gutter); }
+  .tl-dot {
+    position: absolute; left: 0; top: 0.55rem; width: var(--dot); height: var(--dot); border-radius: 50%;
+    border: 2px solid var(--text); background: var(--text); transition: background-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  }
+  .tl-armed .tl-item:not(.is-on) .tl-dot { background: var(--bg); transform: scale(0.75); }
+  .tl-year { font-family: var(--font-display); font-size: var(--step-3); line-height: 0.95; max-width: none; }
+  /* outlined year until the line reaches it (motion only) */
+  .tl-armed .tl-year { -webkit-text-stroke: 1px var(--text); transition: color 0.5s var(--ease-out); }
+  .tl-armed .tl-item:not(.is-on) .tl-year { color: transparent; }
+  .tl-body h3 { margin-bottom: var(--space-2); }
+  .tl-today .tl-body p { font-size: var(--step-1); line-height: 1.4; }
+
+  @media (max-width: 640px) {
+    .tl { --gutter: 1.75rem; }
+    .tl-item { grid-template-columns: minmax(0, 1fr); }
+    .tl-year { font-size: var(--step-2); }
+  }
+</style>

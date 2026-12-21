@@ -93,4 +93,7 @@ export const alvoLabel: Labels = {
 export const categoriaOrder = ['em-pe', 'guarda', 'meia-guarda', 'entrelacamento', 'tartaruga', 'controle', 'costas'] as const;
 export const faixaOrder = ['branca', 'azul', 'roxa', 'marrom', 'preta'] as const;
 
+/** IBJJF minimum age for each adult belt (white has none: kids start at 4). */
+export const faixaIdadeMin: Record<string, number | undefined> = { azul: 16, roxa: 16, marrom: 18, preta: 19 };
+
 export const label = (map: Labels, key: string, lang: Lang) => map[key]?.[lang] ?? key;

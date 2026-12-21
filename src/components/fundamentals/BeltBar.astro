@@ -1,0 +1,30 @@
+---
+// A long belt drawing for /fundamentos/: fill, optional lengthwise stripe (kids belts), optional
+// alternating blocks (coral belts), the rank bar near the end and up to N degree stripes on it.
+// Decorative: the visible label next to it carries the meaning.
+import type { BeltPaint } from '../../i18n/fundamentals';
+
+interface Props { paint: BeltPaint; degrees?: number; class?: string }
+const { paint, degrees = 0, class: cls } = Astro.props;
+const W = 160, H = 18, BAR_X = 116, BAR_W = 30;
+const blocks = paint.pattern ? Array.from({ length: 8 }, (_, i) => ({ x: i * (W / 8), c: paint.pattern![i % 2] })) : [];
+// degree stripes sit on the bar, spaced evenly; 6 for the 4th–6th degree black belt still fits
+const stripes = Array.from({ length: degrees }, (_, i) => BAR_X + (BAR_W / (degrees + 1)) * (i + 1));
+---
+
+<svg class:list={['belt-long', cls]} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" data-belt>
+  <rect class="bl-fill" x="0.5" y="0.5" width={W - 1} height={H - 1} rx="2" fill={paint.fill} />
+  {blocks.map((b) => <rect x={b.x + 0.5} y="0.5" width={W / 8} height={H - 1} fill={b.c} />)}
+  {paint.stripe && <rect x="0.5" y={H / 2 - 2.5} width={W - 1} height="5" fill={paint.stripe} />}
+  <path class="bl-stitch" d={`M2 5h${W - 4}M2 ${H - 5}h${W - 4}`} />
+  {paint.bar && <rect x={BAR_X} y="0.5" width={BAR_W} height={H - 1} fill={paint.bar} />}
+  {stripes.map((x) => <rect x={x - 1} y="0.5" width="2" height={H - 1} fill="var(--belt-white)" />)}
+  <rect class="bl-edge" x="0.5" y="0.5" width={W - 1} height={H - 1} rx="2" fill="none" />
+</svg>
+
+<style>
+  .belt-long { width: 100%; max-width: 16rem; height: auto; overflow: visible; }
+  .bl-stitch { stroke: rgb(0 0 0 / 0.16); stroke-width: 0.6; fill: none; }
+  /* hairline keeps white belts visible on the light theme and black ones on the dark theme */
+  .bl-edge { stroke: color-mix(in srgb, var(--text) 35%, transparent); stroke-width: 1; }
+</style>

@@ -1,0 +1,116 @@
+---
+import BeltBar from './BeltBar.astro';
+import { adultBelts, blackDegrees, fu, kidsBelts, kidsVariants } from '../../i18n/fundamentals';
+import { faixaIdadeMin, faixaLabel, label } from '../../i18n/terms';
+import { href, tx, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; n: string }
+const { lang, n } = Astro.props;
+const f = fu(lang);
+// pt: singular below 2 ("1,5 ano"); en: singular only for exactly 1
+const years = (y: number) =>
+  f((lang === 'pt' ? y < 2 : y === 1) ? 'faixas.year' : 'faixas.years', { n: y.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en') });
+---
+
+<section class="fu-section" id="faixas" aria-labelledby="faixas-title">
+  <header class="c-head fu-head" data-reveal>
+    <span class="c-head-n" aria-hidden="true">{n}</span>
+    <h2 id="faixas-title">{f('faixas.title')}</h2>
+    <p>{f('faixas.lead')}</p>
+  </header>
+
+  <h3 class="fu-sub" data-reveal>{f('faixas.adult')}</h3>
+  <p class="fu-hint muted" data-reveal>{f('faixas.adultHint')}</p>
+  <ol class="adult" role="list" data-stagger>
+    {adultBelts.map((b) => {
+      const age = faixaIdadeMin[b.id];
+      return (
+        <li class="adult-row">
+          <BeltBar paint={b.paint} degrees={b.id === 'preta' ? 0 : 4} class="adult-bar" />
+          <div class="adult-text">
+            <h4>{label(faixaLabel, b.id, lang)}</h4>
+            <p class="muted">{tx(b.meaning, lang)}</p>
+          </div>
+          <dl class="adult-facts">
+            {age && <div><dt>{f('faixas.minAge')}</dt><dd>{years(age)}</dd></div>}
+            {b.id !== 'preta' && (
+              <div><dt>{f('faixas.minTime')}</dt><dd>{b.minYears ? years(b.minYears) : f('faixas.noMin')}</dd></div>
+            )}
+          </dl>
+        </li>
+      );
+    })}
+  </ol>
+
+  <h3 class="fu-sub" data-reveal>{f('faixas.black')}</h3>
+  <p class="fu-hint muted" data-reveal>{f('faixas.blackHint')}</p>
+  <ul class="degrees" role="list" data-stagger>
+    {blackDegrees.map((d) => (
+      <li>
+        <BeltBar paint={d.paint} degrees={d.degrees} />
+        <p class="deg-label">{tx(d.label, lang)}</p>
+        <p class="muted deg-detail">{tx(d.detail, lang)}</p>
+      </li>
+    ))}
+  </ul>
+
+  <h3 class="fu-sub" data-reveal>{f('faixas.kids')}</h3>
+  <p class="fu-hint muted" data-reveal>{f('faixas.kidsHint')}</p>
+  <ul class="kids" role="list" data-stagger>
+    {kidsBelts.map((k) => (
+      <li>
+        <p class="kid-name">{tx(k.name, lang)}</p>
+        <p class="muted kid-age">{f('faixas.from', { n: k.from })}</p>
+        <ul class="kid-variants" role="list">
+          {kidsVariants.map((v) => (
+            <li>
+              <BeltBar paint={{ fill: k.color, stripe: v.stripe, bar: 'var(--belt-black)' }} />
+              <span class="visually-hidden">{`${tx(k.name, lang)} ${tx(v.name, lang)}`.trim()}</span>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+  <p class="fu-note" data-reveal>{f('faixas.kidsTo16')}</p>
+
+  <p class="belts-foot" data-reveal>
+    <a class="chip" href={href.techniques(lang)}>{f('faixas.filterLink')} →</a>
+    <a class="muted" href="https://ibjjf.com/graduation-system" rel="external">{f('faixas.source')}</a>
+  </p>
+</section>
+
+<style>
+  .adult { list-style: none; padding: 0; border-top: 2px solid var(--text); }
+  .adult-row {
+    display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) auto; gap: var(--space-3) var(--space-5); align-items: center;
+    padding-block: var(--space-4); border-bottom: 1px solid var(--line);
+  }
+  .adult-text h4 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: var(--step-2); line-height: 1; margin-bottom: var(--space-2); }
+  .adult-facts { display: flex; gap: var(--space-5); text-align: right; }
+  .adult-facts div { display: flex; flex-direction: column-reverse; }
+  .adult-facts dt { font-size: var(--step--1); color: var(--muted); max-width: 13ch; margin-left: auto; line-height: 1.3; }
+  .adult-facts dd { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.1; }
+
+  .degrees { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+  .deg-label { font-weight: 600; margin-top: var(--space-3); }
+  .deg-detail { font-size: var(--step--1); }
+
+  .kids { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .kids > li { border-top: 2px solid var(--text); padding-top: var(--space-3); }
+  .kid-name { font-family: var(--font-display); text-transform: uppercase; font-size: var(--step-2); line-height: 1; }
+  .kid-age { font-size: var(--step--1); margin-bottom: var(--space-3); }
+  .kid-variants { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
+
+  .belts-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-5); font-size: var(--step--1); }
+
+  @media (max-width: 960px) {
+    .degrees { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+    .kids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .adult-row { grid-template-columns: minmax(0, 1fr); }
+    .adult-facts { text-align: left; }
+    .adult-facts dt { margin-left: 0; max-width: none; }
+  }
+</style>
