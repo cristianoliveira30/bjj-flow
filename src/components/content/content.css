@@ -2,9 +2,9 @@
 
 .c-hero { padding-block: var(--space-6) var(--space-5); container-type: inline-size; }
 /* Fits the longest word (--chars, set inline) to the container so words never break mid-way.
-   0.48em ≈ widest average Anton uppercase advance. */
+   0.6em ≈ widest (M, W heavy) average Anton uppercase advance. */
 .c-hero-title {
-  font-size: min(var(--step-5), calc(100cqi / (var(--chars, 8) * 0.48)));
+  font-size: min(var(--step-5), calc(100cqi / (var(--chars, 8) * 0.6)));
   line-height: 1; margin-block: 0 var(--space-5); hyphens: manual; /* 1.0: room for accents (É, Ã) on every line */
 }
 .c-crumbs + .eyebrow { margin-top: var(--space-4); }

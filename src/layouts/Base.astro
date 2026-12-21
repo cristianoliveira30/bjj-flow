@@ -74,8 +74,6 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
       document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
         a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang!)),
       );
-      // narrow screens scroll the nav sideways: bring the current section into view
-      document.querySelector('.main-nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
       const sync = () => {
         const dark = document.documentElement.dataset.theme !== 'light';
@@ -99,7 +97,7 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
   .skip:focus { position: fixed !important; top: 8px; left: 8px; width: auto; height: auto; clip: auto; clip-path: none; padding: 8px 12px; background: var(--text); color: var(--bg); z-index: 200; }
   .site-header {
     position: sticky; top: 0; z-index: 50; height: var(--header-h);
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
   }
@@ -118,15 +116,12 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
   .site-footer { border-top: 1px solid var(--line); padding-block: var(--space-5); margin-top: var(--space-7); }
   .footer-inner { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: baseline; justify-content: space-between; }
   .footer-brand { font-size: var(--step-1); }
-  @media (max-width: 640px) {
-    .header-inner { gap: var(--space-3); }
-    .brand { font-size: 1.1rem; }
-    .brand-name { display: none; } /* the mark stays; the link keeps its aria-label */
-    /* four sections don't fit next to the tools: the nav scrolls sideways */
-    .main-nav {
-      gap: var(--space-3); min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding: 4px 0.75rem;
-      mask-image: linear-gradient(90deg, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
-    }
-    .main-nav a:first-child { display: none; }
+  /* Phones: two rows (brand + tools, then the four sections spread full width). */
+  @media (max-width: 720px) {
+    .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .header-inner { flex-wrap: wrap; align-content: center; gap: 0 var(--space-3); }
+    .brand { font-size: 1.15rem; margin-right: auto; height: 52px; }
+    .main-nav { order: 3; flex-basis: 100%; justify-content: space-between; margin: 0; height: 44px; align-items: center; border-top: 1px solid var(--line); }
+    .main-nav a { padding-block: 0.4rem; }
   }
 </style>

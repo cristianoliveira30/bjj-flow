@@ -10,6 +10,7 @@ import StepList from '../../../components/content/StepList.astro';
 import TechniqueCard from '../../../components/content/TechniqueCard.astro';
 import TipoIcon from '../../../components/content/TipoIcon.astro';
 import VideoList from '../../../components/content/VideoList.astro';
+import VideoEmbed from '../../../components/content/VideoEmbed.astro';
 import '../../../components/content/content.css';
 import { href, langs, tx, type Lang } from '../../../i18n/ui';
 import { alvoLabel, finalizacaoTipoLabel, label, modalidadeLabel, papelLabel, tipoLabel } from '../../../i18n/terms';
@@ -66,6 +67,17 @@ const prev = at > 0 ? ordered[at - 1] : undefined;
 const next = at < ordered.length - 1 ? ordered[at + 1] : undefined;
 
 const videos = d.midia.videos;
+// Hero art when there's no video: this technique's own map (origins left, destinations right).
+const short = (v: string) => (v.length > 22 ? v.slice(0, 21) + '…' : v);
+const posName = (state: string | null) => (state ? tx(g.position.get(parseState(state).posicao)?.data.nome, lang) : p('end.short'));
+const froms = [...new Set(transitions.map((tr) => tr.de))];
+const tos = [...new Set(transitions.map((tr) => tr.para))];
+const yAt = (i: number, n: number) => 100 + (i - (n - 1) / 2) * Math.min(34, 170 / Math.max(n, 1));
+const art = {
+  froms: froms.map((st, i) => ({ y: yAt(i, froms.length), name: short(posName(st)), role: label(papelLabel, parseState(st).papel, lang) })),
+  tos: tos.map((st, i) => ({ y: yAt(i, tos.length), name: short(posName(st)), end: st === null })),
+  edges: transitions.map((tr) => ({ y1: yAt(froms.indexOf(tr.de), froms.length), y2: yAt(tos.indexOf(tr.para), tos.length), end: tr.para === null })),
+};
 const videoFor = (trId: string) => videos.findIndex((v) => v.transicao === trId);
 
 const sectionN = (() => { let n = 0; return () => String(++n).padStart(2, '0'); })();
@@ -96,20 +108,31 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
     </div>
 
     <figure class="media" data-hero-item>
-      <div class="media-stage">
-        <svg class="media-art" viewBox="0 0 320 200" aria-hidden="true" data-draw>
-          <path class="mat" d="M0 66h320M0 133h320M107 0v66M213 66v67M107 133v67" />
-          <path class="flow" d="M58 150C96 150 104 56 160 56s70 82 104 82" />
-          <circle class="node" cx="58" cy="150" r="9" />
-          <circle class:list={['node', 'node--to', { 'node--end': isSub }]} cx="264" cy="138" r="9" />
-        </svg>
-        {videos.length ? (
-          <a class="media-badge media-badge--link" href="#videos"><span class="media-play" aria-hidden="true">▶︎</span>{p('vid.badge', { n: videos.length })}</a>
-        ) : (
-          <p class="media-badge"><span class="media-dot" aria-hidden="true"></span>{p('tec.media')}</p>
-        )}
-      </div>
-      <figcaption>{p('tec.mediaHint')}</figcaption>
+      {videos.length ? (
+        <>
+          <VideoEmbed video={videos[0]} lang={lang} id="video-hero" />
+          {videos.length > 1 && <figcaption>{p('vid.more', { n: videos.length - 1 })}</figcaption>}
+        </>
+      ) : (
+        <div class="media-stage">
+          <svg class="media-art" viewBox="0 0 320 200" role="img" aria-label={transitions.map((tr) => `${stateText(tr.de)} → ${stateText(tr.para)}`).join('; ')} data-draw>
+            {art.edges.map((e) => <path class:list={['flow', { 'flow--end': e.end }]} d={`M112 ${e.y1}C170 ${e.y1} 160 ${e.y2} 214 ${e.y2}`} />)}
+            {art.froms.map((f) => (
+              <g>
+                <circle class="node" cx="106" cy={f.y} r="5" />
+                <text class="lbl" x="96" y={f.y - 1} text-anchor="end">{f.name}</text>
+                <text class="lbl lbl--role" x="96" y={f.y + 9} text-anchor="end">{f.role}</text>
+              </g>
+            ))}
+            {art.tos.map((d2) => (
+              <g>
+                <circle class:list={['node', 'node--to', { 'node--end': d2.end }]} cx="220" cy={d2.y} r={d2.end ? 8 : 5} />
+                <text class:list={['lbl', { 'lbl--end': d2.end }]} x="232" y={d2.y + 3}>{d2.name}</text>
+              </g>
+            ))}
+          </svg>
+        </div>
+      )}
     </figure>
 
     <dl class="t-facts" data-hero-item>
@@ -242,21 +265,14 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
     background: var(--surface); overflow: hidden;
   }
   .media-art { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; }
-  .mat { stroke: var(--line); stroke-width: 1; }
-  .flow { stroke: var(--text); stroke-width: 2; stroke-dasharray: none; }
-  .node { stroke: var(--text); stroke-width: 2; fill: var(--surface); }
+  .flow { stroke: var(--muted); stroke-width: 1.5; }
+  .flow--end { stroke: var(--red); }
+  .node { stroke: var(--text); stroke-width: 1.5; fill: var(--surface); }
   .node--to { fill: var(--text); }
   .node--end { fill: var(--red); stroke: var(--red); }
-  .media-badge {
-    position: absolute; left: var(--space-3); bottom: var(--space-3); display: inline-flex; align-items: center; gap: 0.6em;
-    padding: 0.35em 0.85em; border-radius: 999px; background: var(--bg); border: 1px solid var(--line);
-    font-size: var(--step--1); font-weight: 600;
-  }
-  .media-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text); animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: 0.25; } }
-  .media-badge--link { text-decoration: none; transition: background-color 0.2s, color 0.2s; }
-  .media-badge--link:hover { background: var(--text); color: var(--bg); }
-  .media-play { font-size: 0.8em; }
+  .lbl { font: 600 11px var(--font-body); fill: var(--text); stroke: none; }
+  .lbl--role { font-weight: 400; font-size: 9px; fill: var(--muted); }
+  .lbl--end { fill: var(--accent-text); text-transform: uppercase; letter-spacing: 0.06em; }
   .media figcaption { font-size: var(--step--1); color: var(--muted); }
 
   .t-facts {

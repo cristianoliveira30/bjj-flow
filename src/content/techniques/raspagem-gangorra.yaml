@@ -1,0 +1,20 @@
+nome: { pt: Raspagem gangorra, en: Half guard seesaw sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Gangorra, Seesaw sweep]
+transicoes:
+  - id: raspagem-gangorra
+    de: meia-guarda/baixo
+    para: meia-guarda/cima
+    pontos: 2
+    exige: [pressao-quadril]
+passos:
+  - texto: { pt: "Prenda a perna dele na meia-guarda e não deixe ele tirar", en: "Trap their leg in your half guard and don't let them pull it out" }
+  - texto: { pt: "Bloqueie o bíceps dele para ele não abraçar sua cabeça e trave a faixa com o antebraço", en: "Block their biceps so they can't take your head, and pin the belt with your forearm" }
+    detalhe: { pt: "Ele precisa estar com os dois joelhos sobre você; com o quadril no chão a raspagem não funciona", en: "They must be up on both knees over you; with their hips on the mat the sweep won't work" }
+  - texto: { pt: "Pise um pé sobre o outro (pés \"rezando\"), levante o joelho e entre com o quadril embaixo dele", en: "Step one foot on the other (\"praying\" feet), lift your knee and slide your hips under them" }
+  - texto: { pt: "Empurre de forma explosiva e caia por cima na meia-guarda, esgrimando e abraçando a cabeça", en: "Drive explosively and come up on top in half guard, underhooking and controlling the head" }
+    erro: { pt: "Fazer devagar: ele reequilibra e volta", en: "Doing it slowly: they rebalance and come back" }
+midia:
+  videos:
+    - { youtube: _zCJLahwFjs, inicio: "4:37", fim: "7:29", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-gangorra, titulo: { pt: "Raspagem gangorra da meia-guarda (também serve para repor a guarda fechada)", en: "Seesaw sweep from half guard (also works to recover closed guard)" } }
