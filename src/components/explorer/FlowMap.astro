@@ -1,7 +1,111 @@
 ---
-// STUB — to be implemented.
-import type { Lang } from '../../i18n/ui';
+// Overview of the whole graph, laid out at build time (see map-layout.ts). Works as plain SVG links
+// without JS; src/scripts/explorer/map.ts adds the draw-in and the hover/focus tracing.
+import { href, tx, type Lang } from '../../i18n/ui';
+import { fill, te } from '../../i18n/explorer';
+import { categoriaLabel, categoriaOrder, label } from '../../i18n/terms';
+import { loadGraph } from '../../lib/graph';
+import { END, INDENT, W, families, layoutMap, type Family } from './map-layout';
+import './map.css';
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const tr = te(lang);
+const g = await loadGraph();
+// shortcut: width estimated at ~6.2px/char (Inter 12.5px); measure text if labels start clipping
+const fits = (depth: number) => Math.floor((W / (categoriaOrder.length + 1) - 20 - depth * INDENT) / 6.2);
+const short = (s: string, depth: number) => (s.length > fits(depth) ? `${s.slice(0, fits(depth) - 1).trimEnd()}…` : s);
+const name = (id: string) => tx(g.position.get(id)?.data.nome, lang);
+const { cols, colW, H, nodes, end, edges } = layoutMap(g, (id, depth) => short(name(id), depth).length * (depth ? 6.4 : 7.3));
+const subCount = g.techniques.filter((t) => t.data.tipo === 'finalizacao').length;
+const legend: Record<Family, string> = {
+  advance: tr('map.advance'), reversal: tr('map.reversal'), recover: tr('map.recover'), pull: tr('map.pull'), sub: tr('map.sub'),
+};
+// dashed families can't be drawn in with DrawSVG directly (it owns the dasharray): they reveal through a mask
+const masked = (f: Family) => f === 'reversal' || f === 'recover' || f === 'pull';
 ---
-<section class="section container" id="stub-FlowMap"><h2>FlowMap ({lang})</h2></section>
+
+<section class="section flow-map" id="map" aria-labelledby="map-title">
+  <div class="container">
+    <header class="map-head">
+      <div>
+        <p class="eyebrow">{tr('map.eyebrow')}</p>
+        <h2 id="map-title">{tr('map.title')}</h2>
+      </div>
+      <div class="map-intro">
+        <p class="map-lead">{tr('map.lead')}</p>
+        <p class="map-stats">{fill(tr('map.stats'), { p: g.positions.length, t: g.techniques.length, s: subCount })}</p>
+        <ul class="map-legend" aria-label={tr('map.legend')}>
+          {families.map((f) => (
+            <li>
+              <svg viewBox="0 0 40 8" aria-hidden="true"><path class={`map-edge map-edge--${f}`} d="M1 4H39" /></svg>
+              {legend[f]}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
+
+    <p class="map-scroll-hint muted" aria-hidden="true">{tr('map.scroll')} <span>→</span></p>
+    <div class="map-scroll" data-lenis-prevent-touch>
+      <div class="map-canvas">
+        <ol class="map-cols" aria-hidden="true">
+          {cols.map((c, i) => (
+            <li><span>{String(i + 1).padStart(2, '0')}</span>{label(categoriaLabel, c, lang)}</li>
+          ))}
+          <li class="map-cols__end"><span>✕</span>{tr('map.finish')}</li>
+        </ol>
+        <svg class="map-svg" viewBox={`0 0 ${W} ${H}`} aria-labelledby="map-svg-title map-svg-desc" data-map>
+          <title id="map-svg-title">{tr('map.title')}</title>
+          <desc id="map-svg-desc">{tr('map.desc')}</desc>
+          <g class="map-guides" aria-hidden="true">
+            {[...cols, END].map((_, i) => <line x1={i * colW + 4} x2={i * colW + 4} y1="0" y2={H} />)}
+          </g>
+          <g class="map-tree" aria-hidden="true">
+            {nodes.filter((n) => n.depth > 0).map((n) => {
+              const parent = nodes.find((p) => p.id === g.position.get(n.id)!.data.pai!.id)!;
+              return <path d={`M${parent.x} ${parent.y + 5}V${n.y}H${n.x - 6}`} />;
+            })}
+          </g>
+          <defs>
+            {edges.map((e, i) => masked(e.family) && (
+              <mask id={`map-m-${lang}-${i}`} maskUnits="userSpaceOnUse" x="-60" y="-60" width={W + 120} height={H + 120}>
+                <path class="map-draw" data-col={e.col} d={e.d} />
+              </mask>
+            ))}
+          </defs>
+          <g class="map-edges" aria-hidden="true">
+            {edges.map((e, i) => (
+              <path class={`map-edge map-edge--${e.family}`} d={e.d} data-from={e.from} data-to={e.to}
+                    data-col={masked(e.family) ? undefined : e.col} mask={masked(e.family) ? `url(#map-m-${lang}-${i})` : undefined} />
+            ))}
+          </g>
+          <g class="map-nodes">
+            {nodes.map((n) => (
+              <a class:list={['map-node', { 'is-isolated': !n.in && !n.out }]} href={href.position(lang, n.id)} data-id={n.id} data-col={n.col}
+                 aria-label={fill(tr('map.node'), { name: name(n.id), out: n.out, in: n.in })}>
+                <rect class="map-node__hit" x={n.x - 10} y={n.y - 16} width={colW - 14 - n.depth * INDENT} height="32" rx="4" />
+                <circle class="map-node__dot" cx={n.x} cy={n.y} r={n.depth ? 4 : 5.5} />
+                <text x={n.x + 12} y={n.y + 4.5} class:list={{ 'is-root': !n.depth }}>{short(name(n.id), n.depth)}</text>
+                {short(name(n.id), n.depth) !== name(n.id) && <title>{name(n.id)}</title>}
+              </a>
+            ))}
+            <a class="map-node map-node--end" href={href.techniques(lang)} data-id={END} data-col={cols.length}
+               aria-label={`${tr('map.finish')}: ${fill(tr('map.subs'), { n: end.in })}`}>
+              <rect class="map-node__hit" x={end.x - 14} y={end.y - 20} width={colW - 10} height="40" rx="4" />
+              <circle class="map-node__ring" cx={end.x} cy={end.y} r="15" />
+              <circle class="map-node__dot" cx={end.x} cy={end.y} r="8" />
+              <text x={end.x + 22} y={end.y + 6} class="map-end-label">{tr('map.finish')}</text>
+            </a>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <p class="map-caption" data-map-caption data-hint={tr('map.hint')} hidden>{tr('map.hint')}</p>
+  </div>
+</section>
+
+<script>
+  import { initMap } from '../../scripts/explorer/map';
+  document.querySelectorAll<HTMLElement>('#map').forEach(initMap);
+</script>

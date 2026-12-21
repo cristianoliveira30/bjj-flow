@@ -1,7 +1,102 @@
 ---
-// STUB — to be implemented.
-import type { Lang } from '../../i18n/ui';
+// "Play a match": walk the state machine one technique at a time.
+// The shell, start <select> and no-JS fallback are static; src/scripts/explorer/explorer.ts renders the rest.
+import { href, type Lang } from '../../i18n/ui';
+import { te } from '../../i18n/explorer';
+import { label, modalidadeLabel } from '../../i18n/terms';
+import { loadClientGraph } from '../../lib/client-graph';
+import './explorer.css'; // global: the client script renders most of this markup
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const tr = te(lang);
+const graph = await loadClientGraph(lang);
+const states = Object.values(graph.states);
+const groups = graph.cats
+  .map((c) => ({ ...c, states: states.filter((s) => s.cat === c.id).sort((a, b) => a.name.localeCompare(b.name, lang)) }))
+  .filter((c) => c.states.length);
+const modes = [
+  { id: 'ambos', label: tr('ex.both') },
+  { id: 'kimono', label: label(modalidadeLabel, 'kimono', lang) },
+  { id: 'sem-kimono', label: label(modalidadeLabel, 'sem-kimono', lang) },
+];
+// JSON inside <script>: escape "<" so content can never close the tag.
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
 ---
-<section class="section container" id="stub-FlowExplorer"><h2>FlowExplorer ({lang})</h2></section>
+
+<section class="section explorer" id="explorer" aria-labelledby="explorer-title">
+  <div class="container">
+    <header class="ex-head">
+      <p class="eyebrow">{tr('ex.eyebrow')}</p>
+      <h2 id="explorer-title">{tr('ex.title')}</h2>
+      <p class="ex-lead muted">{tr('ex.lead')}</p>
+    </header>
+
+    <div class="ex-fallback" data-ex-fallback>
+      <p>{tr('ex.noscript')}</p>
+      <ol>
+        <li>{tr('ex.how1')}</li>
+        <li>{tr('ex.how2')}</li>
+        <li>{tr('ex.how3')}</li>
+      </ol>
+      <a class="btn" href={href.positions(lang)}>{tr('ex.browse')} <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="ex-app" data-ex-app hidden>
+      <div class="ex-toolbar">
+        <label class="ex-start">
+          <span class="ex-label">{tr('ex.start')}</span>
+          <span class="ex-select">
+            <select data-ex-start>
+              {groups.map((g) => (
+                <optgroup label={g.label}>
+                  {g.states.map((s) => (
+                    <option value={s.id} selected={s.id === graph.start}>{s.name} · {s.roleLabel}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </span>
+        </label>
+        <div class="ex-mode" role="group" aria-label={tr('ex.mode')}>
+          {modes.map((m) => (
+            <button type="button" class="chip" data-mode={m.id} aria-pressed={m.id === 'ambos' ? 'true' : 'false'}>{m.label}</button>
+          ))}
+        </div>
+        <div class="ex-actions">
+          <button type="button" class="btn ex-btn" data-ex-undo disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2 7l4 4M2 7h8a4 4 0 0 1 0 8H8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            {tr('ex.undo')}
+          </button>
+          <button type="button" class="btn ex-btn" data-ex-restart>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M12 1v3.3H8.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            {tr('ex.restart')}
+          </button>
+        </div>
+      </div>
+
+      <div class="ex-board">
+        <nav class="ex-trail" aria-label={tr('ex.trail')} data-ex-trail>
+          <ol></ol>
+          <span class="ex-trail__dot" aria-hidden="true"></span>
+        </nav>
+        <dl class="ex-score" aria-label={tr('ex.score')}>
+          <div><dt>{tr('ex.points')}</dt><dd data-ex-points>0</dd></div>
+          <div><dt>{tr('ex.moves')}</dt><dd data-ex-moves>0</dd></div>
+        </dl>
+      </div>
+
+      <div class="ex-stage">
+        <article class="ex-card" data-ex-card data-flip-id="ex-card" aria-labelledby="ex-name"></article>
+        <div class="ex-exits" data-ex-exits></div>
+      </div>
+      <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-ex-live></p>
+    </div>
+  </div>
+  <script type="application/json" data-ex-graph set:html={json} />
+</section>
+
+<script>
+  import { initExplorer } from '../../scripts/explorer/explorer';
+  document.querySelectorAll<HTMLElement>('#explorer').forEach(initExplorer);
+</script>

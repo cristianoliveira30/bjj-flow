@@ -1,0 +1,88 @@
+/* Flow Map. Ink on mat: one line color, style by family; red only where the fight ends. */
+
+.flow-map { border-top: 1px solid var(--line); }
+.map-head {
+  display: grid; gap: var(--space-4) var(--space-6); align-items: end; margin-bottom: var(--space-5);
+}
+.map-head h2 { font-size: var(--step-4); }
+.map-intro { display: grid; gap: var(--space-3); }
+.map-lead { font-size: var(--step-1); line-height: 1.35; color: var(--muted); max-width: 40ch; }
+.map-stats { font-weight: 600; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; }
+.map-legend {
+  list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4);
+  font-size: var(--step--1); color: var(--muted);
+}
+.map-legend li { display: inline-flex; align-items: center; gap: 0.6em; }
+.map-legend svg { width: 40px; height: 8px; overflow: visible; }
+@media (min-width: 900px) { .map-head { grid-template-columns: 1fr 1fr; } }
+
+.map-scroll {
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin;
+  border-block: 1px solid var(--line);
+}
+.map-canvas { min-width: 1040px; }
+.map-scroll-hint { display: none; font-size: var(--step--1); margin-bottom: var(--space-2); }
+@media (max-width: 1039px) { .map-scroll-hint { display: block; } }
+
+.map-cols {
+  list-style: none; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.map-cols li {
+  display: grid; gap: 0.2em; align-content: start; padding: var(--space-3) var(--space-2) var(--space-3) calc(100% * 4 / 155);
+  font-family: var(--font-display); text-transform: uppercase; font-size: var(--step-0); line-height: 1;
+  border-left: 1px solid var(--line);
+}
+.map-cols li span { font-family: var(--font-body); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; color: var(--muted); }
+.map-cols__end { color: var(--accent-text); }
+
+.map-svg { width: 100%; height: auto; overflow: visible; font-family: var(--font-body); }
+.map-guides line { stroke: var(--line); stroke-width: 1; opacity: 0.6; }
+.map-tree path { fill: none; stroke: var(--line); stroke-width: 1; }
+
+/* edges */
+.map-edge {
+  fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-opacity: 0.8; stroke-linecap: round;
+  transition: stroke-opacity 0.25s, stroke-width 0.25s, stroke 0.25s;
+}
+.map-edge--reversal { stroke-dasharray: 7 5; stroke-linecap: butt; }
+.map-edge--recover { stroke-dasharray: 0.5 5; stroke-width: 1.8; }
+.map-edge--pull { stroke-dasharray: 14 4 2 4; stroke-linecap: butt; }
+.map-edge--sub { stroke: var(--red); stroke-opacity: 0.9; stroke-width: 1.7; }
+.map-legend .map-edge { stroke-opacity: 1; stroke-width: 2; }
+.map-legend .map-edge--recover { stroke-width: 2.6; }
+.map-draw { fill: none; stroke: #fff; stroke-width: 8; } /* mask luminance only, never visible */
+
+/* nodes */
+.map-node { cursor: pointer; outline: none; }
+.map-node__hit { fill: transparent; }
+.map-node__dot { fill: var(--text); stroke: var(--bg); stroke-width: 2; transition: r 0.25s var(--ease-out); }
+.map-node text {
+  fill: var(--text); font-size: 12.5px; font-weight: 500;
+  paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round;
+  transition: fill 0.2s, opacity 0.25s;
+}
+.map-node text.is-root { font-weight: 700; font-size: 13.5px; }
+.map-node.is-isolated .map-node__dot { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+.map-node.is-isolated text { fill: var(--muted); }
+.map-node:focus-visible .map-node__hit { stroke: var(--accent-text); stroke-width: 2; }
+.map-node:hover text, .map-node:focus-visible text { text-decoration: underline; text-underline-offset: 3px; }
+
+.map-node--end .map-node__dot { fill: var(--red); stroke: none; }
+.map-node__ring { fill: none; stroke: var(--red); stroke-width: 1.5; opacity: 0.5; }
+.map-node .map-end-label {
+  font-family: var(--font-display); text-transform: uppercase; font-size: 21px; font-weight: 400; letter-spacing: 0.01em;
+  fill: var(--accent-text); stroke-width: 6px;
+}
+
+/* tracing: hovered/focused node, its edges and neighbours stay; the rest steps back */
+.map-svg.is-tracing .map-edge { stroke-opacity: 0.07; }
+.map-svg.is-tracing .map-edge.is-on { stroke-opacity: 1; stroke-width: 2.2; stroke: var(--text); }
+.map-svg.is-tracing .map-edge--sub.is-on { stroke: var(--red); }
+.map-svg.is-tracing .map-node:not(.is-on) text { opacity: 0.25; }
+.map-svg.is-tracing .map-node:not(.is-on) .map-node__dot { opacity: 0.35; }
+.map-svg.is-tracing .map-node.is-focus text { font-weight: 800; }
+.map-svg.is-tracing .map-tree { opacity: 0.3; }
+
+.map-caption { margin-top: var(--space-3); font-size: var(--step--1); color: var(--muted); min-height: 1.6em; }
+.map-caption b { color: var(--text); }
