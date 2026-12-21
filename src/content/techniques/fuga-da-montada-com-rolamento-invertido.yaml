@@ -1,0 +1,19 @@
+nome: { pt: Saída da montada com rolamento invertido, en: Mount escape with an inverted roll }
+tipo: fuga
+faixa_minima: branca
+apelidos: [Rolamento invertido, Inverted roll escape]
+transicoes:
+  - id: fuga-da-montada-com-rolamento-invertido
+    de: montada/baixo
+    para: guarda-aberta/baixo
+    pontos: 0
+passos:
+  - texto: { pt: "Feche os cotovelos e traga o adversário para cima do seu quadril", en: "Close your elbows and bring your opponent down onto your hips" }
+  - texto: { pt: "Com as mãos por dentro dos braços dele, pegue no pano da axila e dê uma upa para um lado até ele apoiar as duas mãos no chão", en: "Hands inside their arms, grab the gi at the armpit and bridge to one side until they post both hands on the mat" }
+    detalhe: { pt: "Não tente fazer de uma vez: uma upa, volte o quadril ao chão e dê a segunda", en: "Don't try it in one go: bridge, bring your hips back down, then bridge again" }
+  - texto: { pt: "Aproxime a mão do pano da axila e role invertido, passando o pescoço para o lado oposto", en: "Bring your hand closer to the armpit grip and roll inverted, turning your neck to the opposite side" }
+  - texto: { pt: "Jogue-o para dentro das suas pernas: ataque o pé (botinha) ou faça a fuga de quadril e fique de frente", en: "Throw them between your legs: attack the foot (straight ankle lock) or hip-escape and square up" }
+    erro: { pt: "Fazer sem flexibilidade e forçar o pescoço: é uma saída para quem é mais elástico", en: "Forcing it without the mobility and loading your neck: this escape suits more flexible players" }
+midia:
+  videos:
+    - { youtube: PT-IifpEp6o, inicio: "4:33", fim: "7:19", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: fuga-da-montada-com-rolamento-invertido, titulo: { pt: "Saída da montada com rolamento invertido (adaptação para quem é elástico)", en: "Mount escape with an inverted roll (an adaptation for flexible players)" } }
