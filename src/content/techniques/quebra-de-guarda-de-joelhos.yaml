@@ -1,0 +1,25 @@
+nome: { pt: Abertura da guarda de joelhos, en: Kneeling guard break }
+tipo: transicao
+faixa_minima: branca
+apelidos: [Abertura de joelhos, Quebra de guarda de joelhos, Kneeling guard opening]
+transicoes:
+  - id: quebra-de-guarda-de-joelhos
+    modalidade: kimono
+    de: guarda-fechada/cima
+    para: guarda-aberta/cima
+    exige: [pegada-gola, pegada-calca]
+passos:
+  - texto: { pt: "Uma mão na gola com o punho no esterno, braço esticado para manter a distância", en: "One hand on the collar, fist on the sternum, arm straight to keep distance" }
+  - texto: { pt: "Se ele esconder a manga, não vá atrás dela: pegue a costura lateral da calça, cotovelo por dentro da coxa", en: "If they hide the sleeve, don't chase it: grip the side seam of the pants, elbow inside the thigh" }
+    erro: { pt: "Estender o braço atrás da manga: é assim que se toma chave de braço", en: "Reaching for the sleeve: that's how you get armbarred" }
+  - texto: { pt: "Joelho do lado da gola atrás do cóccix dele; a outra perna aberta para trás, alinhada com a cabeça dele", en: "Knee on the collar side behind their tailbone; the other leg wide behind you, lined up with their head" }
+    erro: { pt: "Base atrás do próprio joelho: sua perna escora a dele e a guarda não abre", en: "Base behind your own knee: your leg props theirs and the guard won't open" }
+  - texto: { pt: "Leve o cotovelo para o chão e expanda as costas até os pés dele se soltarem", en: "Drive the elbow toward the mat and expand your back until their ankles open" }
+  - texto: { pt: "Controle a coxa e passe a perna por cima; esconda o braço de baixo para não tomar kimura", en: "Keep the thigh controlled and step over; hide your near arm so you don't get kimura'd" }
+    erro: { pt: "Soltar a coxa dele: ele sobe a perna e encaixa o triângulo", en: "Letting go of the thigh: they raise the leg and lock a triangle" }
+contras: []
+encadeia: [passagem-de-joelho, passagem-toreando]
+descricao: { pt: "Abrir a guarda fechada sem ficar em pé, com pegada na gola e na calça.", en: "Opening the closed guard without standing, using collar and pant grips." }
+midia:
+  videos:
+    - { youtube: O_C0YX_IYeQ, inicio: "14:10", fim: "21:33", canal: "BJJconceitual", modalidade: kimono, idioma: pt, transicao: quebra-de-guarda-de-joelhos, titulo: { pt: "Abertura de joelhos: pegada na calça, cotovelo na coxa e joelho no cóccix", en: "Kneeling guard break: pants grip, elbow on thigh, knee at the tailbone" } }

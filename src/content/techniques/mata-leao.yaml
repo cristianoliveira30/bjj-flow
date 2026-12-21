@@ -16,3 +16,6 @@ passos:
     erro: { pt: "Apertar a mandíbula em vez do pescoço", en: "Squeezing the jaw instead of the neck" }
     detalhe: { pt: "Mantenha os ganchos: sem eles, ele escorrega para fora", en: "Keep your hooks in: without them they slide out" }
 encadeia: [estrangulamento-arco-e-flecha, armlock]
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "17:55", fim: "18:52", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: mata-leao, titulo: { pt: "Mata-leão partindo das costas", en: "Rear naked choke from back control" } }

@@ -32,6 +32,7 @@ export interface ClientExit {
   req: string[];
   href: string;
   sub?: string; // "Chave · Cotovelo"
+  vid?: string; // technique page anchor of the first video showing this transition
 }
 
 export interface ClientGraph {
@@ -72,6 +73,7 @@ export function toClientGraph(g: Graph, lang: Lang): ClientGraph {
   for (const tr of g.transitions) {
     const tech = g.technique.get(tr.tecnica)!.data;
     const sub = tech.finalizacao;
+    const vi = tech.midia.videos.findIndex((v) => v.transicao === tr.id);
     (exits[tr.de] ??= []).push({
       id: tr.id,
       tech: tr.tecnica,
@@ -82,6 +84,7 @@ export function toClientGraph(g: Graph, lang: Lang): ClientGraph {
       mod: tr.modalidade,
       req: tr.exige.map((r) => ctlName(r.id)),
       href: href.technique(lang, tr.tecnica),
+      ...(vi >= 0 && { vid: `${href.technique(lang, tr.tecnica)}#video-${vi}` }),
       ...(sub && { sub: `${label(finalizacaoTipoLabel, sub.tipo, lang)} · ${label(alvoLabel, sub.alvo, lang)}` }),
     });
   }

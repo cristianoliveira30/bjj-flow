@@ -14,3 +14,6 @@ passos:
   - texto: { pt: "Coloque o peito sobre as costas e os ombros dele, prendendo-o para baixo", en: "Put your chest on their back and shoulders, pinning them down" }
   - texto: { pt: "Estique as pernas e caminhe em direção à cabeça dele, como o ponteiro de um relógio", en: "Sprawl your legs and walk toward their head, like the hand of a clock" }
     erro: { pt: "Ficar de joelhos sem pesar: ele rola e escapa", en: "Staying on your knees without weight: they roll out" }
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "16:46", fim: "17:54", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: estrangulamento-relogio, titulo: { pt: "Relógio nos quatro apoios", en: "Clock choke from turtle" } }

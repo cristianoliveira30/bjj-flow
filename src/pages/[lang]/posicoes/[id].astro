@@ -7,6 +7,7 @@ import ModalidadeTag from '../../../components/content/ModalidadeTag.astro';
 import PointsTag from '../../../components/content/PointsTag.astro';
 import StatePill from '../../../components/content/StatePill.astro';
 import TipoIcon from '../../../components/content/TipoIcon.astro';
+import VideoList from '../../../components/content/VideoList.astro';
 import '../../../components/content/content.css';
 import { href, langs, tx, type Lang } from '../../../i18n/ui';
 import { categoriaLabel, label, papelLabel, tipoLabel, tipoPlural } from '../../../i18n/terms';
@@ -173,6 +174,17 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ca
       </section>
     ))}
   </section>
+
+  {d.videos.length > 0 && (
+    <section class="section container" id="videos" aria-labelledby="h-vid">
+      <header class="c-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">02</span>
+        <h2 id="h-vid">{p('vid.title')}</h2>
+        <p>{p('vid.hint')}</p>
+      </header>
+      <VideoList videos={d.videos} lang={lang} />
+    </section>
+  )}
 
   <div class="container back" data-reveal>
     <a class="btn" href={href.positions(lang)}>

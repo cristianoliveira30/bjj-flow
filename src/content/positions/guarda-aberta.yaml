@@ -1,3 +1,5 @@
 nome: { pt: Guarda aberta, en: Open guard }
 categoria: guarda
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+videos:
+  - { youtube: pMpeSLi-q80, inicio: "0:22", fim: "2:22", canal: "Felipe Siqueira Jiu Jitsu", modalidade: sem-kimono, idioma: pt, titulo: { pt: "Guarda aberta com e sem kimono: pernas por fora ou por dentro do quadril", en: "Open guard in gi vs no-gi: legs outside or inside the hips" } }

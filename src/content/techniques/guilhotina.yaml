@@ -21,3 +21,6 @@ passos:
   - texto: { pt: "Estenda o corpo (quadril para frente na guarda, peito para cima em pé) e puxe o antebraço para cima", en: "Extend your body (hips forward in guard, chest up when standing) and pull your forearm upward" }
     detalhe: { pt: "O aperto vem do corpo inteiro, não só dos braços", en: "The squeeze comes from your whole body, not just your arms" }
 encadeia: [raspagem-de-quadril, kimura]
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "35:56", fim: "37:27", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: guilhotina-em-pe, titulo: { pt: "Guilhotina em pé (e puxando para a guarda)", en: "Standing guillotine (and pulling guard)" } }

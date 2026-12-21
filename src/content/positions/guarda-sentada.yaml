@@ -2,3 +2,7 @@ nome: { pt: Guarda sentada, en: Seated guard }
 pai: guarda-aberta
 categoria: guarda
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+videos:
+  - { youtube: pMpeSLi-q80, inicio: "2:22", fim: "3:27", canal: "Felipe Siqueira Jiu Jitsu", modalidade: sem-kimono, idioma: pt, titulo: { pt: "Por que jogar sentado sem kimono: pés protegidos das chaves de perna", en: "Why play seated guard in no-gi: feet hidden from leg locks" } }
+  - { youtube: pMpeSLi-q80, inicio: "4:50", fim: "5:51", canal: "Felipe Siqueira Jiu Jitsu", modalidade: sem-kimono, idioma: pt, titulo: { pt: "Guarda sentada serve com e sem kimono; pernas por fora do quadril limitam", en: "Seated guard works in gi and no-gi; legs outside the hips are limiting" } }
+  - { youtube: pMpeSLi-q80, inicio: "7:44", fim: "8:36", canal: "Felipe Siqueira Jiu Jitsu", modalidade: sem-kimono, idioma: pt, titulo: { pt: "Esgrima na guarda sentada sem kimono", en: "Hand fighting (underhook battle) from no-gi seated guard" } }

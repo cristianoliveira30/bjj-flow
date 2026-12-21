@@ -1,0 +1,91 @@
+---
+// Privacy-friendly YouTube facade: thumbnail + link until clicked, then a youtube-nocookie iframe
+// that plays only the segment. Without JS it stays a plain link to YouTube at the start time.
+import ModalidadeTag from './ModalidadeTag.astro';
+import type { Video } from '../../content.config';
+import { pg } from '../../i18n/pages';
+import type { Lang } from '../../i18n/ui';
+import { formatTime, parseTime } from '../../lib/time';
+
+interface Props { video: Video; lang: Lang; id?: string }
+const { video: v, lang, id } = Astro.props;
+const p = pg(lang);
+const start = parseTime(v.inicio);
+const end = parseTime(v.fim);
+const dur = formatTime(end - start);
+const title = v.titulo[lang];
+const watch = `https://www.youtube.com/watch?v=${v.youtube}&t=${start}s`;
+const embed = new URL(`https://www.youtube-nocookie.com/embed/${v.youtube}`);
+const params: Record<string, string> = { start: `${start}`, end: `${end}`, autoplay: '1', rel: '0', modestbranding: '1', playsinline: '1' };
+// English pages: force English captions (YouTube auto-translates the Portuguese auto-captions)
+if (lang === 'en') Object.assign(params, { cc_load_policy: '1', cc_lang_pref: 'en', hl: 'en' });
+for (const [k, val] of Object.entries(params)) embed.searchParams.set(k, val);
+---
+
+<figure class="vid" id={id}>
+  <a class="vid-stage" href={watch} data-yt={embed.href} data-yt-title={title} aria-label={p('vid.play', { title, dur })}>
+    <img src={`https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`} width="480" height="360" loading="lazy" decoding="async" alt="" />
+    <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+    <span class="vid-dur" aria-hidden="true">{v.inicio}–{v.fim} · {dur}</span>
+  </a>
+  <figcaption class="vid-cap">
+    <p class="vid-title">{title}</p>
+    <p class="vid-meta">
+      <ModalidadeTag modalidade={v.modalidade} lang={lang} />
+      <span>{p('vid.audio', { lang: p(`vid.lang.${v.idioma}`) })}</span>
+      <span>{p('vid.channel')}: <a href={watch} rel="noopener" target="_blank">{v.canal}</a></span>
+    </p>
+  </figcaption>
+</figure>
+
+<script>
+  // One delegated listener for every facade on the page.
+  const swap = (a: HTMLAnchorElement) => {
+    const f = document.createElement('iframe');
+    f.src = a.dataset.yt!;
+    f.title = a.dataset.ytTitle!;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    f.className = 'vid-frame';
+    a.replaceWith(f);
+    f.focus();
+  };
+  const facade = (e: Event) => (e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[data-yt]') : null);
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-yt]')) a.setAttribute('role', 'button');
+  document.addEventListener('click', (e) => {
+    const a = facade(e);
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    swap(a);
+  });
+  // role=button: Space activates too (Enter already fires click on links)
+  document.addEventListener('keydown', (e) => {
+    const a = facade(e);
+    if (a && e.key === ' ') { e.preventDefault(); swap(a); }
+  });
+</script>
+
+<style>
+  .vid { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+  .vid-stage, :global(.vid-frame) {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; background: #000;
+  }
+  :global(.vid-frame) { height: auto; }
+  .vid-stage img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out), opacity 0.3s; opacity: 0.85; }
+  .vid-stage:hover img { transform: scale(1.03); opacity: 1; }
+  .vid-stage:focus-visible { outline-offset: 3px; }
+  .vid-play {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 4rem; height: 4rem; border-radius: 50%;
+    display: grid; place-items: center; background: rgb(0 0 0 / 0.6); border: 2px solid #fff; transition: scale 0.3s var(--ease-out);
+  }
+  .vid-stage:hover .vid-play, .vid-stage:focus-visible .vid-play { scale: 1.1; }
+  .vid-play svg { width: 1.6rem; height: 1.6rem; fill: #fff; margin-left: 0.2rem; }
+  .vid-dur {
+    position: absolute; right: var(--space-2); bottom: var(--space-2); padding: 0.15em 0.6em; border-radius: 4px;
+    background: rgb(0 0 0 / 0.75); color: #fff; font-size: var(--step--1); font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .vid-title { font-weight: 700; line-height: 1.3; }
+  .vid-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 1em; font-size: var(--step--1); color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .vid-stage img, .vid-play { transition: none; } }
+</style>

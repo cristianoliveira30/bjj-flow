@@ -27,6 +27,10 @@ export function validate(positions: Position[], techniques: Technique[], control
   };
 
   for (const t of techniques) {
+    const own = new Set(t.data.transicoes.map((tr) => tr.id));
+    for (const v of t.data.midia.videos)
+      if (v.transicao && !own.has(v.transicao))
+        problems.push(`${t.id} › vídeo ${v.youtube}@${v.inicio}: transição "${v.transicao}" não existe nesta técnica`);
     for (const tr of t.data.transicoes) {
       const where = `${t.id} › ${tr.id}`;
       if (seen.has(tr.id)) problems.push(`${where}: id de transição repetido`);
@@ -40,6 +44,8 @@ export function validate(positions: Position[], techniques: Technique[], control
     }
   }
   for (const p of positions) {
+    for (const v of p.data.videos)
+      if (v.transicao) problems.push(`${p.id} › vídeo ${v.youtube}@${v.inicio}: "transicao" só vale em vídeos de técnicas`);
     // walk up the parent chain: catches self-parenting and cycles
     const chain = new Set<string>();
     for (let cur: Position | undefined = p; cur?.data.pai; cur = pos.get(cur.data.pai.id)) {

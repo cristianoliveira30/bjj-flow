@@ -20,6 +20,27 @@ transicoes:
   - id: armlock-da-montada-tecnica
     de: montada-tecnica/cima
     para: null
+  - id: armlock-do-100kg
+    de: 100kg/cima
+    para: null
+    exige: [underhook]
+    passos:
+      - texto: { pt: "Do 100 kg com a cabeça e o braço presos, solte a cabeça e apoie a mão no chão", en: "From side control holding head and arm, let go of the head and post your hand on the mat" }
+      - texto: { pt: "Puxe-o de lado para você, mantendo o controle do ombro e a mão na cabeça dele", en: "Pull them onto their side toward you, keeping shoulder control and a hand on their head" }
+      - texto: { pt: "Passe a perna de longe por cima da cabeça dele (troca de base, com o joelho nas costelas)", en: "Step your far leg over their head (base switch, knee on the ribs)" }
+        erro: { pt: "Tirar o peso do ombro dele durante a troca: ele senta e recupera o braço", en: "Taking your weight off their shoulder during the switch: they sit up and pull the arm out" }
+      - texto: { pt: "Caia para a chave de braço com os joelhos fechados, polegar dele para cima, e levante o quadril devagar", en: "Fall back into the armbar with your knees squeezed, their thumb up, and lift your hips slowly" }
+  - id: armlock-da-aranha
+    modalidade: kimono
+    de: aranha/baixo
+    para: null
+    exige: [pegada-manga, pe-no-biceps]
+    passos:
+      - texto: { pt: "Estenda a perna do bíceps com uma fuga de quadril para o lado oposto e quebre a pegada dele", en: "Extend the biceps leg with a hip escape to the opposite side to break their grip" }
+      - texto: { pt: "Pé livre no quadril dele; segure um braço só com as duas mãos e puxe a mão dele para o seu bolso", en: "Free foot on their hip; hold one arm with both hands and pull their hand toward your pocket" }
+      - texto: { pt: "Aperte os dois joelhos no ombro dele, como um sanduíche", en: "Squeeze both knees on their shoulder like a sandwich" }
+      - texto: { pt: "Empurre o braço para o outro lado e leve os dois joelhos em direção ao chão", en: "Push the arm across and drive both knees toward the mat" }
+        detalhe: { pt: "Entra rápido: aplique devagar no treino", en: "It comes on fast: apply it slowly in training" }
 passos:
   - texto: { pt: Isole um braço e prenda o punho, en: Isolate one arm and control the wrist }
   - texto: { pt: Aproxime o quadril do ombro dele, en: Bring your hips close to their shoulder }
@@ -29,4 +50,13 @@ passos:
   - texto: { pt: Polegar dele para cima, levante o quadril devagar, en: Their thumb pointing up, lift your hips slowly }
     detalhe: { pt: Devagar — no treino o parceiro precisa de tempo para bater, en: Slowly — in training your partner needs time to tap }
 encadeia: [triangulo, omoplata]
-midia: { animacao: armlock }
+midia:
+  animacao: armlock
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "0:22", fim: "2:03", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: armlock-da-montada, titulo: { pt: "Chave de braço na montada", en: "Armbar from mount" } }
+    - { youtube: NJV0HIN5GWI, inicio: "8:11", fim: "9:38", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: armlock-do-100kg, titulo: { pt: "Chave de braço do 100 kg", en: "Armbar from side control" } }
+    - { youtube: NJV0HIN5GWI, inicio: "9:39", fim: "11:06", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: armlock-do-joelho-na-barriga, titulo: { pt: "Chave de braço partindo do joelho na barriga", en: "Armbar from knee on belly" } }
+    - { youtube: NJV0HIN5GWI, inicio: "20:13", fim: "21:44", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: armlock-das-costas, titulo: { pt: "Chave de braço partindo das costas", en: "Armbar from back control" } }
+    - { youtube: NJV0HIN5GWI, inicio: "21:52", fim: "23:22", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: armlock-da-guarda, titulo: { pt: "Chave de braço partindo da guarda fechada", en: "Armbar from closed guard" } }
+    - { youtube: NJV0HIN5GWI, inicio: "33:26", fim: "34:36", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: armlock-da-aranha, titulo: { pt: "Chave de braço da guarda aranha", en: "Armbar from spider guard" } }
+    - { youtube: HAZyWEEfQxE, inicio: "1:11", fim: "2:11", canal: "Manual do Jiu-Jitsu", modalidade: sem-kimono, idioma: pt, transicao: armlock-da-guarda, titulo: { pt: "Chave de braço da guarda fechada (sem kimono)", en: "Armbar from closed guard (no-gi)" } }

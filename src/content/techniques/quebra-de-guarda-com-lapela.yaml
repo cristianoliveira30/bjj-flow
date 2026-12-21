@@ -1,0 +1,23 @@
+nome: { pt: Abertura da guarda com a lapela, en: Lapel-trap guard break }
+tipo: transicao
+faixa_minima: azul
+apelidos: [Saída com a lapela, Laçar o braço com a lapela]
+transicoes:
+  - id: quebra-de-guarda-com-lapela
+    modalidade: kimono
+    de: guarda-fechada/cima
+    para: guarda-aberta/cima
+    exige: [pegada-lapela]
+passos:
+  - texto: { pt: "Com postura, disfarce e lace um braço dele com a própria lapela (ou só segure o punho)", en: "From posture, disguise it and wrap one of their arms with their own lapel (or just grip the wrist)" }
+    detalhe: { pt: "O conceito é prender aquele braço; a lapela só deixa a pegada mais firme", en: "The idea is to trap that arm; the lapel just makes the grip stronger" }
+  - texto: { pt: "Cabeça para baixo junto ao ombro do braço preso, a outra mão atrás, e levante o quadril", en: "Head down by the trapped arm's shoulder, other hand behind, and lift your hips" }
+  - texto: { pt: "Passe a ponta da lapela para a outra mão", en: "Pass the lapel tail to your other hand" }
+  - texto: { pt: "Troque a base, jogando o peso na coxa do lado do braço preso, com o ombro baixo", en: "Switch your base, dropping your weight onto the thigh on the trapped arm's side, shoulder low" }
+    erro: { pt: "Deixar o ombro alto: ele encaixa o joelho na frente", en: "Letting your shoulder rise: they get a knee in front" }
+  - texto: { pt: "Expanda até os pés abrirem e passe a perna, ou testa no chão e pule para o outro lado", en: "Expand until the ankles open and step over, or forehead on the mat and hop to the other side" }
+encadeia: [chave-de-pe-reta]
+descricao: { pt: "Abertura de guarda mais elaborada: prende um braço com a lapela dele e abre com o peso.", en: "A more elaborate guard break: trap one arm with their own lapel and open it with your weight." }
+midia:
+  videos:
+    - { youtube: O_C0YX_IYeQ, inicio: "31:03", fim: "36:24", canal: "BJJconceitual", modalidade: kimono, idioma: pt, transicao: quebra-de-guarda-com-lapela, titulo: { pt: "Abertura laçando o braço com a própria lapela", en: "Guard break trapping the arm with their own lapel" } }

@@ -1,0 +1,23 @@
+nome: { pt: Gola rodada, en: Loop choke }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Gola rodada, Loop choke, Estrangulamento de gola rodada]
+finalizacao: { tipo: estrangulamento, alvo: pescoco }
+transicoes:
+  - id: gola-rodada-da-guarda
+    modalidade: kimono
+    de: guarda-fechada/baixo
+    para: null
+    exige: [pegada-gola]
+passos:
+  - texto: { pt: "Pegue a gola do mesmo lado, rasa, com os nós dos dedos na clavícula dele, como um soco", en: "Take a shallow same-side collar grip, knuckles on their collarbone like a punch" }
+    erro: { pt: "Pegar a gola funda demais: atrapalha a volta do braço por cima da cabeça", en: "Gripping too deep: it gets in the way when your arm goes over the head" }
+  - texto: { pt: "Quebre a postura dele puxando com os braços e as pernas", en: "Break their posture pulling with your arms and legs" }
+  - texto: { pt: "Quando ele subir de volta, acompanhe e passe o cotovelo da pegada por cima da cabeça dele", en: "As they come back up, follow them and bring the gripping elbow up and over their head" }
+    detalhe: { pt: "O antebraço fica atrás da nuca; a outra mão encosta no seu próprio cotovelo", en: "Your forearm ends up behind their neck; the free hand meets your own elbow" }
+  - texto: { pt: "Torça a gola, faça uma fuga de quadril e empurre o cotovelo para cima e por cima, devagar", en: "Twist the collar, hip escape and drive the elbow up and over, slowly" }
+encadeia: [armlock, triangulo]
+descricao: { pt: "Estrangulamento de gola da guarda fechada: a gola dá a volta no pescoço quando o braço passa por cima da cabeça.", en: "A collar choke from closed guard: the collar loops around the neck as your arm goes over the head." }
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "30:42", fim: "32:10", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: gola-rodada-da-guarda, titulo: { pt: "Gola rodada da guarda fechada", en: "Loop choke (gola rodada) from closed guard" } }

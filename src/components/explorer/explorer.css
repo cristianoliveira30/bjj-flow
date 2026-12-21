@@ -196,6 +196,7 @@ button.ex-step__state:hover { color: var(--text); border-color: var(--muted); }
 }
 .ex-exit__link:hover { color: var(--text); background: var(--surface); }
 .ex-exit__link:focus-visible { outline-offset: -2px; }
+.ex-exit__vid { width: 2.5rem; }
 
 /* dead end / end of fight */
 .ex-msg {

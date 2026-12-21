@@ -6,9 +6,10 @@ import Theory from '../../../components/fundamentals/Theory.astro';
 import Belts from '../../../components/fundamentals/Belts.astro';
 import Practices from '../../../components/fundamentals/Practices.astro';
 import History from '../../../components/fundamentals/History.astro';
+import VideoList from '../../../components/content/VideoList.astro';
 import '../../../components/content/content.css';
 import { langs, type Lang } from '../../../i18n/ui';
-import { badPractices, fu, goodPractices } from '../../../i18n/fundamentals';
+import { badPractices, fu, fundamentalsVideos, goodPractices } from '../../../i18n/fundamentals';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
@@ -20,6 +21,7 @@ const toc = [
   { id: 'boas-praticas', label: f('toc.boas') },
   { id: 'mas-praticas', label: f('toc.mas') },
   { id: 'historia', label: f('toc.historia') },
+  { id: 'assistir', label: f('toc.assistir') },
 ];
 // +1: Anton's M/N/D run wider than the 0.48em average content.css assumes
 const chars = Math.max(...f('title').split(/\s+/).map((w) => w.length)) + 1;
@@ -41,6 +43,14 @@ const chars = Math.max(...f('title').split(/\s+/).map((w) => w.length)) + 1;
       <Practices lang={lang} n="03" id="boas-praticas" kind="do" title={f('boas.title')} lead={f('boas.lead')} items={goodPractices} />
       <Practices lang={lang} n="04" id="mas-praticas" kind="dont" title={f('mas.title')} lead={f('mas.lead')} items={badPractices} />
       <History lang={lang} n="05" />
+      <section class="fu-section" id="assistir" aria-labelledby="assistir-title">
+        <header class="c-head fu-head" data-reveal>
+          <span class="c-head-n" aria-hidden="true">06</span>
+          <h2 id="assistir-title">{f('assistir.title')}</h2>
+          <p>{f('assistir.lead')}</p>
+        </header>
+        <VideoList videos={fundamentalsVideos} lang={lang} prefix="assistir" />
+      </section>
     </div>
   </div>
 </Base>

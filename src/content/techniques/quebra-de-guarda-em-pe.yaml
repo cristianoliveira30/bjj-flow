@@ -13,3 +13,8 @@ passos:
   - texto: { pt: "Com uma mão, prenda o tronco dele no chão; com a outra, empurre um joelho dele para baixo", en: "Pin their torso down with one hand and push one of their knees down with the other" }
   - texto: { pt: "Recue levemente o quadril até os pés dele se soltarem", en: "Sink your hips back slightly until their ankles open" }
     detalhe: { pt: "Assim que a guarda abrir, controle as pernas dele para não cair num triângulo", en: "As soon as the guard opens, control their legs so you don't walk into a triangle" }
+midia:
+  videos:
+    - { youtube: O_C0YX_IYeQ, inicio: "9:33", fim: "14:10", canal: "BJJconceitual", modalidade: kimono, idioma: pt, transicao: quebra-de-guarda-em-pe, titulo: { pt: "Postura (gola e manga) e abertura em pé segurando a manga", en: "Posture (collar and sleeve) and standing guard break with a sleeve grip" } }
+    - { youtube: O_C0YX_IYeQ, inicio: "21:33", fim: "26:02", canal: "BJJconceitual", modalidade: kimono, idioma: pt, transicao: quebra-de-guarda-em-pe, titulo: { pt: "Abertura em pé sem pegada: mãos no quadril, braços estendidos", en: "Standing break without a grip: hands on the hips, arms straight" } }
+    - { youtube: O_C0YX_IYeQ, inicio: "26:02", fim: "31:03", canal: "BJJconceitual", modalidade: kimono, idioma: pt, transicao: quebra-de-guarda-em-pe, titulo: { pt: "Abertura com joelho espetado na barriga e defesa da omoplata", en: "Knee-wedge guard break and beating the omoplata counter" } }

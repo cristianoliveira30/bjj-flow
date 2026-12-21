@@ -19,3 +19,7 @@ passos:
   - texto: { pt: "Vá para o lado oposto ao braço preso, com a cabeça colada no braço dele", en: "Move to the side opposite the trapped arm, your head tight against their arm" }
     erro: { pt: "Apertar ainda na montada ou na meia-guarda, sem sair para o lado", en: "Squeezing while still in mount or half guard, without moving to the side" }
   - texto: { pt: "Abra a perna de fora, baixe o peito e feche os cotovelos", en: "Sprawl your outside leg, drop your chest and squeeze your elbows" }
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "3:21", fim: "4:45", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: triangulo-de-braco-da-montada, titulo: { pt: "Katagatame (triângulo de braço) na montada", en: "Arm triangle (kata gatame) from mount" } }
+    - { youtube: NJV0HIN5GWI, inicio: "13:56", fim: "15:14", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: triangulo-de-braco-do-100kg, titulo: { pt: "Katagatame (triângulo de braço) do 100 kg", en: "Arm triangle (kata gatame) from side control" } }

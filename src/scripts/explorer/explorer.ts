@@ -10,6 +10,7 @@ const ENTITY: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;',
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ENTITY[c]);
 const ARROW = '<svg class="ex-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const OUT = '<svg class="ex-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const PLAY = '<svg class="ex-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l8-5z" fill="currentColor"/></svg>';
 const SWAP = '<svg class="ex-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h11l-3-3M14 11H3l3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 
 export function initExplorer(root: HTMLElement) {
@@ -101,6 +102,7 @@ export function initExplorer(root: HTMLElement) {
           ${req}
           ${pts}
         </button>
+        ${e.vid ? `<a class="ex-exit__link ex-exit__vid" href="${esc(e.vid)}" aria-label="${esc(fill(t['ex.video'], { name: e.name }))}">${PLAY}</a>` : ''}
         <a class="ex-exit__link" href="${esc(e.href)}" aria-label="${esc(fill(t['ex.techniquePage'], { name: e.name }))}">${OUT}</a>
       </li>`;
   }

@@ -9,6 +9,7 @@ import StatePill from '../../../components/content/StatePill.astro';
 import StepList from '../../../components/content/StepList.astro';
 import TechniqueCard from '../../../components/content/TechniqueCard.astro';
 import TipoIcon from '../../../components/content/TipoIcon.astro';
+import VideoList from '../../../components/content/VideoList.astro';
 import '../../../components/content/content.css';
 import { href, langs, tx, type Lang } from '../../../i18n/ui';
 import { alvoLabel, finalizacaoTipoLabel, label, modalidadeLabel, papelLabel, tipoLabel } from '../../../i18n/terms';
@@ -64,6 +65,9 @@ const at = ordered.findIndex((o) => o.id === t.id);
 const prev = at > 0 ? ordered[at - 1] : undefined;
 const next = at < ordered.length - 1 ? ordered[at + 1] : undefined;
 
+const videos = d.midia.videos;
+const videoFor = (trId: string) => videos.findIndex((v) => v.transicao === trId);
+
 const sectionN = (() => { let n = 0; return () => String(++n).padStart(2, '0'); })();
 const isSub = !!d.finalizacao;
 const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(tipoLabel, d.tipo, lang)}. ${transitions.map((tr) => `${stateText(tr.de)} → ${stateText(tr.para)}`).filter((v, i, a) => a.indexOf(v) === i).join('; ')}.`;
@@ -99,7 +103,11 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
           <circle class="node" cx="58" cy="150" r="9" />
           <circle class:list={['node', 'node--to', { 'node--end': isSub }]} cx="264" cy="138" r="9" />
         </svg>
-        <p class="media-badge"><span class="media-dot" aria-hidden="true"></span>{p('tec.media')}</p>
+        {videos.length ? (
+          <a class="media-badge media-badge--link" href="#videos"><span class="media-play" aria-hidden="true">▶︎</span>{p('vid.badge', { n: videos.length })}</a>
+        ) : (
+          <p class="media-badge"><span class="media-dot" aria-hidden="true"></span>{p('tec.media')}</p>
+        )}
       </div>
       <figcaption>{p('tec.mediaHint')}</figcaption>
     </figure>
@@ -151,6 +159,9 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
                     {v.exige.length ? <span class="chips">{v.exige.map((c) => <ControlChip id={c.id} lang={lang} />)}</span> : <span class="muted">{p('tec.requiresNone')}</span>}
                   </div>
                   {!samePoints && <PointsTag pontos={v.pontos} lang={lang} />}
+                  {videoFor(v.id) >= 0 && (
+                    <a class="route-vid" href={`#video-${videoFor(v.id)}`} aria-label={p('vid.routeLabel')}><span aria-hidden="true">▶︎</span> {p('vid.route')}</a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -159,6 +170,17 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
       })}
     </ul>
   </section>
+
+  {videos.length > 0 && (
+    <section class="section container" id="videos" aria-labelledby="h-vid">
+      <header class="c-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+        <h2 id="h-vid">{p('vid.title')}</h2>
+        <p>{p('vid.hint')}</p>
+      </header>
+      <VideoList videos={videos} lang={lang} />
+    </section>
+  )}
 
   <section class="section container split" aria-labelledby="h-steps">
     <header class="c-head split-head" data-reveal>
@@ -232,6 +254,9 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
   }
   .media-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text); animation: pulse 2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.25; } }
+  .media-badge--link { text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+  .media-badge--link:hover { background: var(--text); color: var(--bg); }
+  .media-play { font-size: 0.8em; }
   .media figcaption { font-size: var(--step--1); color: var(--muted); }
 
   .t-facts {
@@ -257,9 +282,15 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
   }
   .wire-points { position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: var(--surface); padding-inline: var(--space-2); }
   .versions { list-style: none; padding: 0; margin-top: var(--space-4); border-top: 1px solid var(--line); }
-  .version { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-4); padding-top: var(--space-3); }
+  .version { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-2) var(--space-4); padding-top: var(--space-3); }
   .version + .version { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--line); }
   .version-req { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .route-vid {
+    justify-self: start; font-size: var(--step--1); font-weight: 600; white-space: nowrap; text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 0.2em 0.8em;
+  }
+  .route-vid:hover { border-color: var(--text); }
+  #videos { scroll-margin-top: var(--header-h); }
   .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-5); align-items: start; }

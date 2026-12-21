@@ -30,3 +30,8 @@ passos:
   - texto: { pt: "Trave o pé atrás do seu outro joelho e puxe o braço preso para o outro lado do pescoço dele", en: "Lock your foot behind your other knee and pull the trapped arm across their neck" }
   - texto: { pt: "Puxe a cabeça dele para baixo, aperte os joelhos e levante o quadril", en: "Pull their head down, squeeze your knees and lift your hips" }
 encadeia: [armlock, omoplata]
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "25:13", fim: "26:24", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: triangulo-da-guarda, titulo: { pt: "Triângulo da guarda fechada", en: "Triangle choke from closed guard" } }
+    - { youtube: NJV0HIN5GWI, inicio: "32:16", fim: "33:15", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: triangulo-da-aranha, titulo: { pt: "Triângulo da guarda aranha", en: "Triangle choke from spider guard" } }
+    - { youtube: HAZyWEEfQxE, inicio: "2:11", fim: "3:16", canal: "Manual do Jiu-Jitsu", modalidade: sem-kimono, idioma: pt, transicao: triangulo-da-guarda, titulo: { pt: "Triângulo da guarda fechada (sem kimono), em sequência à chave de braço", en: "Triangle choke from closed guard (no-gi), chained from the armbar" } }

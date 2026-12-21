@@ -1,12 +1,32 @@
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { parseTime, TIME_RE } from './lib/time';
 
 // Data ids and values are Portuguese on purpose: BJJ's technical language is Portuguese.
 const texto = z.object({ pt: z.string().min(1), en: z.string().min(1) });
 
 export const papel = z.enum(['cima', 'baixo', 'atacante', 'defensor', 'neutro']);
 export const modalidade = z.enum(['kimono', 'sem-kimono', 'ambos']);
+
+const tempo = z.string().regex(TIME_RE, 'use "m:ss" ou "h:mm:ss"');
+
+// A YouTube segment shown as a demonstration. "idioma" is the audio language.
+const video = z
+  .object({
+    youtube: z.string().regex(/^[\w-]{11}$/, 'id do YouTube (11 caracteres)'),
+    inicio: tempo,
+    fim: tempo,
+    canal: z.string().min(1),
+    modalidade: z.enum(['kimono', 'sem-kimono']),
+    idioma: z.enum(['pt', 'en']),
+    transicao: z.string().optional(), // id of a transition of the same technique; checked in src/lib/graph.ts
+    titulo: texto,
+  })
+  .superRefine((v, ctx) => {
+    if (parseTime(v.fim) <= parseTime(v.inicio)) ctx.addIssue({ code: 'custom', message: `vídeo ${v.youtube}: "fim" precisa vir depois de "inicio"` });
+  });
+export type Video = z.infer<typeof video>;
 
 const controls = defineCollection({
   loader: file('src/content/controls.yaml'),
@@ -29,6 +49,7 @@ const positions = defineCollection({
     papeis: z.partialRecord(papel, z.object({ dominancia: z.number().int().min(0).max(10) })),
     controles_definidores: z.array(reference('controls')).default([]),
     descricao: texto.optional(),
+    videos: z.array(video).default([]),
   }),
 });
 
@@ -70,7 +91,7 @@ const techniques = defineCollection({
       passos: z.array(passo).default([]),
       contras: z.array(reference('techniques')).default([]),
       encadeia: z.array(reference('techniques')).default([]),
-      midia: z.object({ video: z.string().optional(), animacao: z.string().optional() }).default({}),
+      midia: z.object({ animacao: z.string().optional(), videos: z.array(video).default([]) }).default({ videos: [] }),
       descricao: texto.optional(),
     })
     .superRefine((t, ctx) => {

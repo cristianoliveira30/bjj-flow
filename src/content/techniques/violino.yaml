@@ -1,0 +1,20 @@
+nome: { pt: Violino, en: Violin shoulder lock }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Violino, Violin]
+finalizacao: { tipo: chave, alvo: ombro }
+transicoes:
+  - id: violino-da-guarda-sentada
+    de: guarda-sentada/baixo
+    para: null
+passos:
+  - texto: { pt: "Da guarda sentada, abrace a cabeça dele e prenda o braço do mesmo lado", en: "From seated guard, hug their head and trap the arm on the same side" }
+    detalhe: { pt: "Ele espera uma raspagem e não protege o ombro", en: "They expect a sweep and don't protect the shoulder" }
+  - texto: { pt: "Passe o antebraço pela frente do rosto dele e vire bem de lado", en: "Drive your forearm across their face and turn well onto your side" }
+  - texto: { pt: "Escorregue a pegada até perto do cotovelo dele", en: "Slide your grip down near their elbow" }
+  - texto: { pt: "Tire a perna do gancho e coloque o joelho sobre o ombro dele, forçando-o para baixo", en: "Take your leg out of the hook and put your knee on their shoulder, forcing it down" }
+  - texto: { pt: "Com cabeça e ombro presos, leve o braço dele para baixo, devagar", en: "With head and shoulder pinned, drive their arm down, slowly" }
+descricao: { pt: "Chave de ombro da guarda sentada; o nome \"violino\" é do professor do vídeo.", en: "A shoulder lock from seated guard; \"violin\" is the name the instructor in the video gives it." }
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "39:06", fim: "40:04", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: violino-da-guarda-sentada, titulo: { pt: "Violino da guarda sentada", en: "\"Violin\" shoulder lock from seated guard" } }

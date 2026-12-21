@@ -16,3 +16,6 @@ passos:
   - texto: { pt: "Puxe a gola e estique a perna dele com a pegada na calça, como quem arma um arco", en: "Pull the collar while extending their leg with the pant grip, like drawing a bow" }
     erro: { pt: "Ficar atrás dele em vez de sair para o lado: o arco não abre", en: "Staying behind them instead of swinging out: the bow never opens" }
 encadeia: [mata-leao]
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "18:52", fim: "20:08", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: estrangulamento-arco-e-flecha, titulo: { pt: "Arco e flecha partindo das costas", en: "Bow and arrow choke from back control" } }

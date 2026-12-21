@@ -19,3 +19,7 @@ passos:
     erro: { pt: "Tirar o punho dele do chão: ele estica o braço e escapa", en: "Lifting their wrist off the mat: they straighten the arm and escape" }
   - texto: { pt: "Levante o cotovelo dele devagar, como um pincel pintando o chão", en: "Lift their elbow slowly, like a paintbrush on the mat" }
 encadeia: [kimura]
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "2:04", fim: "3:21", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: americana-da-montada, titulo: { pt: "Americana na montada", en: "Americana from mount" } }
+    - { youtube: NJV0HIN5GWI, inicio: "12:36", fim: "13:55", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: americana-do-100kg, titulo: { pt: "Americana do 100 kg", en: "Americana from side control" } }

@@ -1,3 +1,4 @@
+import type { Video } from '../content.config';
 import type { Lang } from './ui';
 
 // Content of /fundamentos/: interface strings (fu) plus the editorial data, every text in { pt, en }.
@@ -17,6 +18,9 @@ const strings = {
     'toc.boas': 'Good practices',
     'toc.mas': "Don'ts",
     'toc.historia': 'History',
+    'toc.assistir': 'Watch',
+    'assistir.title': 'Watch',
+    'assistir.lead': 'Short lessons on principles, not techniques: how to train and why posture comes first.',
 
     'teoria.title': 'Theory',
     'teoria.lead': 'Jiu-jitsu is not a list of moves. It is a handful of principles, applied over and over.',
@@ -72,6 +76,9 @@ const strings = {
     'toc.boas': 'Boas práticas',
     'toc.mas': 'O que não fazer',
     'toc.historia': 'História',
+    'toc.assistir': 'Para assistir',
+    'assistir.title': 'Para assistir',
+    'assistir.lead': 'Aulas curtas sobre princípios, não técnicas: como treinar e por que a postura vem primeiro.',
 
     'teoria.title': 'Teoria',
     'teoria.lead': 'Jiu-jitsu não é uma lista de golpes. É um punhado de princípios, aplicados o tempo todo.',
@@ -517,3 +524,13 @@ export const today: T = {
   pt: 'Um esporte global, com e sem kimono, presente em academias do mundo inteiro, base de quase todo lutador de MMA e praticado por crianças, adultos e veteranos.',
   en: 'A global sport, gi and no-gi, taught in academies all over the world, a base for nearly every MMA fighter and practised by kids, adults and masters alike.',
 };
+
+// Theory clips for the "Watch" block. Same shape as the YAML videos (validated there, typed here).
+export const fundamentalsVideos: Video[] = [
+  { youtube: 'O_C0YX_IYeQ', inicio: '36:24', fim: '37:25', canal: 'BJJconceitual', modalidade: 'kimono', idioma: 'pt',
+    titulo: { pt: 'Treine uma posição por vez, do simples ao elaborado', en: 'Drill one position at a time, simple to complex' } },
+  { youtube: 'pMpeSLi-q80', inicio: '3:27', fim: '4:50', canal: 'Felipe Siqueira Jiu Jitsu', modalidade: 'sem-kimono', idioma: 'pt',
+    titulo: { pt: 'Quebrar a postura e pesar no oponente, mesmo por baixo', en: 'Break posture and put your weight on the opponent, even from the bottom' } },
+  { youtube: 'pMpeSLi-q80', inicio: '5:51', fim: '7:44', canal: 'Felipe Siqueira Jiu Jitsu', modalidade: 'sem-kimono', idioma: 'pt',
+    titulo: { pt: 'Não abra a guarda sem quebrar a postura: pendure-se no oponente', en: "Don't open your guard without breaking posture: hang on your opponent" } },
+];

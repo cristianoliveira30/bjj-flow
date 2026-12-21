@@ -10,9 +10,24 @@ transicoes:
   - id: ezequiel-de-dentro-da-guarda
     de: guarda-fechada/cima
     para: null
+  - id: ezequiel-do-100kg
+    modalidade: kimono
+    de: 100kg/cima
+    para: null
+    exige: [pegada-manga]
+    passos:
+      - texto: { pt: "Do 100 kg com cabeça e braço presos, espere ele esgrimar o braço por baixo para fugir", en: "From side control holding head and arm, wait for them to pummel an underhook to escape" }
+        detalhe: { pt: "Se ele não esgrimar, abra o braço de propósito para armar a armadilha", en: "If they don't pummel, open your arm on purpose to bait it" }
+      - texto: { pt: "Mantenha os ombros dele no chão e coloque quatro dedos dentro da sua própria manga", en: "Keep their shoulders flat and put four fingers inside your own sleeve" }
+      - texto: { pt: "Feche o punho e passe o outro antebraço pela frente do pescoço dele", en: "Make a fist and pass your other forearm across the front of their neck" }
+      - texto: { pt: "Com a lâmina do antebraço no pescoço, aperte fechando os cotovelos", en: "With the blade of the forearm on the neck, squeeze by closing your elbows" }
 passos:
   - texto: { pt: "Passe um braço por trás da nuca dele e segure por dentro a manga do outro braço (sem kimono: segure o próprio punho)", en: "Pass one arm behind their neck and grab inside the sleeve of your other arm (no-gi: grab your own wrist)" }
   - texto: { pt: "Passe a outra mão por baixo do queixo dele, com a lâmina da mão na garganta", en: "Slide your other hand under their chin, the blade of your hand across their throat" }
   - texto: { pt: "Feche os cotovelos e empurre a lâmina contra o pescoço", en: "Bring your elbows together and drive the blade into the neck" }
     detalhe: { pt: "De dentro da guarda, mantenha a base larga: com as duas mãos ocupadas, você fica vulnerável à raspagem", en: "Inside the guard, keep a wide base: with both hands busy you're vulnerable to sweeps" }
     erro: { pt: "Deixar espaço entre o seu peito e a cabeça dele: ele abaixa o queixo e defende", en: "Leaving space between your chest and their head: they tuck the chin and defend" }
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "4:56", fim: "6:28", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: ezequiel-da-montada, titulo: { pt: "Ezequiel na montada", en: "Ezekiel choke from mount" } }
+    - { youtube: NJV0HIN5GWI, inicio: "15:21", fim: "16:40", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: ezequiel-do-100kg, titulo: { pt: "Ezequiel do 100 kg", en: "Ezekiel choke from side control" } }

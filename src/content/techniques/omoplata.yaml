@@ -13,6 +13,18 @@ transicoes:
     de: laco/baixo
     para: null
     exige: [pegada-manga, perna-em-laco]
+  - id: omoplata-da-aranha
+    modalidade: kimono
+    de: aranha/baixo
+    para: null
+    exige: [pegada-manga, pe-no-biceps]
+    passos:
+      - texto: { pt: "Estenda a perna do bíceps com uma fuga de quadril para o lado oposto e quebre a pegada dele", en: "Extend the biceps leg with a hip escape to the opposite side to break their grip" }
+      - texto: { pt: "Pé livre no quadril dele; solte a manga e pegue a gola para quebrar a postura", en: "Free foot on their hip; let go of the sleeve and take a collar grip to break posture" }
+      - texto: { pt: "Puxe-o enquanto empurra a mão dele para longe, dobrando o cotovelo, e passe a perna por cima", en: "Pull them in while pushing their hand away to bend the elbow, and swing your leg over" }
+      - texto: { pt: "Trave as pernas do lado dele, solte a gola e sente, com uma mão apoiada", en: "Lock your legs on their side, let go of the collar and sit up, posting one hand" }
+      - texto: { pt: "Leve os dois pés para o mesmo lado, controle o ombro com as duas mãos e incline o corpo para frente", en: "Bring both feet to the same side, control the shoulder with both hands and lean forward" }
+        detalhe: { pt: "Devagar: o ombro machuca antes de você sentir resistência", en: "Slowly: the shoulder gets hurt before you feel resistance" }
 passos:
   - texto: { pt: "Controle o braço dele, coloque o pé no quadril e saia com o quadril, girando de lado", en: "Control their arm, put a foot on their hip and shrimp out, turning onto your side" }
   - texto: { pt: "Passe a perna por cima do ombro dele, prendendo o braço entre as suas pernas", en: "Swing your leg over their shoulder, trapping the arm between your legs" }
@@ -21,3 +33,8 @@ passos:
   - texto: { pt: "Leve o quadril para frente devagar, girando o braço dele para cima", en: "Slowly drive your hips forward, rotating their arm upward" }
     detalhe: { pt: "Se ele rolar mesmo assim, você chega por cima: a omoplata também funciona como raspagem", en: "If they still roll, you end up on top: the omoplata doubles as a sweep" }
 encadeia: [triangulo, armlock]
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "26:34", fim: "28:28", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: omoplata-da-guarda, titulo: { pt: "Omoplata partindo da guarda fechada", en: "Omoplata from closed guard" } }
+    - { youtube: NJV0HIN5GWI, inicio: "34:38", fim: "35:52", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: omoplata-da-aranha, titulo: { pt: "Omoplata da guarda aranha", en: "Omoplata from spider guard" } }
+    - { youtube: HAZyWEEfQxE, inicio: "3:16", fim: "4:24", canal: "Manual do Jiu-Jitsu", modalidade: sem-kimono, idioma: pt, transicao: omoplata-da-guarda, titulo: { pt: "Omoplata da guarda fechada (sem kimono), quando o triângulo é defendido", en: "Omoplata from closed guard (no-gi), when the triangle is defended" } }

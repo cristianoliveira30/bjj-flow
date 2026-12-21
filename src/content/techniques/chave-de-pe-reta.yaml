@@ -13,6 +13,18 @@ transicoes:
   - id: chave-de-pe-da-50-50
     de: 50-50/neutro
     para: null
+  - id: chave-de-pe-da-passagem
+    modalidade: kimono
+    de: aranha/cima
+    para: null
+    exige: [pegada-lapela]
+    passos:
+      - texto: { pt: "Em pé passando a guarda aranha, estoure as duas pegadas dele", en: "Standing to pass the spider guard, break both of their grips" }
+      - texto: { pt: "Escolha um lado e abrace o pé como uma guilhotina, com a lâmina do antebraço no tendão de Aquiles", en: "Pick a side and wrap the foot like a guillotine, the blade of your forearm on the Achilles tendon" }
+      - texto: { pt: "Abra sua lapela e entregue-a para a outra mão, trancando a pegada", en: "Open your own lapel and feed it to your other hand to lock the grip" }
+      - texto: { pt: "Pé no quadril dele, joelho por dentro da perna, e caia de lado (não para trás)", en: "Foot on their hip, knee inside their leg, and fall to the side (not straight back)" }
+        erro: { pt: "Cair reto para trás: ele usa a sua queda para subir", en: "Falling straight back: they use your fall to come up on top" }
+      - texto: { pt: "Olhe para trás, arqueie e estenda o corpo inteiro para finalizar", en: "Look back, arch and extend your whole body to finish" }
 passos:
   - texto: { pt: "Prenda o pé dele sob a sua axila, com os dedos dele apontando para trás", en: "Trap their foot under your armpit, toes pointing behind you" }
   - texto: { pt: "Passe o antebraço por baixo do tendão de Aquiles, com o osso do punho contra o tendão", en: "Slide your forearm under their Achilles tendon, the bony edge of your wrist against it" }
@@ -21,3 +33,6 @@ passos:
   - texto: { pt: "Arqueie as costas, levando o quadril para frente, devagar", en: "Arch your back, driving your hips forward, slowly" }
     detalhe: { pt: "IBJJF: girar o corpo para o lado do pé que não está sendo atacado é ilegal abaixo da faixa marrom", en: "IBJJF: turning toward the foot that is not being attacked is illegal below brown belt" }
 encadeia: [mata-leao-no-pe]
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "37:29", fim: "39:04", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: chave-de-pe-da-passagem, titulo: { pt: "Chave de pé na passagem de guarda", en: "Straight ankle lock while passing the guard" } }

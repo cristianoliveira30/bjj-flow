@@ -2,3 +2,8 @@ nome: { pt: Guarda fechada, en: Closed guard }
 categoria: guarda
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
 controles_definidores: [pernas-fechadas]
+videos:
+  - { youtube: O_C0YX_IYeQ, inicio: "2:09", fim: "4:40", canal: "BJJconceitual", modalidade: kimono, idioma: pt, titulo: { pt: "O que é a guarda fechada e por que o de cima corre risco", en: "What the closed guard is and why the top player is at risk" } }
+  - { youtube: O_C0YX_IYeQ, inicio: "4:40", fim: "9:33", canal: "BJJconceitual", modalidade: kimono, idioma: pt, titulo: { pt: "Erros comuns de quem está dentro da guarda fechada", en: "Common mistakes inside the closed guard (top)" } }
+  - { youtube: HAZyWEEfQxE, inicio: "0:14", fim: "1:11", canal: "Manual do Jiu-Jitsu", modalidade: sem-kimono, idioma: pt, titulo: { pt: "Controle na guarda fechada sem kimono: quebrar a postura e prender o braço", en: "No-gi closed guard control: breaking posture and trapping the arm" } }
+  - { youtube: HAZyWEEfQxE, inicio: "4:25", fim: "4:51", canal: "Manual do Jiu-Jitsu", modalidade: sem-kimono, idioma: pt, titulo: { pt: "Recapitulação da sequência: chave de braço, triângulo e omoplata", en: "Chain recap: armbar, triangle and omoplata" } }

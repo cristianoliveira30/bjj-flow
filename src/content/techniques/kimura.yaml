@@ -28,3 +28,7 @@ passos:
   - texto: { pt: "Gire o braço dele para as costas, mantendo o cotovelo dobrado em 90°, devagar", en: "Rotate their arm behind their back, keeping the elbow bent at 90°, slowly" }
     erro: { pt: "Puxar o braço esticado: a alavanca está na rotação do ombro", en: "Pulling the arm straight: the leverage comes from rotating the shoulder" }
 encadeia: [raspagem-de-quadril, guilhotina, americana]
+midia:
+  videos:
+    - { youtube: NJV0HIN5GWI, inicio: "11:13", fim: "12:35", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: kimura-do-100kg, titulo: { pt: "Kimura do 100 kg", en: "Kimura from side control" } }
+    - { youtube: NJV0HIN5GWI, inicio: "23:30", fim: "25:08", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: kimura-da-guarda, titulo: { pt: "Kimura na guarda fechada", en: "Kimura from closed guard" } }
