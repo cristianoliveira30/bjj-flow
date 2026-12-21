@@ -1,0 +1,25 @@
+nome: { pt: Passagem toreando, en: Toreando pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [Toreando, Bullfighter pass]
+transicoes:
+  - id: passagem-toreando-kimono
+    modalidade: kimono
+    de: guarda-aberta/cima
+    para: 100kg/cima
+    pontos: 3
+    exige: [pegada-calca]
+  - id: passagem-toreando-sem-kimono
+    modalidade: sem-kimono
+    de: guarda-aberta/cima
+    para: 100kg/cima
+    pontos: 3
+    exige: [controle-joelho]
+passos:
+  - texto: { pt: Segure as duas pernas na altura dos joelhos, en: Grip both legs at the knees }
+    detalhe: { pt: Braços estendidos, para os pés dele não alcançarem seus quadris, en: Arms extended so their feet can't reach your hips }
+  - texto: { pt: Empurre as pernas para um lado, colando-as no chão, en: Push the legs to one side and pin them to the mat }
+  - texto: { pt: Dê a volta pelo outro lado com passos rápidos, en: Circle around the other side with quick steps }
+    erro: { pt: Soltar as pernas antes de chegar no lado, en: Letting go of the legs before reaching the side }
+  - texto: { pt: Caia no 100kg com o peito pressionando, en: Drop into side control with chest pressure }
+midia: { animacao: passagem-toreando }

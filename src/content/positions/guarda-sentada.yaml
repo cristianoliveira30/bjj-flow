@@ -1,0 +1,4 @@
+nome: { pt: Guarda sentada, en: Seated guard }
+pai: guarda-aberta
+categoria: guarda
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }

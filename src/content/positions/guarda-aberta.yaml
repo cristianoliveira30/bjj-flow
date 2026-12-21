@@ -1,0 +1,3 @@
+nome: { pt: Guarda aberta, en: Open guard }
+categoria: guarda
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }

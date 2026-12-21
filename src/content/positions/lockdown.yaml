@@ -1,0 +1,5 @@
+nome: { pt: Lockdown, en: Lockdown }
+pai: meia-guarda
+categoria: meia-guarda
+papeis: { baixo: { dominancia: 3 }, cima: { dominancia: 5 } }
+controles_definidores: [trava-lockdown]

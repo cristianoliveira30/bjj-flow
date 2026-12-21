@@ -1,0 +1,5 @@
+nome: { pt: De La Riva reversa, en: Reverse De La Riva }
+pai: de-la-riva
+categoria: guarda
+apelidos: [RDLR]
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }

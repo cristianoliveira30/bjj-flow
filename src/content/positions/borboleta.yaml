@@ -1,0 +1,5 @@
+nome: { pt: Guarda borboleta, en: Butterfly guard }
+pai: guarda-aberta
+categoria: guarda
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+controles_definidores: [gancho-borboleta]

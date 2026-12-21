@@ -1,0 +1,5 @@
+nome: { pt: Guarda X, en: X-guard }
+pai: guarda-aberta
+categoria: guarda
+papeis: { baixo: { dominancia: 5 }, cima: { dominancia: 3 } }
+controles_definidores: [gancho-x]

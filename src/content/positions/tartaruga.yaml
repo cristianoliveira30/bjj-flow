@@ -1,0 +1,3 @@
+nome: { pt: Tartaruga, en: Turtle }
+categoria: tartaruga
+papeis: { cima: { dominancia: 6 }, baixo: { dominancia: 3 } }

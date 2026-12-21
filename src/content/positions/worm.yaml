@@ -1,0 +1,7 @@
+nome: { pt: Guarda worm, en: Worm guard }
+pai: guarda-aberta
+categoria: guarda
+modalidade: kimono
+apelidos: [Guarda de lapela]
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+controles_definidores: [pegada-lapela]

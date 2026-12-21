@@ -1,0 +1,6 @@
+nome: { pt: De La Riva, en: De La Riva guard }
+pai: guarda-aberta
+categoria: guarda
+apelidos: [DLR]
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+controles_definidores: [gancho-de-la-riva]

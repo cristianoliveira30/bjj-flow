@@ -1,0 +1,6 @@
+nome: { pt: Guarda laço, en: Lasso guard }
+pai: aranha
+categoria: guarda
+modalidade: kimono
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+controles_definidores: [pegada-manga, perna-em-laco]

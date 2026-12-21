@@ -1,0 +1,6 @@
+nome: { pt: Guarda aranha, en: Spider guard }
+pai: guarda-aberta
+categoria: guarda
+modalidade: kimono
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+controles_definidores: [pegada-manga, pe-no-biceps]

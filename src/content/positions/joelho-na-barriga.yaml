@@ -1,0 +1,3 @@
+nome: { pt: Joelho na barriga, en: Knee on belly }
+categoria: controle
+papeis: { cima: { dominancia: 7 }, baixo: { dominancia: 2 } }

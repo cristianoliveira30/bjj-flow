@@ -1,0 +1,3 @@
+nome: { pt: Meia-guarda, en: Half guard }
+categoria: meia-guarda
+papeis: { baixo: { dominancia: 3 }, cima: { dominancia: 5 } }

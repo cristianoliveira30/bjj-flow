@@ -1,0 +1,17 @@
+nome: { pt: Raspagem de quadril, en: Hip bump sweep }
+tipo: raspagem
+faixa_minima: branca
+transicoes:
+  - id: raspagem-de-quadril
+    de: guarda-fechada/baixo
+    para: montada/cima
+    pontos: 2
+    exige: [overhook]
+passos:
+  - texto: { pt: Abra a guarda e sente, apoiando a mão de trás no chão, en: Open the guard and sit up, posting your back hand }
+    detalhe: { pt: Funciona melhor quando ele está com a postura alta, en: Works best when they posture up }
+  - texto: { pt: Passe o outro braço por cima do ombro dele e prenda o braço, en: Reach over their shoulder and trap their arm }
+  - texto: { pt: Levante o quadril e empurre para cima e para trás dele, en: Lift your hips and drive up and behind them }
+    erro: { pt: Ficar sentado sem tirar o quadril do chão, en: Staying seated without lifting your hips }
+  - texto: { pt: Gire por cima e caia na montada, en: Roll over and land in mount }
+midia: { animacao: raspagem-de-quadril }

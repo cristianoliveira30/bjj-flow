@@ -1,0 +1,3 @@
+nome: { pt: Norte-sul, en: North-south }
+categoria: controle
+papeis: { cima: { dominancia: 7 }, baixo: { dominancia: 2 } }

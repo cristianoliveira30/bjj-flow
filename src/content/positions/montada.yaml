@@ -1,0 +1,3 @@
+nome: { pt: Montada, en: Mount }
+categoria: controle
+papeis: { cima: { dominancia: 8 }, baixo: { dominancia: 1 } }

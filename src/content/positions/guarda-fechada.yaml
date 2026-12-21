@@ -1,0 +1,4 @@
+nome: { pt: Guarda fechada, en: Closed guard }
+categoria: guarda
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+controles_definidores: [pernas-fechadas]

@@ -1,0 +1,4 @@
+nome: { pt: Meia-guarda profunda, en: Deep half guard }
+pai: meia-guarda
+categoria: meia-guarda
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }

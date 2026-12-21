@@ -1,0 +1,6 @@
+nome: { pt: Z-guard, en: Z-guard }
+pai: meia-guarda
+categoria: meia-guarda
+apelidos: [Knee shield, Joelho escudo]
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+controles_definidores: [joelho-escudo]

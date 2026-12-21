@@ -1,0 +1,16 @@
+---
+// Placeholder: the real first page is still being designed.
+import Base from '../../layouts/Base.astro';
+import { languages, t, type Lang } from '../../i18n/ui';
+import { loadGraph } from '../../lib/graph';
+
+export const getStaticPaths = () => Object.keys(languages).map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const { positions, techniques, controls, transitions } = await loadGraph();
+---
+
+<Base lang={lang}>
+  <h1>{t(lang)('site.tagline')}</h1>
+  <p>{positions.length} · {techniques.length} · {controls.length} · {transitions.length}</p>
+</Base>

@@ -1,0 +1,5 @@
+nome: { pt: Costas, en: Back control }
+categoria: costas
+apelidos: [Pegada de costas]
+papeis: { atacante: { dominancia: 9 }, defensor: { dominancia: 1 } }
+controles_definidores: [seat-belt, ganchos-costas]

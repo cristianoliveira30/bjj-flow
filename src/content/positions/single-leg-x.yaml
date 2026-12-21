@@ -1,0 +1,5 @@
+nome: { pt: Single leg X, en: Single leg X }
+pai: guarda-x
+categoria: guarda
+apelidos: [SLX, Ashi garami (guarda)]
+papeis: { baixo: { dominancia: 5 }, cima: { dominancia: 3 } }

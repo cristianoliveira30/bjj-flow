@@ -1,0 +1,5 @@
+nome: { pt: 100kg, en: Side control }
+categoria: controle
+apelidos: [Cem quilos, Cem kilos, Side mount]
+papeis: { cima: { dominancia: 7 }, baixo: { dominancia: 2 } }
+controles_definidores: [cross-face, underhook]

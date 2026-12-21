@@ -1,0 +1,25 @@
+# Pegadas, ganchos e controles. modalidade "kimono" = só existe com kimono.
+- { id: pegada-manga, tipo: pegada, modalidade: kimono, nome: { pt: Pegada na manga, en: Sleeve grip } }
+- { id: pegada-gola, tipo: pegada, modalidade: kimono, nome: { pt: Pegada na gola, en: Collar grip } }
+- { id: pegada-lapela, tipo: pegada, modalidade: kimono, nome: { pt: Pegada na lapela, en: Lapel grip } }
+- { id: pegada-calca, tipo: pegada, modalidade: kimono, nome: { pt: Pegada na calça, en: Pant grip } }
+- { id: pegada-faixa, tipo: pegada, modalidade: kimono, nome: { pt: Pegada na faixa, en: Belt grip } }
+- { id: controle-punho, tipo: pegada, modalidade: ambos, nome: { pt: Controle de punho, en: Wrist control } }
+- { id: controle-tornozelo, tipo: pegada, modalidade: ambos, nome: { pt: Controle de tornozelo, en: Ankle control } }
+- { id: controle-joelho, tipo: pegada, modalidade: ambos, nome: { pt: Controle de joelho, en: Knee control } }
+- { id: gancho-de-la-riva, tipo: gancho, modalidade: ambos, nome: { pt: Gancho De La Riva, en: De La Riva hook } }
+- { id: gancho-borboleta, tipo: gancho, modalidade: ambos, nome: { pt: Gancho de borboleta, en: Butterfly hook } }
+- { id: gancho-x, tipo: gancho, modalidade: ambos, nome: { pt: Ganchos da guarda X, en: X-guard hooks } }
+- { id: ganchos-costas, tipo: gancho, modalidade: ambos, nome: { pt: Ganchos nas costas, en: Back hooks } }
+- { id: perna-em-laco, tipo: trava, modalidade: kimono, nome: { pt: Perna em laço, en: Lasso leg } }
+- { id: pe-no-biceps, tipo: trava, modalidade: kimono, nome: { pt: Pé no bíceps, en: Foot on biceps } }
+- { id: joelho-escudo, tipo: trava, modalidade: ambos, nome: { pt: Joelho escudo, en: Knee shield } }
+- { id: trava-lockdown, tipo: trava, modalidade: ambos, nome: { pt: Trava lockdown, en: Lockdown } }
+- { id: pernas-fechadas, tipo: trava, modalidade: ambos, nome: { pt: Pernas fechadas, en: Closed legs } }
+- { id: underhook, tipo: underhook, modalidade: ambos, nome: { pt: Underhook (braço por baixo), en: Underhook } }
+- { id: overhook, tipo: overhook, modalidade: ambos, nome: { pt: Overhook (braço por cima), en: Overhook } }
+- { id: collar-tie, tipo: amarracao, modalidade: ambos, nome: { pt: Amarração na nuca, en: Collar tie } }
+- { id: body-lock, tipo: amarracao, modalidade: ambos, nome: { pt: Body lock, en: Body lock } }
+- { id: seat-belt, tipo: amarracao, modalidade: ambos, nome: { pt: Cinto de segurança, en: Seat belt } }
+- { id: cross-face, tipo: pressao, modalidade: ambos, nome: { pt: Cross-face, en: Cross-face } }
+- { id: pressao-quadril, tipo: pressao, modalidade: ambos, nome: { pt: Pressão de quadril, en: Hip pressure } }

@@ -1,0 +1,6 @@
+nome: { pt: Gola e manga, en: Collar sleeve guard }
+pai: guarda-aberta
+categoria: guarda
+modalidade: kimono
+papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+controles_definidores: [pegada-gola, pegada-manga]

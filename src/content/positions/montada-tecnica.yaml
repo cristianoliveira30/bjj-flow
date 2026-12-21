@@ -1,0 +1,5 @@
+nome: { pt: Montada técnica, en: Technical mount }
+pai: montada
+categoria: controle
+apelidos: [S-mount]
+papeis: { cima: { dominancia: 8 }, baixo: { dominancia: 1 } }

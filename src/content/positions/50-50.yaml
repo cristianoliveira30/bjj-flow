@@ -1,0 +1,3 @@
+nome: { pt: 50/50, en: 50/50 }
+categoria: entrelacamento
+papeis: { neutro: { dominancia: 5 } }

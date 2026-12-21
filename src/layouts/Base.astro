@@ -1,0 +1,39 @@
+---
+import 'lenis/dist/lenis.css';
+import { languages, switchLang, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; title?: string }
+const { lang, title } = Astro.props;
+const tr = t(lang);
+const path = Astro.url.pathname;
+---
+
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title ? `${title} · ${tr('site.title')}` : tr('site.title')}</title>
+    {Object.keys(languages).map((l) => (
+      <link rel="alternate" hreflang={l === 'pt' ? 'pt-BR' : l} href={new URL(switchLang(path, l as Lang), Astro.site ?? Astro.url)} />
+    ))}
+  </head>
+  <body>
+    <header>
+      <a href={`/${lang}/`}>{tr('site.title')}</a>
+      <nav aria-label={tr('lang.switch')}>
+        {Object.entries(languages).map(([l, name]) => (
+          <a href={switchLang(path, l as Lang)} hreflang={l} aria-current={l === lang ? 'true' : undefined} data-lang={l}>{name}</a>
+        ))}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <script>
+      import '../scripts/motion';
+      // Remember an explicit language choice; the root redirect honors it.
+      document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
+        a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang!)),
+      );
+    </script>
+  </body>
+</html>
