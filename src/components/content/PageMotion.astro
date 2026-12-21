@@ -1,0 +1,26 @@
+---
+// Drop once per content page, before the content. Gates animated elements before first paint
+// (no flash), then src/scripts/pages/content.ts takes over. If that script never runs, the CSS
+// fallback reveals everything after 2.5s; with reduced motion nothing is ever hidden.
+---
+
+<script is:inline>
+  // has-js: lets JS-only controls (filters, tabs) take their space before paint, so nothing jumps.
+  document.documentElement.classList.add('has-js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-pending');
+</script>
+<script>
+  import '../../scripts/pages/content';
+</script>
+
+<style is:global>
+  .motion-pending :is([data-reveal], [data-hero-item], [data-split], [data-stagger] > *, [data-step]) {
+    opacity: 0;
+    animation: motion-fallback 0.4s 2.5s forwards;
+  }
+  @keyframes motion-fallback { to { opacity: 1; } }
+  /* SplitText line masks clip: give accents (É, Ã) and descenders (Ç) room without moving the text */
+  [data-split] > * { padding-block: 0.14em 0.1em; margin-block: -0.14em -0.1em; }
+  /* the hidden attribute must win over component display rules (used by the filters and tabs) */
+  [hidden] { display: none !important; }
+</style>

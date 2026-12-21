@@ -1,0 +1,275 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageMotion from '../../../components/content/PageMotion.astro';
+import ControlChip from '../../../components/content/ControlChip.astro';
+import DominanceMeter from '../../../components/content/DominanceMeter.astro';
+import ModalidadeTag from '../../../components/content/ModalidadeTag.astro';
+import PointsTag from '../../../components/content/PointsTag.astro';
+import StatePill from '../../../components/content/StatePill.astro';
+import TipoIcon from '../../../components/content/TipoIcon.astro';
+import '../../../components/content/content.css';
+import { href, langs, tx, type Lang } from '../../../i18n/ui';
+import { categoriaLabel, label, papelLabel, tipoLabel, tipoPlural } from '../../../i18n/terms';
+import { pg } from '../../../i18n/pages';
+import { childrenOf, incoming, loadGraph, outgoing, type Transition } from '../../../lib/graph';
+import { ancestors, longestWord, otherLang, tipoOrder } from '../../../components/content/helpers';
+
+export async function getStaticPaths() {
+  const { positions } = await loadGraph();
+  return langs.flatMap((lang) => positions.map((p) => ({ params: { lang, id: p.id } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const p = pg(lang);
+const g = await loadGraph();
+const pos = g.position.get(Astro.params.id!)!;
+const d = pos.data;
+const other = otherLang(lang);
+const otherHtmlLang = other === 'pt' ? 'pt-BR' : 'en';
+const chain = ancestors(pos, g.position);
+const children = childrenOf(g.positions, pos.id).sort((a, b) => a.data.nome[lang].localeCompare(b.data.nome[lang], lang));
+const techName = (id: string) => tx(g.technique.get(id)?.data.nome, lang);
+const tipoOf = (id: string) => g.technique.get(id)?.data.tipo ?? 'transicao';
+
+/** Gi and no-gi versions of the same technique on the same route collapse into one row. */
+function merge(list: Transition[], key: (tr: Transition) => string) {
+  const rows = new Map<string, Transition>();
+  for (const tr of list) {
+    const k = `${tr.tecnica}|${key(tr)}`;
+    const prev = rows.get(k);
+    rows.set(k, prev ? { ...prev, modalidade: prev.modalidade === tr.modalidade ? prev.modalidade : 'ambos', pontos: Math.max(prev.pontos, tr.pontos) } : tr);
+  }
+  return [...rows.values()].sort((a, b) => techName(a.tecnica).localeCompare(techName(b.tecnica), lang));
+}
+
+const roles = Object.entries(d.papeis).map(([papel, v]) => {
+  const state = `${pos.id}/${papel}`;
+  const out = merge(outgoing(g.transitions, state), (tr) => String(tr.para));
+  const groups = tipoOrder
+    .map((tipo) => ({ tipo, moves: out.filter((tr) => tipoOf(tr.tecnica) === tipo) }))
+    .filter((grp) => grp.moves.length);
+  return { papel, dominancia: v!.dominancia, state, groups, exits: out.length, entries: merge(incoming(g.transitions, state), (tr) => tr.de) };
+});
+const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(categoriaLabel, d.categoria, lang)}. ${p('pos.intro')}`;
+---
+
+<Base lang={lang} title={tx(d.nome, lang)} description={description}>
+  <PageMotion />
+  <section class="c-hero container">
+    <nav class="c-crumbs" aria-label={p('pos.breadcrumb')} data-hero-item>
+      <ol>
+        <li><a href={href.positions(lang)}>{p('pos.title')}</a></li>
+        {chain.map((a) => <li><a href={href.position(lang, a.id)}>{tx(a.data.nome, lang)}</a></li>)}
+        <li><span aria-current="page">{tx(d.nome, lang)}</span></li>
+      </ol>
+    </nav>
+    <p class="eyebrow pos-eyebrow" data-hero-item>
+      <a href={`${href.positions(lang)}#${d.categoria}`}>{label(categoriaLabel, d.categoria, lang)}</a>
+      {d.modalidade !== 'ambos' && <ModalidadeTag modalidade={d.modalidade} lang={lang} />}
+    </p>
+    <h1 class="c-hero-title pos-title" style={`--chars:${longestWord(tx(d.nome, lang))}`} data-split>{tx(d.nome, lang)}</h1>
+    <div class="pos-intro">
+      <div class="pos-names" data-hero-item>
+        {d.nome[other] !== d.nome[lang] && <p class="pos-alt" lang={otherHtmlLang}>{d.nome[other]}</p>}
+        {d.apelidos.length > 0 && (
+          <p class="pos-aka"><span class="eyebrow">{p('pos.aka')}</span> {d.apelidos.join(' · ')}</p>
+        )}
+        {d.descricao && <p class="c-lead">{tx(d.descricao, lang)}</p>}
+      </div>
+      <dl class="pos-facts" data-hero-item>
+        {d.controles_definidores.length > 0 && (
+          <div>
+            <dt class="eyebrow">{p('pos.defining')}</dt>
+            <dd class="pos-chips">{d.controles_definidores.map((c) => <ControlChip id={c.id} lang={lang} />)}</dd>
+          </div>
+        )}
+        {chain.length > 0 && (
+          <div>
+            <dt class="eyebrow">{p('pos.parent')}</dt>
+            <dd><a class="pos-link" href={href.position(lang, chain.at(-1)!.id)}>{tx(chain.at(-1)!.data.nome, lang)}</a></dd>
+          </div>
+        )}
+        {children.length > 0 && (
+          <div>
+            <dt class="eyebrow">{p('pos.variations')}</dt>
+            <dd class="pos-chips">{children.map((c) => <a class="chip" href={href.position(lang, c.id)}>{tx(c.data.nome, lang)}</a>)}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  </section>
+
+  <section class:list={['roles', 'container', { 'roles--tabbed': roles.length > 1 }]} id="papeis" aria-labelledby="h-roles">
+    <header class="c-head" data-reveal>
+      <span class="c-head-n" aria-hidden="true">01</span>
+      <h2 id="h-roles">{p('pos.roles')}</h2>
+      <p>{p('pos.rolesHint')}</p>
+    </header>
+
+    {roles.length > 1 && (
+      <div class="role-tabs" role="tablist" aria-labelledby="h-roles" data-tablist>
+        {roles.map((r, i) => (
+          <button class="role-tab" type="button" role="tab" id={`tab-${r.papel}`} aria-controls={r.papel} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <span class="role-tab-name display">{label(papelLabel, r.papel, lang)}</span>
+            <DominanceMeter value={r.dominancia} lang={lang} />
+            <span class="role-tab-stats">{r.exits} {p('pos.exits')} · {r.entries.length} {p('pos.entries')}</span>
+          </button>
+        ))}
+      </div>
+    )}
+
+    {roles.map((r) => (
+      <section class="role-panel" id={r.papel} aria-labelledby={`h-${r.papel}`} data-panel data-reveal>
+        <h3 class="role-title" id={`h-${r.papel}`}>
+          <span>{label(papelLabel, r.papel, lang)}</span>
+          <DominanceMeter value={r.dominancia} lang={lang} />
+        </h3>
+        <div class="role-cols">
+          <div class="role-col">
+            <h4 class="col-title">{p('pos.from')} <span class="col-n">{r.exits}</span></h4>
+            {r.groups.length === 0 && <p class="empty">{p('pos.noneFrom')}</p>}
+            {r.groups.map((grp) => (
+              <div class="move-group">
+                <h5 class="group-title"><TipoIcon tipo={grp.tipo} size={20} /> {label(tipoPlural, grp.tipo, lang)}</h5>
+                <ul class="moves" role="list">
+                  {grp.moves.map((tr) => (
+                    <li class:list={['move', { 'move--end': !tr.para }]} data-move>
+                      <div class="move-what">
+                        <a class="move-name" href={href.technique(lang, tr.tecnica)}>{techName(tr.tecnica)}</a>
+                        <span class="move-meta">
+                          {tr.modalidade !== 'ambos' && <ModalidadeTag modalidade={tr.modalidade} lang={lang} />}
+                          <PointsTag pontos={tr.pontos} lang={lang} />
+                        </span>
+                      </div>
+                      <svg class="move-arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M21 1.5 26 6l-5 4.5" /></svg>
+                      <StatePill state={tr.para} lang={lang} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div class="role-col role-col--in">
+            <h4 class="col-title">{p('pos.to')} <span class="col-n">{r.entries.length}</span></h4>
+            {r.entries.length === 0 && <p class="empty">{p('pos.noneTo')}</p>}
+            {r.entries.length > 0 && (
+              <ul class="moves" role="list">
+                {r.entries.map((tr) => (
+                  <li class="move move--in" data-move>
+                    <StatePill state={tr.de} lang={lang} />
+                    <span class="move-via">
+                      <TipoIcon tipo={tipoOf(tr.tecnica)} size={18} />
+                      <span class="visually-hidden">{label(tipoLabel, tipoOf(tr.tecnica), lang)}:</span>
+                      <a class="move-name" href={href.technique(lang, tr.tecnica)}>{techName(tr.tecnica)}</a>
+                      {tr.modalidade !== 'ambos' && <ModalidadeTag modalidade={tr.modalidade} lang={lang} />}
+                      <PointsTag pontos={tr.pontos} lang={lang} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
+  </section>
+
+  <div class="container back" data-reveal>
+    <a class="btn" href={href.positions(lang)}>
+      <svg viewBox="0 0 20 10" width="20" aria-hidden="true"><path d="M19 5H2M6 1 2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      {p('pos.back')}
+    </a>
+  </div>
+</Base>
+
+<script>
+  import '../../../scripts/pages/role-tabs';
+</script>
+
+<style>
+  .pos-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+  .pos-eyebrow a { text-decoration: none; }
+  .pos-eyebrow a:hover { color: var(--text); }
+  .pos-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .pos-names { display: flex; flex-direction: column; gap: var(--space-3); }
+  .pos-alt { font-size: var(--step-1); color: var(--muted); }
+  .pos-aka .eyebrow { margin-right: 0.6em; }
+  .pos-facts { display: flex; flex-direction: column; gap: var(--space-4); border-top: 1px solid var(--text); padding-top: var(--space-3); }
+  .pos-facts dt { margin-bottom: var(--space-2); }
+  .pos-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .pos-link { font-family: var(--font-display); text-transform: uppercase; font-size: var(--step-1); text-decoration: none; }
+  .pos-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  .roles { padding-top: var(--space-6); scroll-margin-top: var(--header-h); }
+
+  .role-tabs { display: none; gap: var(--space-2); margin-bottom: var(--space-4); overflow-x: auto; }
+  :global(.has-js) .role-tabs { display: flex; }
+  /* before the tab script runs, show only the first panel so the layout doesn't jump */
+  :global(.has-js) .roles--tabbed:not(.is-tabbed) [data-panel]:not(:first-of-type) { display: none; }
+  .role-tab {
+    flex: 1 1 0; min-width: 10rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) var(--space-4); text-align: left; cursor: pointer;
+    border: 1px solid var(--line); border-radius: var(--radius); background: transparent;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .role-tab:hover { border-color: var(--text); }
+  .role-tab-name { font-size: var(--step-2); line-height: 1; }
+  .role-tab-stats { grid-column: 1 / -1; font-size: var(--step--1); color: var(--muted); }
+  .role-tab[aria-selected='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .role-tab[aria-selected='true'] .role-tab-stats { color: inherit; opacity: 0.7; }
+  .role-tab[aria-selected='true'] :global(.tick) { background: color-mix(in srgb, var(--bg) 30%, transparent); }
+  .role-tab[aria-selected='true'] :global(.tick.on) { background: var(--bg); }
+
+  .role-panel { padding-block: var(--space-4) var(--space-5); border-top: 2px solid var(--text); scroll-margin-top: calc(var(--header-h) + var(--space-3)); }
+  .role-panel + .role-panel { margin-top: var(--space-5); }
+  .role-title { display: flex; align-items: center; gap: var(--space-3); font-size: var(--step-2); margin-bottom: var(--space-4); }
+  /* with tabs the tab itself names the panel */
+  :global(.has-js) .roles--tabbed .role-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :global(.has-js) .roles--tabbed .role-panel { border-top: 0; padding-top: var(--space-2); margin-top: 0; }
+
+  .role-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-5) var(--space-6); }
+  .col-title {
+    display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+    font-family: var(--font-body); font-size: var(--step--1); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); margin-bottom: var(--space-3);
+  }
+  .col-n { font-family: var(--font-display); font-size: var(--step-1); font-weight: 400; letter-spacing: 0; }
+  .empty { color: var(--muted); font-size: var(--step--1); padding-block: var(--space-2); }
+
+  .move-group + .move-group { margin-top: var(--space-4); }
+  .group-title {
+    display: flex; align-items: center; gap: 0.5em; font-family: var(--font-body); font-weight: 600; font-size: var(--step--1);
+    color: var(--muted); text-transform: none; letter-spacing: 0; margin-bottom: var(--space-2);
+  }
+  .group-title :global(svg) { color: var(--text); }
+  .moves { list-style: none; padding: 0; display: flex; flex-direction: column; }
+  .move {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) 0; border-bottom: 1px solid var(--line);
+  }
+  .move-what { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+  .move-name { font-weight: 650; text-decoration: none; }
+  .move-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .move-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: 0.9em; }
+  .move-meta:empty { display: none; }
+  .move-arrow { width: 28px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .move--in { grid-template-columns: auto minmax(0, 1fr); }
+  .move-via { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--muted); }
+  .move-via .move-name { color: var(--text); }
+
+  .back { margin-top: var(--space-6); }
+
+  @media (max-width: 900px) {
+    .pos-intro, .role-cols { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .role-tab { min-width: 0; padding: var(--space-3); }
+    .role-tab-name { font-size: var(--step-1); }
+    .move { grid-template-columns: auto minmax(0, 1fr); }
+    .move > :global(.state) { justify-self: start; }
+    .move-what { grid-column: 1 / -1; }
+    .move-arrow { width: 22px; }
+    .move--in { grid-template-columns: minmax(0, 1fr); }
+    .move--in > :global(.state) { justify-self: start; }
+  }
+</style>

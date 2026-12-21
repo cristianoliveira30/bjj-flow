@@ -1,0 +1,49 @@
+---
+// A state = position + role. Links to the position page with that role's tab open.
+// state === null is the submission end node: the only red pill.
+import { papelLabel, label } from '../../i18n/terms';
+import { pg } from '../../i18n/pages';
+import { href, tx, type Lang } from '../../i18n/ui';
+import { loadGraph, parseState } from '../../lib/graph';
+
+interface Props { state: string | null; lang: Lang; size?: 'sm' | 'lg'; /** render as text, not a link (e.g. the current page) */ static?: boolean }
+const { state, lang, size = 'sm', static: isStatic = false } = Astro.props;
+const g = await loadGraph();
+const s = state ? parseState(state) : null;
+const pos = s ? g.position.get(s.posicao) : undefined;
+const Tag = isStatic || !s ? 'span' : 'a';
+---
+
+{s ? (
+  <Tag class:list={['state', `state--${size}`]} href={Tag === 'a' ? `${href.position(lang, s.posicao)}#${s.papel}` : undefined} data-state={state}>
+    <span class="state-pos">{pos ? tx(pos.data.nome, lang) : s.posicao}</span>
+    <span class="state-role">{label(papelLabel, s.papel, lang)}</span>
+  </Tag>
+) : (
+  <span class:list={['state', 'state--end', `state--${size}`]} data-state="end">
+    <span class="state-pos">{pg(lang)('end.short')}</span>
+  </span>
+)}
+
+<style>
+  .state {
+    display: inline-flex; align-items: stretch; max-width: 100%;
+    border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    background: var(--bg); text-decoration: none; line-height: 1.2; font-size: var(--step--1);
+    transition: border-color 0.2s, transform 0.3s var(--ease-out);
+  }
+  a.state:hover { border-color: var(--text); }
+  a.state:hover .state-role { background: var(--text); color: var(--bg); }
+  .state > span { display: flex; align-items: center; padding: 0.4em 0.85em; }
+  .state-pos { font-weight: 650; min-width: 0; }
+  .state-role {
+    color: var(--muted); border-left: 1px solid var(--line); white-space: nowrap;
+    font-size: 0.82em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .state--lg { font-size: var(--step-0); }
+  .state--lg .state-pos { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1.35em; letter-spacing: 0.01em; padding: 0.45em 0.8em 0.4em 1em; }
+  .state--end { background: var(--red-strong); border-color: var(--red-strong); color: var(--on-belt); }
+  .state--end .state-pos { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85em; }
+  .state--lg.state--end .state-pos { font-size: 1.35em; font-weight: 400; }
+</style>

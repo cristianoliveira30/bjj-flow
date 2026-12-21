@@ -1,0 +1,18 @@
+---
+// 10 ticks, filled up to `value` (0 = about to lose, 10 = about to finish).
+import { pg } from '../../i18n/pages';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { value: number; lang: Lang }
+const { value, lang } = Astro.props;
+---
+
+<span class="meter" role="img" aria-label={pg(lang)('pos.dominance', { n: value })} data-meter={value}>
+  {Array.from({ length: 10 }, (_, i) => <span class:list={['tick', { on: i < value }]} style={`--i:${i}`} />)}
+</span>
+
+<style>
+  .meter { display: inline-flex; gap: 2px; align-items: flex-end; height: 14px; }
+  .tick { width: 4px; height: calc(5px + var(--i) * 1px); background: var(--line); border-radius: 1px; }
+  .tick.on { background: var(--text); }
+</style>

@@ -1,0 +1,101 @@
+---
+// Recursive position hierarchy (pai -> children) for one category, with each role's dominance
+// and how many techniques start from the position.
+import DominanceMeter from './DominanceMeter.astro';
+import { papelLabel, label } from '../../i18n/terms';
+import { pg } from '../../i18n/pages';
+import { href, tx, type Lang } from '../../i18n/ui';
+import { childrenOf, loadGraph, type Position } from '../../lib/graph';
+import { otherLang } from './helpers';
+
+interface Props { nodes: Position[]; all: Position[]; counts: Map<string, number>; lang: Lang; depth?: number }
+const { nodes, all, counts, lang, depth = 0 } = Astro.props;
+const other = otherLang(lang);
+const g = await loadGraph();
+const controlNames = (p: Position) =>
+  p.data.controles_definidores.map((r) => tx(g.control.get(r.id)?.data.nome, lang)).filter(Boolean).join(' · ');
+const byName = (a: Position, b: Position) => a.data.nome[lang].localeCompare(b.data.nome[lang], lang);
+// children in another category are listed (as roots) in their own category instead
+const kids = (p: Position) => childrenOf(all, p.id).filter((c) => c.data.categoria === p.data.categoria).sort(byName);
+---
+
+<ul class:list={['ptree', { 'ptree--nested': depth > 0 }]} role="list">
+  {nodes.map((p) => {
+    const children = kids(p);
+    const count = counts.get(p.id) ?? 0;
+    return (
+      <li class="pnode" style={`--depth:${depth}`}>
+        <div class="prow" data-reveal>
+          <div class="pname">
+            <a class:list={['plink', 'display', { 'plink--root': depth === 0 }]} href={href.position(lang, p.id)}>
+              {tx(p.data.nome, lang)}
+            </a>
+            <span class="palt">
+              {p.data.nome[other] !== p.data.nome[lang] && <span lang={other === 'pt' ? 'pt-BR' : 'en'}>{p.data.nome[other]}</span>}
+              {p.data.modalidade === 'kimono' && <span class="pgi">{pg(lang)('pos.giOnly')}</span>}
+            </span>
+          </div>
+          <p class="pctl">{controlNames(p)}</p>
+          <ul class="proles" role="list">
+            {Object.entries(p.data.papeis).map(([papel, v]) => (
+              <li>
+                <span class="prole-name">{label(papelLabel, papel, lang)}</span>
+                <DominanceMeter value={v!.dominancia} lang={lang} />
+              </li>
+            ))}
+          </ul>
+          <p class:list={['pcount', { 'pcount--zero': count === 0 }]}>
+            <span class="pcount-n display" data-count={count}>{count}</span>
+            <span class="pcount-l">{pg(lang)('pos.count')}</span>
+          </p>
+        </div>
+        {children.length > 0 && <Astro.self nodes={children} all={all} counts={counts} lang={lang} depth={depth + 1} />}
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .ptree { list-style: none; padding: 0; }
+  .ptree--nested { position: relative; margin-left: clamp(0.9rem, 2.5vw, 2rem); padding-left: clamp(0.9rem, 2vw, 1.5rem); }
+  /* tree spine */
+  .ptree--nested::before { content: ''; position: absolute; left: 0; top: 0; bottom: 2.2rem; border-left: 1px solid var(--line); }
+  .ptree--nested > .pnode { position: relative; }
+  .ptree--nested > .pnode::before {
+    content: ''; position: absolute; left: calc(-1 * clamp(0.9rem, 2vw, 1.5rem)); top: 2.15rem;
+    width: calc(clamp(0.9rem, 2vw, 1.5rem) - 0.35rem); border-top: 1px solid var(--line);
+  }
+  .prow {
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto 7.5rem; align-items: center; gap: var(--space-4);
+    padding: var(--space-3) 0; border-bottom: 1px solid var(--line);
+  }
+  .pname { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .plink {
+    font-size: var(--step-1); line-height: 1; text-decoration: none; width: fit-content;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.4s var(--ease-out);
+  }
+  .plink--root { font-size: var(--step-2); }
+  .plink:hover, .plink:focus-visible { background-size: 100% 2px; }
+  .palt { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; font-size: var(--step--1); color: var(--muted); }
+  .pgi { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.78em; border: 1px solid var(--line); border-radius: 3px; padding: 0 0.4em; }
+  .pctl { font-size: var(--step--1); color: var(--muted); }
+  .proles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+  .proles li { display: grid; grid-template-columns: 6.5rem auto; align-items: center; gap: 0.6rem; }
+  .prole-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-align: right; }
+  .pcount { display: flex; align-items: baseline; justify-content: flex-end; gap: 0.5rem; text-align: right; }
+  .pcount-n { font-size: var(--step-2); line-height: 1; }
+  .pcount-l { font-size: 0.72rem; line-height: 1.2; color: var(--muted); max-width: 6.5em; text-align: left; }
+  .pcount--zero .pcount-n { color: var(--line); }
+
+  @media (max-width: 720px) {
+    .prow { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'name count' 'roles roles'; row-gap: var(--space-2); }
+    .pname { grid-area: name; }
+    .pctl { display: none; }
+    .pcount { grid-area: count; }
+    .pcount-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .proles { grid-area: roles; flex-direction: row; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+    .proles li { grid-template-columns: auto auto; }
+    .prole-name { text-align: left; }
+  }
+</style>

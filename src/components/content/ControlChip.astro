@@ -1,0 +1,34 @@
+---
+// A grip / hook / frame (controls.yaml). Gi-only controls carry the lapel glyph.
+import { controleTipoLabel, label, modalidadeLabel } from '../../i18n/terms';
+import { tx, type Lang } from '../../i18n/ui';
+import { loadGraph } from '../../lib/graph';
+
+interface Props { id: string; lang: Lang }
+const { id, lang } = Astro.props;
+const c = (await loadGraph()).control.get(id);
+---
+
+{c && (
+  <span class="control" data-control-tipo={c.data.tipo}>
+    <span class="control-tipo">{label(controleTipoLabel, c.data.tipo, lang)}</span>
+    <span class="control-name">{tx(c.data.nome, lang)}</span>
+    {c.data.modalidade === 'kimono' && (
+      <svg class="control-gi" viewBox="0 0 16 16" role="img" aria-label={label(modalidadeLabel, 'kimono', lang)}>
+        <title>{label(modalidadeLabel, 'kimono', lang)}</title>
+        <path d="M3 2l5 6.5L13 2M8 8.5V15" />
+      </svg>
+    )}
+  </span>
+)}
+
+<style>
+  .control {
+    display: inline-flex; align-items: baseline; gap: 0.5em;
+    padding: 0.35em 0.8em; border-radius: 4px; background: var(--surface-2);
+    font-size: var(--step--1); line-height: 1.3;
+  }
+  .control-tipo { font-size: 0.72em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .control-name { font-weight: 600; }
+  .control-gi { width: 0.9em; height: 0.9em; align-self: center; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); }
+</style>

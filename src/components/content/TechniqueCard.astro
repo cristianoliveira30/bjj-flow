@@ -1,0 +1,81 @@
+---
+// Card for one technique: glyph + tipo, names, where it goes, belt and ruleset.
+// The whole card is clickable (stretched link) but only the name is the link text.
+import TipoIcon from './TipoIcon.astro';
+import BeltBadge from './BeltBadge.astro';
+import ModalidadeTag from './ModalidadeTag.astro';
+import { tipoLabel, alvoLabel, label } from '../../i18n/terms';
+import { pg } from '../../i18n/pages';
+import { href, tx, type Lang } from '../../i18n/ui';
+import { loadGraph, parseState, type Technique } from '../../lib/graph';
+import { otherLang, techniqueMode } from './helpers';
+
+interface Props { technique: Technique; lang: Lang; headingLevel?: 'h2' | 'h3' | 'h4' }
+const { technique: t, lang, headingLevel: H = 'h3' } = Astro.props;
+const g = await loadGraph();
+const d = t.data;
+const posName = (state: string | null) => {
+  if (!state) return pg(lang)('end.short');
+  const p = g.position.get(parseState(state).posicao);
+  return p ? tx(p.data.nome, lang) : state;
+};
+// Distinct "from → to" routes (gi and no-gi versions of the same route count once).
+const routes = [...new Map(d.transicoes.map((tr) => [`${tr.de}>${tr.para}`, tr])).values()];
+const first = routes[0];
+const other = otherLang(lang);
+---
+
+<article class="tcard" data-tipo={d.tipo}>
+  <div class="tcard-top">
+    <span class="tcard-tipo"><TipoIcon tipo={d.tipo} size={22} /> {label(tipoLabel, d.tipo, lang)}</span>
+    <BeltBadge faixa={d.faixa_minima} lang={lang} barOnly />
+  </div>
+  <H class="tcard-name">
+    <a href={href.technique(lang, t.id)}>{tx(d.nome, lang)}</a>
+  </H>
+  {d.nome[other] !== d.nome[lang] && <p class="tcard-alt" lang={other === 'pt' ? 'pt-BR' : 'en'}>{d.nome[other]}</p>}
+  <p class="tcard-route">
+    <span>{posName(first.de)}</span>
+    <svg viewBox="0 0 20 10" aria-hidden="true"><path d="M1 5h17M14 1.5 18 5l-4 3.5" /></svg>
+    <span class:list={{ end: !first.para }}>{posName(first.para)}</span>
+    {routes.length > 1 && <span class="tcard-more">{pg(lang)('tec.more', { n: routes.length - 1 })}</span>}
+  </p>
+  <div class="tcard-meta">
+    <ModalidadeTag modalidade={techniqueMode(t)} lang={lang} />
+    {d.finalizacao && <span class="tcard-target">{label(alvoLabel, d.finalizacao.alvo, lang)}</span>}
+  </div>
+</article>
+
+<style>
+  .tcard {
+    position: relative; height: 100%;
+    display: flex; flex-direction: column; gap: var(--space-2);
+    padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.25s, transform 0.35s var(--ease-out), background-color 0.25s;
+  }
+  .tcard:hover { border-color: var(--text); transform: translateY(-3px); }
+  .tcard:focus-within { border-color: var(--text); }
+  .tcard-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-2); }
+  .tcard-tipo {
+    display: inline-flex; align-items: center; gap: 0.5em; color: var(--muted);
+    font-size: var(--step--1); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .tcard-tipo :global(svg) { color: var(--text); }
+  .tcard-name { font-size: var(--step-2); line-height: 0.95; }
+  .tcard-name a { text-decoration: none; }
+  /* stretched link: the whole card is the hit area */
+  .tcard-name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .tcard-name a:focus-visible { outline: none; }
+  .tcard-name a:focus-visible::after { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .tcard-alt { color: var(--muted); font-size: var(--step--1); margin-top: -0.2em; }
+  .tcard-route {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.35em 0.5em;
+    margin-top: auto; padding-top: var(--space-3); font-size: var(--step--1); font-weight: 600;
+  }
+  .tcard-route svg { width: 1.2em; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .tcard-route .end { color: var(--accent-text); }
+  .tcard-more { color: var(--muted); font-weight: 500; }
+  .tcard-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .tcard-target { font-size: var(--step--1); color: var(--muted); font-weight: 600; }
+</style>

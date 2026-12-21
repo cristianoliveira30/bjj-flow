@@ -1,0 +1,26 @@
+---
+// Competition points (IBJJF) a transition scores. Renders nothing for 0.
+import { pg } from '../../i18n/pages';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { pontos: number; lang: Lang }
+const { pontos, lang } = Astro.props;
+---
+
+{pontos > 0 && (
+  <span class="points">
+    <span class="points-n display" aria-hidden="true">+<span data-count={pontos}>{pontos}</span></span>
+    <span class="points-l" aria-hidden="true">pts</span>
+    <span class="visually-hidden">{pg(lang)('tec.points', { n: pontos })}</span>
+  </span>
+)}
+
+<style>
+  .points {
+    display: inline-flex; align-items: baseline; gap: 0.2em;
+    padding: 0.15em 0.55em 0.1em; border: 1px solid var(--text); border-radius: 4px;
+    line-height: 1.1; white-space: nowrap;
+  }
+  .points-n { font-size: 1.15em; line-height: 1; }
+  .points-l { font-size: 0.68em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+</style>

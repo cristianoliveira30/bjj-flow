@@ -1,0 +1,300 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageMotion from '../../../components/content/PageMotion.astro';
+import BeltBadge from '../../../components/content/BeltBadge.astro';
+import ControlChip from '../../../components/content/ControlChip.astro';
+import ModalidadeTag from '../../../components/content/ModalidadeTag.astro';
+import PointsTag from '../../../components/content/PointsTag.astro';
+import StatePill from '../../../components/content/StatePill.astro';
+import StepList from '../../../components/content/StepList.astro';
+import TechniqueCard from '../../../components/content/TechniqueCard.astro';
+import TipoIcon from '../../../components/content/TipoIcon.astro';
+import '../../../components/content/content.css';
+import { href, langs, tx, type Lang } from '../../../i18n/ui';
+import { alvoLabel, finalizacaoTipoLabel, label, modalidadeLabel, papelLabel, tipoLabel } from '../../../i18n/terms';
+import { pg } from '../../../i18n/pages';
+import { loadGraph, parseState, type Technique, type Transition } from '../../../lib/graph';
+import { longestWord, otherLang, sortTechniques, techniqueMode } from '../../../components/content/helpers';
+
+export async function getStaticPaths() {
+  const { techniques } = await loadGraph();
+  return langs.flatMap((lang) => techniques.map((t) => ({ params: { lang, id: t.id } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const p = pg(lang);
+const g = await loadGraph();
+const t = g.technique.get(Astro.params.id!)!;
+const d = t.data;
+const other = otherLang(lang);
+const otherHtmlLang = other === 'pt' ? 'pt-BR' : 'en';
+const transitions: Transition[] = d.transicoes.map((tr) => ({ ...tr, tecnica: t.id }));
+
+const stateText = (state: string | null) => {
+  if (!state) return p('end.short');
+  const s = parseState(state);
+  return `${tx(g.position.get(s.posicao)?.data.nome, lang)} (${label(papelLabel, s.papel, lang).toLowerCase()})`;
+};
+
+// One diagram per route; gi / no-gi versions of the route are listed under it.
+const byRoute = new Map<string, Transition[]>();
+for (const tr of transitions) byRoute.set(`${tr.de}>${tr.para}`, [...(byRoute.get(`${tr.de}>${tr.para}`) ?? []), tr]);
+const routes = [...byRoute.values()];
+
+// Steps: the technique's own, plus any transition that overrides them.
+const sequences = [
+  ...(d.passos.length ? [{ title: null as string | null, passos: d.passos }] : []),
+  ...transitions
+    .filter((tr) => tr.passos?.length)
+    .map((tr) => ({
+      title: p('tec.stepsFor', { name: `${stateText(tr.de)} → ${stateText(tr.para)}${tr.modalidade !== 'ambos' ? ` · ${label(modalidadeLabel, tr.modalidade, lang)}` : ''}` }),
+      passos: tr.passos!,
+    })),
+];
+
+const refs = (list: { id: string }[]) => list.map((r) => g.technique.get(r.id)).filter((x): x is Technique => !!x);
+const relations = [
+  { key: 'tec.contras' as const, items: refs(d.contras) },
+  { key: 'tec.encadeia' as const, items: refs(d.encadeia) },
+  { key: 'tec.vem' as const, items: g.techniques.filter((o) => o.data.encadeia.some((r) => r.id === t.id)) },
+].filter((r) => r.items.length);
+
+const ordered = sortTechniques(g.techniques, lang);
+const at = ordered.findIndex((o) => o.id === t.id);
+const prev = at > 0 ? ordered[at - 1] : undefined;
+const next = at < ordered.length - 1 ? ordered[at + 1] : undefined;
+
+const sectionN = (() => { let n = 0; return () => String(++n).padStart(2, '0'); })();
+const isSub = !!d.finalizacao;
+const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(tipoLabel, d.tipo, lang)}. ${transitions.map((tr) => `${stateText(tr.de)} → ${stateText(tr.para)}`).filter((v, i, a) => a.indexOf(v) === i).join('; ')}.`;
+---
+
+<Base lang={lang} title={tx(d.nome, lang)} description={description}>
+  <PageMotion />
+  <section class="c-hero container t-hero">
+    <div class="t-hero-text">
+      <nav class="c-crumbs" aria-label={p('pos.breadcrumb')} data-hero-item>
+        <ol>
+          <li><a href={href.techniques(lang)}>{p('tec.title')}</a></li>
+          <li><span aria-current="page">{tx(d.nome, lang)}</span></li>
+        </ol>
+      </nav>
+      <p class="t-tipo" data-hero-item>
+        <TipoIcon tipo={d.tipo} size={30} />
+        <span class="eyebrow">{label(tipoLabel, d.tipo, lang)}</span>
+      </p>
+      <h1 class="c-hero-title t-title" style={`--chars:${longestWord(tx(d.nome, lang))}`} data-split>{tx(d.nome, lang)}</h1>
+      <div class="t-names" data-hero-item>
+        {d.nome[other] !== d.nome[lang] && <p class="t-alt" lang={otherHtmlLang}>{d.nome[other]}</p>}
+        {d.apelidos.length > 0 && <p class="t-aka"><span class="eyebrow">{p('pos.aka')}</span> {d.apelidos.join(' · ')}</p>}
+        {d.descricao && <p class="c-lead">{tx(d.descricao, lang)}</p>}
+      </div>
+    </div>
+
+    <figure class="media" data-hero-item>
+      <div class="media-stage">
+        <svg class="media-art" viewBox="0 0 320 200" aria-hidden="true" data-draw>
+          <path class="mat" d="M0 66h320M0 133h320M107 0v66M213 66v67M107 133v67" />
+          <path class="flow" d="M58 150C96 150 104 56 160 56s70 82 104 82" />
+          <circle class="node" cx="58" cy="150" r="9" />
+          <circle class:list={['node', 'node--to', { 'node--end': isSub }]} cx="264" cy="138" r="9" />
+        </svg>
+        <p class="media-badge"><span class="media-dot" aria-hidden="true"></span>{p('tec.media')}</p>
+      </div>
+      <figcaption>{p('tec.mediaHint')}</figcaption>
+    </figure>
+
+    <dl class="t-facts" data-hero-item>
+      <div><dt>{p('tec.minBelt')}</dt><dd><BeltBadge faixa={d.faixa_minima} lang={lang} /></dd></div>
+      <div><dt>{p('tec.ruleset')}</dt><dd><ModalidadeTag modalidade={techniqueMode(t)} lang={lang} /></dd></div>
+      {d.finalizacao && (
+        <div>
+          <dt>{p('tec.ends')}</dt>
+          <dd class="t-finish">
+            <span class="t-finish-mark" aria-hidden="true"></span>
+            {label(finalizacaoTipoLabel, d.finalizacao.tipo, lang)} · {label(alvoLabel, d.finalizacao.alvo, lang)}
+          </dd>
+        </div>
+      )}
+    </dl>
+  </section>
+
+  <section class="section container" aria-labelledby="h-tr">
+    <header class="c-head" data-reveal>
+      <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+      <h2 id="h-tr">{p('tec.transitions')}</h2>
+      <p>{p('tec.transitionsHint')}</p>
+    </header>
+    <ul class="routes" role="list">
+      {routes.map((versions) => {
+        const first = versions[0];
+        const samePoints = versions.every((v) => v.pontos === first.pontos);
+        return (
+          <li class="route" data-reveal>
+            <div class="route-flow">
+              <StatePill state={first.de} lang={lang} size="lg" />
+              <span class="wire" data-wire aria-hidden="true">
+                <span class="wire-fill"></span>
+                {samePoints && first.pontos > 0 && <span class="wire-points"><PointsTag pontos={first.pontos} lang={lang} /></span>}
+              </span>
+              <span class="route-to" data-wire-end>
+                <StatePill state={first.para} lang={lang} size="lg" />
+              </span>
+            </div>
+            <p class="visually-hidden">{stateText(first.de)} → {first.para ? stateText(first.para) : p('end.long')}{samePoints && first.pontos > 0 ? ` · ${p('tec.points', { n: first.pontos })}` : ''}</p>
+            <ul class="versions" role="list">
+              {versions.map((v) => (
+                <li class="version">
+                  <ModalidadeTag modalidade={v.modalidade} lang={lang} />
+                  <div class="version-req">
+                    <span class="eyebrow">{p('tec.requires')}</span>
+                    {v.exige.length ? <span class="chips">{v.exige.map((c) => <ControlChip id={c.id} lang={lang} />)}</span> : <span class="muted">{p('tec.requiresNone')}</span>}
+                  </div>
+                  {!samePoints && <PointsTag pontos={v.pontos} lang={lang} />}
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="section container split" aria-labelledby="h-steps">
+    <header class="c-head split-head" data-reveal>
+      <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+      <h2 id="h-steps">{p('tec.steps')}</h2>
+    </header>
+    <div class="split-body">
+      {sequences.length === 0 && <p class="muted" data-reveal>{p('tec.noSteps')}</p>}
+      {sequences.map((seq) => (
+        <div class="sequence">
+          {seq.title && <h3 class="seq-title" data-reveal>{seq.title}</h3>}
+          <StepList passos={seq.passos} lang={lang} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {relations.map((rel) => (
+    <section class="section container rel" aria-labelledby={`h-${rel.key}`}>
+      <header class="c-head" data-reveal>
+        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+        <h2 id={`h-${rel.key}`}>{p(rel.key)}</h2>
+      </header>
+      <ul class="c-cards" role="list" data-stagger>
+        {rel.items.map((o) => <li><TechniqueCard technique={o} lang={lang} /></li>)}
+      </ul>
+    </section>
+  ))}
+
+  <nav class="container pager" aria-label={p('tec.title')} data-reveal>
+    {prev ? (
+      <a class="pager-link" href={href.technique(lang, prev.id)} rel="prev">
+        <span class="eyebrow">← {p('tec.prev')}</span>
+        <span class="pager-name display">{tx(prev.data.nome, lang)}</span>
+      </a>
+    ) : <span />}
+    <a class="pager-all chip" href={href.techniques(lang)}>{p('tec.back')}</a>
+    {next ? (
+      <a class="pager-link pager-link--next" href={href.technique(lang, next.id)} rel="next">
+        <span class="eyebrow">{p('tec.next')} →</span>
+        <span class="pager-name display">{tx(next.data.nome, lang)}</span>
+      </a>
+    ) : <span />}
+  </nav>
+</Base>
+
+<style>
+  .t-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-4) var(--space-6); align-items: end; }
+  .t-hero-text { min-width: 0; container-type: inline-size; }
+  .t-tipo { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-5); }
+  .t-title { margin-bottom: var(--space-4); }
+  .t-names { display: flex; flex-direction: column; gap: var(--space-2); }
+  .t-alt { font-size: var(--step-1); color: var(--muted); }
+  .t-aka .eyebrow { margin-right: 0.6em; }
+
+  .media { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-2); justify-content: end; }
+  .media-stage {
+    position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); overflow: hidden;
+  }
+  .media-art { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; }
+  .mat { stroke: var(--line); stroke-width: 1; }
+  .flow { stroke: var(--text); stroke-width: 2; stroke-dasharray: none; }
+  .node { stroke: var(--text); stroke-width: 2; fill: var(--surface); }
+  .node--to { fill: var(--text); }
+  .node--end { fill: var(--red); stroke: var(--red); }
+  .media-badge {
+    position: absolute; left: var(--space-3); bottom: var(--space-3); display: inline-flex; align-items: center; gap: 0.6em;
+    padding: 0.35em 0.85em; border-radius: 999px; background: var(--bg); border: 1px solid var(--line);
+    font-size: var(--step--1); font-weight: 600;
+  }
+  .media-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.25; } }
+  .media figcaption { font-size: var(--step--1); color: var(--muted); }
+
+  .t-facts {
+    grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, max-content)); gap: var(--space-4) var(--space-6);
+    padding-top: var(--space-4); border-top: 1px solid var(--text);
+  }
+  .t-facts div { display: flex; flex-direction: column; gap: var(--space-2); }
+  .t-facts dt { font-size: var(--step--1); color: var(--muted); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .t-facts dd { font-weight: 600; }
+  .t-finish { display: inline-flex; align-items: center; gap: 0.6em; }
+  .t-finish-mark { width: 10px; height: 10px; background: var(--red); border-radius: 2px; }
+
+  .routes { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+  .route { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--space-5) var(--space-4) var(--space-4); }
+  .route-flow { display: flex; align-items: center; gap: var(--space-3); }
+  .route-flow > :global(.state), .route-to { flex: none; max-width: 42%; }
+  .route-to :global(.state) { max-width: 100%; }
+  .wire { --p: 1; position: relative; flex: 1; min-width: 3rem; height: 2px; background: var(--line); }
+  .wire-fill { position: absolute; inset: 0; background: var(--text); transform: scaleX(var(--p)); transform-origin: left; }
+  .wire::after {
+    content: ''; position: absolute; right: -1px; top: 50%; width: 10px; height: 10px; translate: 0 -50%; rotate: 45deg;
+    border-top: 2px solid var(--text); border-right: 2px solid var(--text); opacity: var(--p);
+  }
+  .wire-points { position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: var(--surface); padding-inline: var(--space-2); }
+  .versions { list-style: none; padding: 0; margin-top: var(--space-4); border-top: 1px solid var(--line); }
+  .version { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-4); padding-top: var(--space-3); }
+  .version + .version { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--line); }
+  .version-req { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-5); align-items: start; }
+  .split-head { position: sticky; top: calc(var(--header-h) + var(--space-4)); grid-template-columns: minmax(0, 1fr); }
+  .split-head p { grid-column: 1; }
+  .sequence + .sequence { margin-top: var(--space-6); }
+  .seq-title { font-size: var(--step-1); margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
+
+  .rel { padding-top: 0; }
+
+  .pager {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: var(--space-4);
+    margin-top: var(--space-6); padding-top: var(--space-4); border-top: 2px solid var(--text);
+  }
+  .pager-link { display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; min-width: 0; }
+  .pager-link--next { text-align: right; align-items: flex-end; }
+  .pager-name { font-size: var(--step-2); line-height: 1; transition: transform 0.4s var(--ease-out); }
+  .pager-link:hover .pager-name { transform: translateX(-6px); }
+  .pager-link--next:hover .pager-name { transform: translateX(6px); }
+
+  @media (max-width: 900px) {
+    .t-hero, .split { grid-template-columns: minmax(0, 1fr); }
+    .split-head { position: static; grid-template-columns: auto minmax(0, 1fr); }
+    .version { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .route { padding: var(--space-4) var(--space-3) var(--space-3); }
+    /* vertical flow on small screens */
+    .route-flow { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+    .route-flow > :global(.state), .route-to { max-width: 100%; }
+    .wire { width: 2px; height: 3.5rem; flex: none; min-width: 0; margin-left: 1.6rem; }
+    .wire-fill { transform: scaleY(var(--p)); transform-origin: top; }
+    .wire::after { right: auto; left: 50%; top: auto; bottom: -1px; translate: -50% 0; rotate: 135deg; }
+    .wire-points { left: 1.2rem; translate: 0 -50%; }
+    .pager { grid-template-columns: 1fr 1fr; }
+    .pager-all { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  }
+</style>
