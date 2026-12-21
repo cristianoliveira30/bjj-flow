@@ -128,18 +128,18 @@ const mapLabel = s('hero.map.label', { list: [...nodes.map((n) => name(n.id)), f
     gap: var(--space-5);
     align-items: center;
   }
-  .hero__copy { position: relative; z-index: 1; }
+  .hero__copy { position: relative; z-index: 1; container-type: inline-size; }
   .hero__eyebrow { display: flex; align-items: center; gap: 0.9em; }
   .hero__eyebrow::before { content: ''; width: 2.5em; height: 1px; background: currentColor; }
 
   .hero__title {
-    font-size: min(var(--step-5), 10.2vw);
+    font-size: min(var(--step-5), 10.2vw, 100cqi / 3.9); /* "JIU-JITSU" (~3.7em) always fits its column */
     line-height: 1.12; /* room for Portuguese accents (É, Ó) between the lines */
     letter-spacing: -0.005em;
     margin-block: var(--space-4) var(--space-5);
   }
   /* each line clips its own chars for the reveal; padding keeps accents (É, Ó) inside the clip */
-  .hero__line { display: block; overflow: clip; padding-block: 0.2em 0.04em; margin-block: -0.2em -0.04em; }
+  .hero__line { display: block; white-space: nowrap; overflow: clip; padding-block: 0.2em 0.04em; margin-block: -0.2em -0.04em; }
   .hero__line--outline { color: transparent; -webkit-text-stroke: max(1.5px, 0.022em) var(--text); }
 
   .hero__lead { font-size: var(--step-1); line-height: 1.45; max-width: 34ch; color: var(--muted); }

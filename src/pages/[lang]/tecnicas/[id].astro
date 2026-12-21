@@ -99,7 +99,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
         <TipoIcon tipo={d.tipo} size={30} />
         <span class="eyebrow">{label(tipoLabel, d.tipo, lang)}</span>
       </p>
-      <h1 class="c-hero-title t-title" style={`--chars:${longestWord(tx(d.nome, lang))}`} data-split>{tx(d.nome, lang)}</h1>
+      <h1 class="c-hero-title t-title" style={`--chars:${longestWord(tx(d.nome, lang))};--len:${tx(d.nome, lang).length}`} data-split>{tx(d.nome, lang)}</h1>
       <div class="t-names" data-hero-item>
         {d.nome[other] !== d.nome[lang] && <p class="t-alt" lang={otherHtmlLang}>{d.nome[other]}</p>}
         {d.apelidos.length > 0 && <p class="t-aka"><span class="eyebrow">{p('pos.aka')}</span> {d.apelidos.join(' · ')}</p>}
@@ -251,7 +251,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
 </Base>
 
 <style>
-  .t-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-4) var(--space-6); align-items: end; }
+  .t-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-4) var(--space-6); align-items: center; }
   .t-hero-text { min-width: 0; container-type: inline-size; }
   .t-tipo { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-5); }
   .t-title { margin-bottom: var(--space-4); }
@@ -259,7 +259,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
   .t-alt { font-size: var(--step-1); color: var(--muted); }
   .t-aka .eyebrow { margin-right: 0.6em; }
 
-  .media { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-2); justify-content: end; }
+  .media { display: flex; flex-direction: column; gap: var(--space-2); }
   .media-stage {
     position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: var(--radius);
     background: var(--surface); overflow: hidden;

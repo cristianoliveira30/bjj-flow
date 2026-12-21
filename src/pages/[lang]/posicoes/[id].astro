@@ -68,7 +68,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ca
       <a href={`${href.positions(lang)}#${d.categoria}`}>{label(categoriaLabel, d.categoria, lang)}</a>
       {d.modalidade !== 'ambos' && <ModalidadeTag modalidade={d.modalidade} lang={lang} />}
     </p>
-    <h1 class="c-hero-title pos-title" style={`--chars:${longestWord(tx(d.nome, lang))}`} data-split>{tx(d.nome, lang)}</h1>
+    <h1 class="c-hero-title pos-title" style={`--chars:${longestWord(tx(d.nome, lang))};--len:${tx(d.nome, lang).length}`} data-split>{tx(d.nome, lang)}</h1>
     <div class="pos-intro">
       <div class="pos-names" data-hero-item>
         {d.nome[other] !== d.nome[lang] && <p class="pos-alt" lang={otherHtmlLang}>{d.nome[other]}</p>}
