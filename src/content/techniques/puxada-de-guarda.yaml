@@ -1,0 +1,23 @@
+nome: { pt: Puxada de guarda sentando, en: Sit-down guard pull }
+tipo: puxada
+faixa_minima: branca
+apelidos: [Puxar a guarda, Sentar na guarda, Guard pull]
+transicoes:
+  - id: puxada-para-guarda-sentada
+    de: em-pe/neutro
+    para: guarda-sentada/baixo
+  - id: puxada-para-de-la-riva
+    de: em-pe/neutro
+    para: de-la-riva/baixo
+    exige: [gancho-de-la-riva]
+  - id: puxada-para-aranha
+    modalidade: kimono
+    de: em-pe/neutro
+    para: aranha/baixo
+    exige: [pegada-manga, pe-no-biceps]
+passos:
+  - texto: { pt: "Garanta uma pegada antes de sentar: manga, gola, punho ou tornozelo", en: "Secure a grip before you sit: sleeve, collar, wrist or ankle" }
+  - texto: { pt: "Sente perto do seu calcanhar, sem cair de costas", en: "Sit down close to your heel without falling flat on your back" }
+    erro: { pt: "Sentar longe e sem pegada: ele passa antes de você montar a guarda", en: "Sitting far away with no grip: they pass before your guard is set" }
+  - texto: { pt: "Coloque os pés nele logo de cara (quadril, bíceps ou gancho atrás da perna) para controlar a distância", en: "Get your feet on them right away (hips, biceps or a hook behind the leg) to control distance" }
+  - texto: { pt: "Já parta para a primeira raspagem ou ataque, antes que ele se ajuste", en: "Go straight for your first sweep or attack before they settle" }

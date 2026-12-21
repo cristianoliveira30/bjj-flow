@@ -1,0 +1,21 @@
+nome: { pt: Entrada no saddle, en: Saddle entry }
+tipo: transicao
+faixa_minima: marrom
+apelidos: [Inside sankaku, Honey hole, Entrada no 411]
+transicoes:
+  - id: entrada-no-saddle-do-ashi-garami
+    modalidade: sem-kimono
+    de: ashi-garami/atacante
+    para: saddle/atacante
+  - id: entrada-no-saddle-da-single-leg-x
+    modalidade: sem-kimono
+    de: single-leg-x/baixo
+    para: saddle/atacante
+passos:
+  - texto: { pt: "Mantenha a perna dele presa, com o joelho dele entre as suas coxas", en: "Keep their leg trapped, their knee between your thighs" }
+  - texto: { pt: "Gire o quadril e passe a sua perna por entre as pernas dele, cruzando a linha do joelho (o reap)", en: "Turn your hips and bring your leg between their legs, across the knee line (the reap)" }
+    detalhe: { pt: "IBJJF: o reap só é permitido para faixas marrom e preta adulto, sem kimono", en: "IBJJF: reaping is only allowed for adult brown and black belts in no-gi" }
+  - texto: { pt: "Feche o triângulo com as pernas, travando o pé atrás do seu joelho", en: "Lock a triangle with your legs, your foot behind your knee" }
+  - texto: { pt: "Controle o pé dele e prepare a chave de calcanhar", en: "Control their foot and set up the heel hook" }
+    erro: { pt: "Deixar espaço entre o seu quadril e o dele: ele limpa o joelho e escapa", en: "Leaving space between your hips and theirs: they clear the knee and escape" }
+encadeia: [chave-de-calcanhar]

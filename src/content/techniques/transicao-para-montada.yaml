@@ -1,0 +1,20 @@
+nome: { pt: Subida para a montada, en: Mount transition }
+tipo: transicao
+faixa_minima: branca
+apelidos: [Montar, Passar para a montada]
+transicoes:
+  - id: montada-do-100kg
+    de: 100kg/cima
+    para: montada/cima
+    pontos: 4
+  - id: montada-do-joelho-na-barriga
+    de: joelho-na-barriga/cima
+    para: montada/cima
+    pontos: 4
+passos:
+  - texto: { pt: "Controle a cabeça e o quadril dele (cross-face e pressão)", en: "Control their head and hips (cross-face and pressure)" }
+  - texto: { pt: "Deslize o joelho por cima da barriga dele, colado ao corpo", en: "Slide your knee across their belly, tight to their body" }
+    detalhe: { pt: "Se ele bloquear com o joelho, empurre-o para baixo com a mão", en: "If they block with a knee, push it down with your hand" }
+    erro: { pt: "Levantar o quadril e criar espaço: ele coloca o joelho e recupera a guarda", en: "Lifting your hips and making space: they insert a knee and recover guard" }
+  - texto: { pt: "Apoie o joelho do outro lado e ajuste a montada, com os joelhos altos", en: "Post your knee on the far side and settle the mount, knees high" }
+    detalhe: { pt: "IBJJF: 4 pontos após 3 segundos estabilizado", en: "IBJJF: 4 points after 3 seconds of stable control" }

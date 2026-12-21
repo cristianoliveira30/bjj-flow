@@ -1,0 +1,28 @@
+nome: { pt: Pegada de costas, en: Back take }
+tipo: pegada-costas
+faixa_minima: branca
+apelidos: [Back take, Tomada das costas]
+transicoes:
+  - id: pegada-de-costas-da-tartaruga
+    de: tartaruga/cima
+    para: costas/atacante
+    pontos: 4
+    exige: [seat-belt]
+  - id: pegada-de-costas-da-montada-tecnica
+    de: montada-tecnica/cima
+    para: costas/atacante
+    pontos: 4
+    exige: [seat-belt]
+  - id: pegada-de-costas-da-montada
+    de: montada/cima
+    para: costas/atacante
+    pontos: 4
+    exige: [seat-belt]
+passos:
+  - texto: { pt: "Pegue o cinto de segurança: um braço por cima do ombro, o outro por baixo da axila", en: "Take the seat belt: one arm over the shoulder, the other under the armpit" }
+  - texto: { pt: "Cole o peito nas costas dele, sem espaço", en: "Glue your chest to their back with no space" }
+  - texto: { pt: "Coloque os ganchos: calcanhares por dentro das coxas dele", en: "Insert your hooks: heels inside their thighs" }
+    erro: { pt: "Cruzar os tornozelos na frente: ele trava os seus pés e ataca", en: "Crossing your ankles in front: they trap your feet and attack them" }
+  - texto: { pt: "Caia para o lado do braço de baixo do cinto, deixando o braço do estrangulamento por cima", en: "Fall to the side of your bottom seat-belt arm, keeping your choking arm on top" }
+    detalhe: { pt: "IBJJF: 4 pontos com os dois ganchos (ou triângulo de pernas) por 3 segundos", en: "IBJJF: 4 points with both hooks (or a body triangle) for 3 seconds" }
+encadeia: [mata-leao, estrangulamento-arco-e-flecha]

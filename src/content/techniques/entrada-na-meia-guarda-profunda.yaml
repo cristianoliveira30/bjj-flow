@@ -1,0 +1,15 @@
+nome: { pt: Entrada na meia-guarda profunda, en: Deep half guard entry }
+tipo: transicao
+faixa_minima: branca
+apelidos: [Deep half entry]
+transicoes:
+  - id: entrada-na-meia-guarda-profunda
+    de: meia-guarda/baixo
+    para: meia-guarda-profunda/baixo
+passos:
+  - texto: { pt: "Da meia-guarda, espere ele levantar o tronco ou afastar o peso", en: "From half guard, wait for them to posture up or shift their weight away" }
+  - texto: { pt: "Entre por baixo: passe a cabeça e o ombro por baixo do quadril dele, sem soltar a perna presa", en: "Dive underneath: bring your head and shoulder under their hips without releasing the trapped leg" }
+    erro: { pt: "Entrar com ele pesando no seu peito: você fica amassado", en: "Diving while they're heavy on your chest: you get flattened" }
+  - texto: { pt: "Abrace a coxa da perna presa com os dois braços", en: "Hug the trapped leg's thigh with both arms" }
+  - texto: { pt: "Trave a perna dele com as suas pernas: você está na meia-guarda profunda", en: "Lock their leg with your legs: you're in deep half guard" }
+encadeia: [raspagem-do-garcom]

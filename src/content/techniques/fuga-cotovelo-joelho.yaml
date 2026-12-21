@@ -1,0 +1,18 @@
+nome: { pt: Fuga cotovelo-joelho, en: Elbow-knee escape }
+tipo: fuga
+faixa_minima: branca
+apelidos: [Fuga de quadril, Shrimp escape, Elbow escape]
+transicoes:
+  - id: fuga-cotovelo-joelho-para-meia-guarda
+    de: montada/baixo
+    para: meia-guarda/baixo
+  - id: fuga-cotovelo-joelho-para-guarda
+    de: montada/baixo
+    para: guarda-fechada/baixo
+passos:
+  - texto: { pt: "Faça uma pequena ponte para tirar o peso dele e gire de lado", en: "Bridge a little to lift their weight and turn onto your side" }
+  - texto: { pt: "Coloque o cotovelo por dentro do joelho dele, com as mãos enquadrando", en: "Bring your elbow inside their knee, hands framing" }
+    erro: { pt: "Empurrar o peito dele com os braços esticados: é a entrada do armlock", en: "Pushing their chest with straight arms: that's the armbar entry" }
+  - texto: { pt: "Saia com o quadril (fuga de quadril) e encaixe o seu joelho entre as pernas dele", en: "Shrimp your hips out and slide your knee between their legs" }
+  - texto: { pt: "Prenda a perna dele para chegar na meia-guarda; repita do outro lado para recuperar a guarda fechada", en: "Trap their leg to reach half guard; repeat on the other side to recover closed guard" }
+encadeia: [upa]

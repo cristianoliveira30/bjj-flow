@@ -1,0 +1,27 @@
+nome: { pt: Passagem de joelho, en: Knee cut pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [Knee slice, Knee cut, Joelho cortando]
+transicoes:
+  - id: passagem-de-joelho
+    de: guarda-aberta/cima
+    para: 100kg/cima
+    pontos: 3
+  - id: passagem-de-joelho-da-meia-guarda
+    de: meia-guarda/cima
+    para: 100kg/cima
+    pontos: 3
+    exige: [underhook]
+  - id: passagem-de-joelho-da-z-guard
+    de: z-guard/cima
+    para: 100kg/cima
+    pontos: 3
+    exige: [underhook]
+passos:
+  - texto: { pt: "Garanta uma pegada na gola (ou o underhook) e controle a perna de fora dele", en: "Secure a collar grip (or the underhook) and control their outside leg" }
+  - texto: { pt: "Atravesse o joelho por cima da coxa dele, em diagonal, até o chão do outro lado", en: "Slide your knee diagonally across their thigh to the mat on the other side" }
+    detalhe: { pt: "A perna de trás fica longe e esticada para ele não laçar", en: "Keep your trailing leg back and wide so they can't hook it" }
+  - texto: { pt: "Mantenha o peso para frente, com o peito pesando nele", en: "Keep your weight forward with your chest heavy on them" }
+    erro: { pt: "Ficar com o tronco alto: ele recupera a guarda ou pega as suas costas", en: "Staying upright: they recover guard or take your back" }
+  - texto: { pt: "Tire a perna e estabilize no 100kg", en: "Free your leg and settle into side control" }
+    detalhe: { pt: "Os 3 pontos só contam depois de 3 segundos de controle", en: "The 3 points only count after 3 seconds of control" }

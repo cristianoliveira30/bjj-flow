@@ -1,0 +1,18 @@
+nome: { pt: Arco e flecha, en: Bow and arrow choke }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Estrangulamento arco e flecha, Bow and arrow]
+finalizacao: { tipo: estrangulamento, alvo: pescoco }
+transicoes:
+  - id: estrangulamento-arco-e-flecha
+    modalidade: kimono
+    de: costas/atacante
+    para: null
+    exige: [pegada-gola, pegada-calca]
+passos:
+  - texto: { pt: "Das costas, coloque a mão de cima bem fundo na gola do outro lado, passando pela frente do pescoço", en: "From the back, feed your top hand deep into the far collar, across the front of their neck" }
+  - texto: { pt: "Tire o gancho de baixo e segure a calça dele na altura do joelho com a outra mão", en: "Remove your bottom hook and grab their pant leg at the knee with your other hand" }
+  - texto: { pt: "Saia de lado até ficar quase perpendicular a ele, com a perna de cima sobre o quadril dele", en: "Swing out until you're nearly perpendicular to them, top leg over their hips" }
+  - texto: { pt: "Puxe a gola e estique a perna dele com a pegada na calça, como quem arma um arco", en: "Pull the collar while extending their leg with the pant grip, like drawing a bow" }
+    erro: { pt: "Ficar atrás dele em vez de sair para o lado: o arco não abre", en: "Staying behind them instead of swinging out: the bow never opens" }
+encadeia: [mata-leao]

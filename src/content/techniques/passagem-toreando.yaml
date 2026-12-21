@@ -22,4 +22,5 @@ passos:
   - texto: { pt: Dê a volta pelo outro lado com passos rápidos, en: Circle around the other side with quick steps }
     erro: { pt: Soltar as pernas antes de chegar no lado, en: Letting go of the legs before reaching the side }
   - texto: { pt: Caia no 100kg com o peito pressionando, en: Drop into side control with chest pressure }
+encadeia: [passagem-leg-drag, passagem-de-joelho]
 midia: { animacao: passagem-toreando }

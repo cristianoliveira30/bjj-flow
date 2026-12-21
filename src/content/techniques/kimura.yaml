@@ -1,0 +1,30 @@
+nome: { pt: Kimura, en: Kimura }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Ude garami, Double wristlock, Chave de ombro]
+finalizacao: { tipo: chave, alvo: ombro }
+transicoes:
+  - id: kimura-da-guarda
+    de: guarda-fechada/baixo
+    para: null
+    exige: [controle-punho]
+  - id: kimura-da-meia-guarda
+    de: meia-guarda/baixo
+    para: null
+    exige: [controle-punho]
+  - id: kimura-do-100kg
+    de: 100kg/cima
+    para: null
+    exige: [controle-punho]
+  - id: kimura-do-norte-sul
+    de: norte-sul/cima
+    para: null
+    exige: [controle-punho]
+passos:
+  - texto: { pt: "Segure o punho dele com a mão do lado do braço atacado", en: "Grab their wrist with your hand on the side of the attacked arm" }
+  - texto: { pt: "Passe o outro braço por cima do ombro dele, por trás do tríceps, e segure o seu próprio punho (figura 4)", en: "Reach your other arm over their shoulder, behind the triceps, and grab your own wrist (figure four)" }
+  - texto: { pt: "Cole o cotovelo dele no seu corpo e tire o espaço; da guarda, angule o quadril e passe a perna por cima das costas dele", en: "Pin their elbow to your body and remove space; from guard, angle your hips and throw your leg over their back" }
+    detalhe: { pt: "A perna sobre as costas impede que ele role para aliviar o ombro", en: "The leg over their back stops them from rolling to relieve the shoulder" }
+  - texto: { pt: "Gire o braço dele para as costas, mantendo o cotovelo dobrado em 90°, devagar", en: "Rotate their arm behind their back, keeping the elbow bent at 90°, slowly" }
+    erro: { pt: "Puxar o braço esticado: a alavanca está na rotação do ombro", en: "Pulling the arm straight: the leverage comes from rotating the shoulder" }
+encadeia: [raspagem-de-quadril, guilhotina, americana]

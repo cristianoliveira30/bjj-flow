@@ -1,0 +1,19 @@
+nome: { pt: Raspagem de borboleta, en: Butterfly sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Raspagem de gancho, Hook sweep]
+transicoes:
+  - id: raspagem-de-borboleta
+    de: borboleta/baixo
+    para: 100kg/cima
+    pontos: 2
+    exige: [gancho-borboleta, underhook]
+passos:
+  - texto: { pt: "Sente-se com os ganchos por dentro das coxas dele, peito colado no dele", en: "Sit up with your hooks inside their thighs, chest against theirs" }
+    erro: { pt: "Ficar deitado longe: sem conexão, o gancho não levanta ninguém", en: "Lying back at a distance: with no connection the hook can't lift anyone" }
+  - texto: { pt: "Pegue o underhook de um lado e prenda o braço dele do outro (overhook ou manga)", en: "Get an underhook on one side and trap their arm on the other (overhook or sleeve)" }
+  - texto: { pt: "Caia de lado, para o lado do braço preso, puxando-o para cima de você", en: "Fall onto your side toward the trapped arm, pulling them on top of you" }
+    detalhe: { pt: "Ele não consegue apoiar a mão do lado do braço preso", en: "They can't post on the trapped arm's side" }
+  - texto: { pt: "Levante com o gancho do lado do underhook e jogue-o por cima", en: "Lift with the hook on the underhook side and throw them over" }
+  - texto: { pt: "Acompanhe o giro e estabilize por cima", en: "Follow the roll and stabilize on top" }
+encadeia: [arrastao-de-braco, entrada-na-single-leg-x]

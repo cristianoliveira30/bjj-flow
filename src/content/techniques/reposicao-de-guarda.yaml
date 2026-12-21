@@ -1,0 +1,33 @@
+nome: { pt: Reposição de guarda, en: Guard recovery }
+tipo: reposicao
+faixa_minima: branca
+apelidos: [Repor a guarda, Fuga de quadril, Guard recovery]
+transicoes:
+  - id: reposicao-do-100kg
+    de: 100kg/baixo
+    para: guarda-aberta/baixo
+  - id: reposicao-do-joelho-na-barriga
+    de: joelho-na-barriga/baixo
+    para: guarda-aberta/baixo
+  - id: reposicao-da-meia-guarda
+    de: meia-guarda/baixo
+    para: guarda-aberta/baixo
+  - id: reposicao-da-z-guard
+    de: z-guard/baixo
+    para: guarda-aberta/baixo
+    exige: [joelho-escudo]
+  - id: reposicao-do-norte-sul
+    de: norte-sul/baixo
+    para: guarda-aberta/baixo
+    passos:
+      - texto: { pt: "Enquadre o quadril dele com as mãos para tirar o peso de cima", en: "Frame on their hips with your hands to take their weight off" }
+      - texto: { pt: "Ande com os pés para um lado, girando o corpo até ficar de frente para ele", en: "Walk your feet to one side, rotating until you face them" }
+        erro: { pt: "Ficar reto embaixo dele: ele ataca o estrangulamento norte-sul ou a kimura", en: "Staying flat under them: they attack the north-south choke or the kimura" }
+      - texto: { pt: "Encaixe o joelho e as pernas entre vocês e monte a guarda", en: "Insert your knee and legs between you and rebuild your guard" }
+passos:
+  - texto: { pt: "Monte os enquadramentos: antebraço no pescoço ou ombro dele e a outra mão no quadril", en: "Build frames: forearm against their neck or shoulder and your other hand on their hip" }
+    erro: { pt: "Abraçar o pescoço dele: você fica preso embaixo", en: "Hugging their neck: you stay pinned underneath" }
+  - texto: { pt: "Faça a ponte para criar espaço e saia com o quadril para longe", en: "Bridge to create space, then shrimp your hips away" }
+    detalhe: { pt: "Os enquadramentos seguram o espaço; quem se mexe é o quadril", en: "Your frames hold the space; your hips do the moving" }
+  - texto: { pt: "Encaixe o joelho (ou a canela) no espaço que abriu", en: "Slide your knee (or shin) into the space you made" }
+  - texto: { pt: "Traga a outra perna e monte a guarda", en: "Bring your other leg in and rebuild your guard" }

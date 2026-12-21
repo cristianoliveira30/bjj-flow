@@ -1,0 +1,18 @@
+nome: { pt: Ezequiel, en: Ezekiel choke }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Sode guruma jime, Estrangulamento Ezequiel]
+finalizacao: { tipo: estrangulamento, alvo: pescoco }
+transicoes:
+  - id: ezequiel-da-montada
+    de: montada/cima
+    para: null
+  - id: ezequiel-de-dentro-da-guarda
+    de: guarda-fechada/cima
+    para: null
+passos:
+  - texto: { pt: "Passe um braço por trás da nuca dele e segure por dentro a manga do outro braço (sem kimono: segure o próprio punho)", en: "Pass one arm behind their neck and grab inside the sleeve of your other arm (no-gi: grab your own wrist)" }
+  - texto: { pt: "Passe a outra mão por baixo do queixo dele, com a lâmina da mão na garganta", en: "Slide your other hand under their chin, the blade of your hand across their throat" }
+  - texto: { pt: "Feche os cotovelos e empurre a lâmina contra o pescoço", en: "Bring your elbows together and drive the blade into the neck" }
+    detalhe: { pt: "De dentro da guarda, mantenha a base larga: com as duas mãos ocupadas, você fica vulnerável à raspagem", en: "Inside the guard, keep a wide base: with both hands busy you're vulnerable to sweeps" }
+    erro: { pt: "Deixar espaço entre o seu peito e a cabeça dele: ele abaixa o queixo e defende", en: "Leaving space between your chest and their head: they tuck the chin and defend" }

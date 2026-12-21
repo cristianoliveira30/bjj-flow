@@ -1,0 +1,21 @@
+nome: { pt: Raspagem tripé, en: Tripod sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Tripé, Tripod]
+transicoes:
+  - id: raspagem-tripe
+    de: guarda-aberta/baixo
+    para: guarda-aberta/cima
+    pontos: 2
+    exige: [controle-tornozelo]
+  - id: raspagem-tripe-da-de-la-riva
+    de: de-la-riva/baixo
+    para: guarda-aberta/cima
+    pontos: 2
+    exige: [controle-tornozelo]
+passos:
+  - texto: { pt: "Segure o tornozelo (ou a calça na altura do tornozelo) da perna mais próxima dele", en: "Grab the ankle (or the pant cuff) of their near leg" }
+  - texto: { pt: "Enganche um pé atrás desse tornozelo e coloque o outro pé no quadril do lado oposto", en: "Hook one foot behind that ankle and place your other foot on their opposite hip" }
+  - texto: { pt: "Puxe o tornozelo com a mão e o gancho enquanto empurra o quadril: ele cai sentado", en: "Pull the ankle with your hand and hook while pushing the hip: they fall onto their seat" }
+    erro: { pt: "Empurrar sem puxar o tornozelo: ele só dá um passo para trás", en: "Pushing without pulling the ankle: they just step back" }
+  - texto: { pt: "Faça a levantada técnica e estabilize por cima ou já passe", en: "Technical stand-up, then stabilize on top or pass" }

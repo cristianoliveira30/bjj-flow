@@ -1,0 +1,23 @@
+nome: { pt: Omoplata, en: Omoplata }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Ashi sankaku garami, Omoplata]
+finalizacao: { tipo: chave, alvo: ombro }
+transicoes:
+  - id: omoplata-da-guarda
+    de: guarda-fechada/baixo
+    para: null
+    exige: [controle-punho]
+  - id: omoplata-do-laco
+    modalidade: kimono
+    de: laco/baixo
+    para: null
+    exige: [pegada-manga, perna-em-laco]
+passos:
+  - texto: { pt: "Controle o braço dele, coloque o pé no quadril e saia com o quadril, girando de lado", en: "Control their arm, put a foot on their hip and shrimp out, turning onto your side" }
+  - texto: { pt: "Passe a perna por cima do ombro dele, prendendo o braço entre as suas pernas", en: "Swing your leg over their shoulder, trapping the arm between your legs" }
+  - texto: { pt: "Sente-se e abrace a cintura dele do outro lado para ele não rolar", en: "Sit up and hug their far hip so they can't roll out" }
+    erro: { pt: "Ficar deitado sem controlar a cintura: ele rola para frente e escapa", en: "Lying back without controlling the hip: they forward roll and escape" }
+  - texto: { pt: "Leve o quadril para frente devagar, girando o braço dele para cima", en: "Slowly drive your hips forward, rotating their arm upward" }
+    detalhe: { pt: "Se ele rolar mesmo assim, você chega por cima: a omoplata também funciona como raspagem", en: "If they still roll, you end up on top: the omoplata doubles as a sweep" }
+encadeia: [triangulo, armlock]

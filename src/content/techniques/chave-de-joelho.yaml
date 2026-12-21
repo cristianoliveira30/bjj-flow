@@ -1,0 +1,21 @@
+nome: { pt: Chave de joelho, en: Knee bar }
+tipo: finalizacao
+faixa_minima: marrom
+apelidos: [Kneebar, Hiza juji gatame, Chave de joelho reta]
+finalizacao: { tipo: chave, alvo: joelho }
+transicoes:
+  - id: chave-de-joelho-da-meia-guarda
+    de: meia-guarda/cima
+    para: null
+  - id: chave-de-joelho-do-saddle
+    modalidade: sem-kimono
+    de: saddle/atacante
+    para: null
+passos:
+  - texto: { pt: "Isole uma perna dele e abrace-a, com o calcanhar dele junto ao seu ombro", en: "Isolate one of their legs and hug it, their heel by your shoulder" }
+  - texto: { pt: "Coloque o quadril logo acima do joelho dele, com a patela virada para o seu quadril", en: "Put your hips just above their knee, their kneecap facing your hips" }
+    erro: { pt: "Quadril abaixo do joelho: não há alavanca", en: "Hips below the knee: there's no leverage" }
+  - texto: { pt: "Prenda a perna dele entre as suas coxas, fechando os joelhos", en: "Trap their leg between your thighs, squeezing your knees" }
+  - texto: { pt: "Puxe o pé dele para o seu peito e arqueie o quadril devagar", en: "Pull their foot to your chest and arch your hips slowly" }
+    detalhe: { pt: "IBJJF: permitida a partir da faixa marrom", en: "IBJJF: legal from brown belt" }
+encadeia: [mata-leao-no-pe]

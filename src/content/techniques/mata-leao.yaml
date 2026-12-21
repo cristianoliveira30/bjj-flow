@@ -1,0 +1,18 @@
+nome: { pt: Mata-leão, en: Rear naked choke }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [RNC, Hadaka jime, Rear naked choke]
+finalizacao: { tipo: estrangulamento, alvo: pescoco }
+transicoes:
+  - id: mata-leao
+    de: costas/atacante
+    para: null
+    exige: [seat-belt]
+passos:
+  - texto: { pt: "Do cinto de segurança, passe o braço de cima em volta do pescoço, com o cotovelo alinhado ao queixo dele", en: "From the seat belt, slide your top arm around the neck, elbow lined up under their chin" }
+  - texto: { pt: "Segure o bíceps do outro braço com a mão do estrangulamento", en: "Grab the biceps of your other arm with your choking hand" }
+  - texto: { pt: "Coloque a outra mão atrás da cabeça dele", en: "Place your other hand behind their head" }
+  - texto: { pt: "Feche os cotovelos e expanda o peito", en: "Squeeze your elbows together and expand your chest" }
+    erro: { pt: "Apertar a mandíbula em vez do pescoço", en: "Squeezing the jaw instead of the neck" }
+    detalhe: { pt: "Mantenha os ganchos: sem eles, ele escorrega para fora", en: "Keep your hooks in: without them they slide out" }
+encadeia: [estrangulamento-arco-e-flecha, armlock]

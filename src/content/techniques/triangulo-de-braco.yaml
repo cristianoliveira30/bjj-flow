@@ -1,0 +1,21 @@
+nome: { pt: Triângulo de braço, en: Arm triangle choke }
+tipo: finalizacao
+faixa_minima: branca
+apelidos: [Katagatame, Kata gatame, Head and arm choke]
+finalizacao: { tipo: estrangulamento, alvo: pescoco }
+transicoes:
+  - id: triangulo-de-braco-do-100kg
+    de: 100kg/cima
+    para: null
+  - id: triangulo-de-braco-da-montada
+    de: montada/cima
+    para: null
+  - id: triangulo-de-braco-da-meia-guarda
+    de: meia-guarda/cima
+    para: null
+passos:
+  - texto: { pt: "Empurre o braço dele contra o próprio pescoço, prendendo cabeça e braço juntos", en: "Drive their arm across their own neck, trapping head and arm together" }
+  - texto: { pt: "Passe o seu braço por trás da nuca dele e junte as mãos (palma com palma ou figura 4 no bíceps)", en: "Wrap your arm behind their neck and connect your hands (palm-to-palm or figure four on your biceps)" }
+  - texto: { pt: "Vá para o lado oposto ao braço preso, com a cabeça colada no braço dele", en: "Move to the side opposite the trapped arm, your head tight against their arm" }
+    erro: { pt: "Apertar ainda na montada ou na meia-guarda, sem sair para o lado", en: "Squeezing while still in mount or half guard, without moving to the side" }
+  - texto: { pt: "Abra a perna de fora, baixe o peito e feche os cotovelos", en: "Sprawl your outside leg, drop your chest and squeeze your elbows" }

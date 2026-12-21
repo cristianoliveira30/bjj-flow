@@ -1,0 +1,15 @@
+nome: { pt: Rolamento Granby, en: Granby roll }
+tipo: reposicao
+faixa_minima: branca
+apelidos: [Granby, Granby roll]
+transicoes:
+  - id: rolamento-granby
+    de: tartaruga/baixo
+    para: guarda-aberta/baixo
+passos:
+  - texto: { pt: "Da tartaruga, apoie o ombro no chão do lado para onde vai rolar", en: "From turtle, put your shoulder on the mat on the side you'll roll toward" }
+    detalhe: { pt: "Funciona melhor quando ele pesa por cima ou pelo lado", en: "Works best when they're putting weight on you from the top or side" }
+  - texto: { pt: "Passe os pés por cima, rolando sobre os ombros", en: "Bring your feet over, rolling across your shoulders" }
+    erro: { pt: "Rolar sobre a cabeça e o pescoço", en: "Rolling over your head and neck" }
+  - texto: { pt: "Gire o quadril e traga as pernas para a frente dele", en: "Turn your hips and bring your legs in front of them" }
+  - texto: { pt: "Termine de frente, com as pernas entre você e ele", en: "Finish facing them with your legs between you" }

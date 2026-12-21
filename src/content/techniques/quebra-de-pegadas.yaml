@@ -1,0 +1,24 @@
+nome: { pt: Quebra de pegadas, en: Grip break }
+tipo: transicao
+faixa_minima: branca
+apelidos: [Quebrar a pegada, Grip break, Grip stripping]
+transicoes:
+  - id: quebra-de-pegadas-da-aranha
+    modalidade: kimono
+    de: aranha/cima
+    para: guarda-aberta/cima
+  - id: quebra-de-pegadas-do-laco
+    modalidade: kimono
+    de: laco/cima
+    para: guarda-aberta/cima
+  - id: quebra-de-pegadas-da-gola-e-manga
+    modalidade: kimono
+    de: gola-e-manga/cima
+    para: guarda-aberta/cima
+passos:
+  - texto: { pt: "Postura e base: quadril para trás e cotovelos fechados, sem deixar ele puxar você", en: "Posture and base: hips back and elbows tight so they can't pull you in" }
+  - texto: { pt: "Solte a pegada da manga girando o punho na direção do polegar dele, o ponto fraco da pegada", en: "Strip the sleeve grip by rotating your wrist toward their thumb, the weak point of the grip" }
+    erro: { pt: "Puxar o braço para trás em linha reta: a pegada dele fica mais forte", en: "Yanking your arm straight back: their grip only gets stronger" }
+  - texto: { pt: "Tire o pé do seu bíceps (ou desfaça o laço trazendo o cotovelo para dentro e para baixo)", en: "Push their foot off your biceps (or unwind the lasso by bringing your elbow in and down)" }
+  - texto: { pt: "Controle as pernas dele logo em seguida, antes que ele refaça as pegadas, e parta para a passagem", en: "Control their legs right away, before they re-grip, and start your pass" }
+encadeia: [passagem-toreando]

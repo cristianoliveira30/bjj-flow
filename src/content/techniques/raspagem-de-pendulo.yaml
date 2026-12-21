@@ -1,0 +1,18 @@
+nome: { pt: Raspagem de pêndulo, en: Pendulum sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Flower sweep, Pêndulo]
+transicoes:
+  - id: raspagem-de-pendulo
+    de: guarda-fechada/baixo
+    para: montada/cima
+    pontos: 2
+    exige: [controle-punho]
+passos:
+  - texto: { pt: "Prenda a manga (ou o punho) de um lado e puxe o braço dele para o seu peito", en: "Control the sleeve (or wrist) on one side and pull their arm to your chest" }
+    detalhe: { pt: "Ele vai cair para o lado do braço preso, porque não consegue apoiar a mão", en: "They fall toward the trapped arm's side because they can't post that hand" }
+  - texto: { pt: "Com o outro braço, enganche por baixo da perna dele do lado oposto", en: "With your other arm, hook under their leg on the opposite side" }
+  - texto: { pt: "Abra a guarda, balance bem alto a perna do lado do gancho (o pêndulo) e corte a coxa dele com a outra perna", en: "Open the guard, swing the leg on the hooked side high (the pendulum) and chop their thigh with your other leg" }
+    erro: { pt: "Soltar o braço: ele apoia a mão no chão e trava a raspagem", en: "Letting the arm go: they post their hand and stop the sweep" }
+  - texto: { pt: "Ele rola sobre o braço preso; acompanhe o giro e suba na montada", en: "They roll over the trapped arm; follow through and come up to mount" }
+encadeia: [armlock]
