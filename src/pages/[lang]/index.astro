@@ -1,16 +1,20 @@
 ---
-// Placeholder: the real first page is still being designed.
 import Base from '../../layouts/Base.astro';
-import { languages, t, type Lang } from '../../i18n/ui';
-import { loadGraph } from '../../lib/graph';
+import { langs, type Lang } from '../../i18n/ui';
+import Hero from '../../components/home/Hero.astro';
+import Concept from '../../components/home/Concept.astro';
+import DominanceLadder from '../../components/home/DominanceLadder.astro';
+import FlowExplorer from '../../components/explorer/FlowExplorer.astro';
+import FlowMap from '../../components/explorer/FlowMap.astro';
 
-export const getStaticPaths = () => Object.keys(languages).map((lang) => ({ params: { lang } }));
-
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
-const { positions, techniques, controls, transitions } = await loadGraph();
 ---
 
 <Base lang={lang}>
-  <h1>{t(lang)('site.tagline')}</h1>
-  <p>{positions.length} · {techniques.length} · {controls.length} · {transitions.length}</p>
+  <Hero lang={lang} />
+  <Concept lang={lang} />
+  <DominanceLadder lang={lang} />
+  <FlowExplorer lang={lang} />
+  <FlowMap lang={lang} />
 </Base>

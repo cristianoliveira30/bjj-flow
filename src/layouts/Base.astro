@@ -1,39 +1,123 @@
 ---
+import '../styles/global.css';
 import 'lenis/dist/lenis.css';
-import { languages, switchLang, t, type Lang } from '../i18n/ui';
+import { href, languages, langs, switchLang, t, type Lang } from '../i18n/ui';
 
-interface Props { lang: Lang; title?: string }
-const { lang, title } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string }
+const { lang, title, description } = Astro.props;
 const tr = t(lang);
 const path = Astro.url.pathname;
+const nav = [
+  { href: href.home(lang), label: tr('nav.home'), match: (p: string) => p === href.home(lang) },
+  { href: href.positions(lang), label: tr('nav.positions'), match: (p: string) => p.startsWith(href.positions(lang)) },
+  { href: href.techniques(lang), label: tr('nav.techniques'), match: (p: string) => p.startsWith(href.techniques(lang)) },
+];
+const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
 ---
 
-<html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
+<!doctype html>
+<html lang={hreflang(lang)}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title ? `${title} · ${tr('site.title')}` : tr('site.title')}</title>
-    {Object.keys(languages).map((l) => (
-      <link rel="alternate" hreflang={l === 'pt' ? 'pt-BR' : l} href={new URL(switchLang(path, l as Lang), Astro.site ?? Astro.url)} />
-    ))}
+    <title>{title ? `${title} · ${tr('site.title')}` : `${tr('site.title')} — ${tr('site.tagline')}`}</title>
+    <meta name="description" content={description ?? tr('site.description')} />
+    <meta name="theme-color" content="#0f0f11" />
+    {langs.map((l) => <link rel="alternate" hreflang={hreflang(l)} href={switchLang(path, l)} />)}
+    <script is:inline>
+      // Before paint: apply saved theme (or OS preference) so there's no flash.
+      const saved = localStorage.getItem('theme');
+      document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    </script>
   </head>
   <body>
-    <header>
-      <a href={`/${lang}/`}>{tr('site.title')}</a>
-      <nav aria-label={tr('lang.switch')}>
-        {Object.entries(languages).map(([l, name]) => (
-          <a href={switchLang(path, l as Lang)} hreflang={l} aria-current={l === lang ? 'true' : undefined} data-lang={l}>{name}</a>
-        ))}
-      </nav>
+    <a class="skip visually-hidden" href="#main">{tr('skip')}</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand display" href={href.home(lang)} aria-label={tr('site.title')}>
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="12" width="28" height="8" rx="1" fill="currentColor" />
+            <rect x="20" y="12" width="7" height="8" fill="var(--red)" />
+          </svg>
+          BJJ Flow
+        </a>
+        <nav class="main-nav" aria-label={tr('nav.main')}>
+          {nav.map((n) => <a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <div class="header-tools">
+          <nav class="lang" aria-label={tr('lang.switch')}>
+            {Object.entries(languages).map(([l, name]) => (
+              <a href={switchLang(path, l as Lang)} hreflang={hreflang(l as Lang)} lang={hreflang(l as Lang)}
+                 aria-current={l === lang ? 'true' : undefined} data-lang={l} title={name}>{l.toUpperCase()}</a>
+            ))}
+          </nav>
+          <button class="theme-toggle" type="button" aria-label={tr('theme.toggle')}
+                  data-label-dark={tr('theme.dark')} data-label-light={tr('theme.light')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
     </header>
-    <main><slot /></main>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="display footer-brand">BJJ Flow</span>
+        <p class="muted">{tr('footer.note')}</p>
+        <a class="muted" href="https://github.com/cristianoliveira30/bjj-flow">{tr('footer.source')}</a>
+      </div>
+    </footer>
     <script>
       import '../scripts/motion';
       // Remember an explicit language choice; the root redirect honors it.
       document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
         a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang!)),
       );
+      const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+      const sync = () => {
+        const dark = document.documentElement.dataset.theme !== 'light';
+        toggle.title = dark ? toggle.dataset.labelLight! : toggle.dataset.labelDark!;
+        document.querySelector('meta[name="theme-color"]')!.setAttribute('content', dark ? '#0f0f11' : '#f2eee6');
+      };
+      sync();
+      toggle.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
+        sync();
+        window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+      });
     </script>
   </body>
 </html>
+
+<style>
+  .skip:focus { position: fixed !important; top: 8px; left: 8px; width: auto; height: auto; clip: auto; clip-path: none; padding: 8px 12px; background: var(--text); color: var(--bg); z-index: 200; }
+  .site-header {
+    position: sticky; top: 0; z-index: 50; height: var(--header-h);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  }
+  .header-inner { height: 100%; display: flex; align-items: center; gap: var(--space-4); }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; text-decoration: none; }
+  .brand-mark { width: 28px; height: 28px; }
+  .main-nav { display: flex; gap: var(--space-4); margin-inline: auto; }
+  .main-nav a, .lang a { text-decoration: none; font-size: var(--step--1); font-weight: 500; color: var(--muted); transition: color 0.2s; }
+  .main-nav a:hover, .lang a:hover, .main-nav a[aria-current], .lang a[aria-current] { color: var(--text); }
+  .main-nav a[aria-current] { box-shadow: 0 2px 0 var(--red); }
+  .header-tools { display: flex; align-items: center; gap: var(--space-3); }
+  .lang { display: flex; gap: 0.6rem; letter-spacing: 0.08em; }
+  .theme-toggle { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; background: none; cursor: pointer; }
+  .theme-toggle svg { width: 18px; height: 18px; transition: transform 0.5s var(--ease-out); }
+  :global([data-theme='light']) .theme-toggle svg { transform: rotate(180deg); }
+  .site-footer { border-top: 1px solid var(--line); padding-block: var(--space-5); margin-top: var(--space-7); }
+  .footer-inner { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: baseline; justify-content: space-between; }
+  .footer-brand { font-size: var(--step-1); }
+  @media (max-width: 640px) {
+    .header-inner { gap: var(--space-3); }
+    .brand { font-size: 1.1rem; }
+    .main-nav { gap: var(--space-3); }
+    .main-nav a:first-child { display: none; }
+  }
+</style>

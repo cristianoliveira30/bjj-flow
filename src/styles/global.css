@@ -1,0 +1,156 @@
+/* ==========================================================================
+   BJJ Flow design tokens. Palette = belt colors; red = the black belt's bar.
+   Rules: belt colors ONLY mean "belt level"; red ONLY means "fight ends"
+   (submission) or the primary action. Everything else is ink on mat.
+   ========================================================================== */
+@import '@fontsource/anton/400.css';
+@import '@fontsource-variable/inter/index.css';
+
+:root {
+  /* belts (fills; pair with --on-belt text) */
+  --belt-white: #f2eee6;
+  --belt-blue: #2f5bd3;
+  --belt-purple: #7b3fc4;
+  --belt-brown: #7a4a2a;
+  --belt-black: #0f0f11;
+  --red: #d7262e;          /* graphic accent: lines, dots, the submission node */
+  --red-strong: #c41e26;   /* button fills (white text passes AA) */
+  --on-belt: #f2eee6;
+
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.13rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.6rem);
+  --step-2: clamp(1.6rem, 1.35rem + 1.2vw, 2.4rem);
+  --step-3: clamp(2.2rem, 1.6rem + 3vw, 4.2rem);
+  --step-4: clamp(3rem, 1.8rem + 6vw, 7.5rem);
+  --step-5: clamp(4rem, 2rem + 10vw, 12rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 1rem; --space-4: 1.5rem;
+  --space-5: 2.5rem; --space-6: 4rem; --space-7: 6rem; --space-8: 10rem;
+
+  --radius: 6px;
+  --container: 1240px;
+  --header-h: 64px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark = "faixa preta" (default) */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f0f11;
+  --surface: #1b1b1f;
+  --surface-2: #26262c;
+  --line: #34343b;          /* hairlines, graph edges at rest */
+  --text: #f2eee6;
+  --muted: #9a968e;
+  --accent-text: #ff4a52;   /* red used as TEXT */
+  --grain-opacity: 0.06;
+}
+
+/* Light = "kimono" */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f2eee6;
+  --surface: #e8e3d9;
+  --surface-2: #ddd7cb;
+  --line: #c9c2b4;
+  --text: #0f0f11;
+  --muted: #625e57;
+  --accent-text: #b01b22;
+  --grain-opacity: 0.08;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+/* woven-fabric grain over everything, like a gi */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--red); color: var(--on-belt); }
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); }
+p { text-wrap: pretty; max-width: 65ch; }
+
+/* ---- utilities ---- */
+.container { width: min(100% - 2 * var(--space-4), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--space-7); }
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.muted { color: var(--muted); }
+.accent { color: var(--accent-text); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 0.8em 1.4em; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; text-decoration: none; font-weight: 600; cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
+}
+.btn:hover { border-color: var(--text); }
+.btn:active { transform: scale(0.97); }
+.btn--primary { background: var(--red-strong); border-color: var(--red-strong); color: var(--on-belt); }
+.btn--primary:hover { background: var(--red); border-color: var(--red); }
+
+/* chips: filters, toggles */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  padding: 0.3em 0.85em; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; font-size: var(--step--1); font-weight: 500; cursor: pointer;
+  text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed='true'], .chip[aria-current='page'] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* card */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+/* Anything with [data-reveal] starts visible; JS opts it into animation. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
