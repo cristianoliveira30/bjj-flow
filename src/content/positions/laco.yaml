@@ -4,3 +4,5 @@ categoria: guarda
 modalidade: kimono
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
 controles_definidores: [pegada-manga, perna-em-laco]
+videos:
+  - { youtube: GT24SwiZF-Y, inicio: "0:00", fim: "0:42", canal: "Marcelo Galdino BJJ", modalidade: kimono, idioma: pt, titulo: { pt: "Cinco finalizações da guarda laço em sequência (sem narração)", en: "Five lasso guard submissions in a row (no narration)" } }

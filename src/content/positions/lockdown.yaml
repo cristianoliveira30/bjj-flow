@@ -3,3 +3,11 @@ pai: meia-guarda
 categoria: meia-guarda
 papeis: { baixo: { dominancia: 3 }, cima: { dominancia: 5 } }
 controles_definidores: [trava-lockdown]
+videos:
+  - { youtube: 6FBnrnbhWWE, inicio: "1:44", fim: "4:35", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, titulo: { pt: "O que é o lockdown e como trançar (com drill)", en: "What the lockdown is and how to tie it (with a drill)" } }
+  - { youtube: 6FBnrnbhWWE, inicio: "4:35", fim: "9:19", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, titulo: { pt: "Por que usar: quebra a postura, é difícil de passar e defende finalizações", en: "Why use it: breaks posture, hard to pass and defends submissions" } }
+  - { youtube: 6FBnrnbhWWE, inicio: "9:19", fim: "17:05", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, titulo: { pt: "Onde pôr o pé, quando apertar e o papel de cada perna", en: "Where to place the foot, when to squeeze and each leg's job" } }
+  - { youtube: b6PvbfAz2N0, inicio: "1:58", fim: "4:08", canal: "The Grapple Lab", modalidade: kimono, idioma: en, titulo: { pt: "Whip up: suba os joelhos e role para ganhar o underhook e ficar de lado", en: "Whip up: knees to chest and roll to win the underhook and get on your side" } }
+  - { youtube: b6PvbfAz2N0, inicio: "5:45", fim: "7:20", canal: "The Grapple Lab", modalidade: kimono, idioma: en, titulo: { pt: "Do underhook para o dogfight: costas, knee tap e raspagens", en: "From the underhook to the dogfight: back take, knee tap and sweeps" } }
+  - { youtube: welRu6VZiAY, inicio: "1:15", fim: "6:19", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, titulo: { pt: "Por cima: evite o lockdown sentando na cadeirinha sobre o joelho dele", en: "On top: avoid the lockdown by chair sitting above their knee" } }
+  - { youtube: welRu6VZiAY, inicio: "6:19", fim: "8:53", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, titulo: { pt: "Por cima: perdeu a cadeirinha? Leve o pé até o quadril dele antes que ele trance", en: "On top: lost the chair sit? Walk your foot up to their hip before they lace it" } }

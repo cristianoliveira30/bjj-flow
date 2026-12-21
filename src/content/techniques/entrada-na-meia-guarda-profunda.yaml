@@ -13,3 +13,6 @@ passos:
   - texto: { pt: "Abrace a coxa da perna presa com os dois braços", en: "Hug the trapped leg's thigh with both arms" }
   - texto: { pt: "Trave a perna dele com as suas pernas: você está na meia-guarda profunda", en: "Lock their leg with your legs: you're in deep half guard" }
 encadeia: [raspagem-do-garcom]
+midia:
+  videos:
+    - { youtube: HLHIu6mlh60, inicio: "1:00", fim: "3:00", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: entrada-na-meia-guarda-profunda, titulo: { pt: "Do joelho escudo: sente, esgrime, abrace a perna e puxe-o para cima de você", en: "From the knee shield: sit, swim the arm in, hug the leg and pull them on top of you" } }

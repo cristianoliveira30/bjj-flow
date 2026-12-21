@@ -1,3 +1,5 @@
 nome: { pt: 50/50, en: 50/50 }
 categoria: entrelacamento
 papeis: { neutro: { dominancia: 5 } }
+videos:
+  - { youtube: PFMzvZZOXFQ, inicio: "0:01", fim: "5:25", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Conceitos da 50/50: vire o joelho para o seu lado, peso fora dele e controle o pé", en: "50/50 concepts: turn your knee to your side, keep your weight off them and control the foot" } }

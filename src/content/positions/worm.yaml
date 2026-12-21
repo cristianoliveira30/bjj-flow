@@ -5,3 +5,5 @@ modalidade: kimono
 apelidos: [Guarda de lapela]
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
 controles_definidores: [pegada-lapela]
+videos:
+  - { youtube: spdvP8heqAk, inicio: "1:43", fim: "4:19", canal: "BASE Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Pé dele por dentro do quadril: caia para dentro e troque para a De La Riva invertida, colando no quadril dele", en: "Their foot inside your hip: fall inward and switch to reverse De La Riva, staying tight to their hips" } }

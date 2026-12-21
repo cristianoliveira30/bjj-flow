@@ -1,0 +1,20 @@
+nome: { pt: Passagem da guarda worm, en: Worm guard pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [Worm guard pass, Passagem da guarda de lapela]
+transicoes:
+  - id: passagem-da-worm
+    modalidade: kimono
+    de: worm/cima
+    para: 100kg/cima
+    pontos: 3
+passos:
+  - texto: { pt: "Fique de frente para ele, sem virar as costas nem deixar ele girar para as suas costas", en: "Stay square to them, never turning your back or letting them spin to your back" }
+  - texto: { pt: "Abra o pé preso pela lapela e baixe-o abaixo do joelho dele", en: "Open your lapel-wrapped foot out and drop it below their knee" }
+    erro: { pt: "Fechar os pés: ele ganha alavanca para raspar", en: "Bringing your feet together: they get the leverage to sweep" }
+  - texto: { pt: "Empurre a mão dele para baixo do seu joelho, segure o pé ou a canela dele e passe por cima, atravessando o joelho sobre a perna dele", en: "Push their hand below your knee, grab their foot or shin and step over, sliding your knee across their leg" }
+  - texto: { pt: "Quebre a pegada da lapela (fechando o cotovelo ou com pegada de kimura) e pressione o quadril dele", en: "Break the lapel grip (closing your elbow or with a kimura grip) and pressure their hips" }
+  - texto: { pt: "Troque a mão da gola pelo quadril, ande para o lado e estabilize no 100kg", en: "Switch your collar hand to their hip, walk around and settle into side control" }
+midia:
+  videos:
+    - { youtube: ddOW2QA2AZ4, inicio: "0:12", fim: "5:41", canal: "BJJ Fanatics Brasil", modalidade: kimono, idioma: pt, transicao: passagem-da-worm, titulo: { pt: "Passagem da worm com Andressa Cintra: pé abaixo do joelho, atravesse e quebre a pegada da lapela", en: "Worm guard pass with Andressa Cintra: foot below the knee, cut across and break the lapel grip" } }

@@ -23,3 +23,5 @@ descricao: { pt: "Abrir a guarda fechada sem ficar em pé, com pegada na gola e 
 midia:
   videos:
     - { youtube: O_C0YX_IYeQ, inicio: "14:10", fim: "21:33", canal: "BJJconceitual", modalidade: kimono, idioma: pt, transicao: quebra-de-guarda-de-joelhos, titulo: { pt: "Abertura de joelhos: pegada na calça, cotovelo na coxa e joelho no cóccix", en: "Kneeling guard break: pants grip, elbow on thigh, knee at the tailbone" } }
+    - { youtube: FbEKyrd98j0, inicio: "1:55", fim: "2:55", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: quebra-de-guarda-de-joelhos, titulo: { pt: "Cotovelos fechados na coxa, um joelho no meio e quadril para trás", en: "Elbows tight on the thighs, one knee in the middle and hips back" } }
+    - { youtube: FbEKyrd98j0, inicio: "4:34", fim: "5:45", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: quebra-de-guarda-de-joelhos, titulo: { pt: "Esgrima, ande para o lado e force a abertura ameaçando a chave de pé", en: "Underhook, walk to the side and force the opening by threatening a foot lock" } }

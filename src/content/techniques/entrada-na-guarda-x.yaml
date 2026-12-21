@@ -1,0 +1,45 @@
+nome: { pt: Entrada na guarda X, en: X-guard entry }
+tipo: transicao
+faixa_minima: branca
+apelidos: [Entrada na X, X-guard entry]
+transicoes:
+  - id: entrada-na-guarda-x-da-aranha
+    modalidade: kimono
+    de: aranha/baixo
+    para: guarda-x/baixo
+    exige: [pe-no-biceps]
+  - id: entrada-na-guarda-x-do-laco
+    modalidade: kimono
+    de: laco/baixo
+    para: guarda-x/baixo
+    exige: [perna-em-laco]
+  - id: entrada-na-guarda-x-da-de-la-riva
+    de: de-la-riva/baixo
+    para: guarda-x/baixo
+    exige: [gancho-de-la-riva]
+  - id: entrada-na-guarda-x-da-50-50
+    modalidade: kimono
+    de: 50-50/neutro
+    para: guarda-x/baixo
+    exige: [pegada-lapela]
+    passos:
+      - texto: { pt: "Na 50/50, abra a lapela e passe-a por trás da perna dele, segurando com a palma da mão para baixo", en: "In 50/50, open your lapel and feed it behind their leg, gripping palm down" }
+        erro: { pt: "Palma para cima: ele arranca a pegada e começa a passar", en: "Palm up: they rip the grip off and start passing" }
+      - texto: { pt: "Quando ele tentar subir, estenda a perna de fora e bata o quadril, colocando o primeiro gancho", en: "When they try to come up, extend your outside leg and bump your hips to insert the first hook" }
+      - texto: { pt: "Com o pé dele solto, entre na guarda X (ou estenda e recolha a perna para pegar as costas)", en: "With their foot freed, enter X-guard (or extend and retract your leg to take the back)" }
+        detalhe: { pt: "IBJJF: não dá para ficar amarrando com a lapela; o árbitro pune quem não progride", en: "IBJJF: you can't just stall with the lapel; the referee penalizes lack of progress" }
+passos:
+  - texto: { pt: "Desequilibre-o para frente (chute na diagonal ou puxe a gola) para tirar o peso de uma perna", en: "Off-balance them forward (diagonal kick or collar pull) to take the weight off one leg" }
+  - texto: { pt: "Abrace a canela dele na altura do seu bíceps e entre com o quadril embaixo dele", en: "Hug their shin at your biceps and slide your hips underneath them" }
+    erro: { pt: "Ficar longe: ele tira a perna e volta à postura", en: "Staying far away: they pull the leg out and recover posture" }
+  - texto: { pt: "Coloque o primeiro gancho na altura da virilha e o segundo atrás do joelho dele", en: "Insert the first hook at their hip crease and the second behind their knee" }
+  - texto: { pt: "Ganchos abertos, um puxando e outro empurrando, sempre embaixo do centro de gravidade dele", en: "Hooks apart, one pulling and one pushing, always under their center of gravity" }
+    detalhe: { pt: "O joelho de dentro fica embaixo dele como um banquinho, nunca do lado de fora", en: "Your inside knee stays under them like a stool, never outside" }
+encadeia: [raspagem-da-guarda-x, entrada-na-single-leg-x]
+midia:
+  videos:
+    - { youtube: qFFTlwjHE38, inicio: "0:37", fim: "3:12", canal: "Thales Sapulha", modalidade: kimono, idioma: pt, transicao: entrada-na-guarda-x-da-aranha, titulo: { pt: "Da guarda aranha: pé no chão, chute na diagonal e abrace a canela", en: "From spider guard: foot on the mat, diagonal kick and hug the shin" } }
+    - { youtube: qFFTlwjHE38, inicio: "3:13", fim: "5:05", canal: "Thales Sapulha", modalidade: kimono, idioma: pt, transicao: entrada-na-guarda-x-do-laco, titulo: { pt: "Da guarda laço: laço fundo atrás do joelho, chute e entre o segundo gancho", en: "From lasso guard: deep lasso behind the knee, kick and insert the second hook" } }
+    - { youtube: qFFTlwjHE38, inicio: "5:05", fim: "8:46", canal: "Thales Sapulha", modalidade: kimono, idioma: pt, transicao: entrada-na-guarda-x-da-de-la-riva, titulo: { pt: "Da De La Riva: gola cruzada e calcanhar, tire o pé do chão e circule a perna", en: "From De La Riva: cross collar and heel, lift the foot off the mat and circle your leg" } }
+    - { youtube: 1g8eugfu8Ek, inicio: "1:24", fim: "3:38", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Entrada básica na guarda X, da De La Riva e da aranha", en: "Basic X-guard entry, from De La Riva and from spider guard" } }
+    - { youtube: f8IyufDgu_A, inicio: "6:52", fim: "10:15", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: entrada-na-guarda-x-da-50-50, titulo: { pt: "Da 50/50 com a lapela: segure, estenda a perna e entre na X ou nas costas", en: "From 50/50 with the lapel: hold, extend the leg and go to X-guard or the back" } }

@@ -1,0 +1,23 @@
+nome: { pt: Sprawl, en: Sprawl }
+tipo: transicao
+faixa_minima: branca
+apelidos: [Defesa de queda, Esparramar]
+transicoes:
+  - id: sprawl
+    de: em-pe/neutro
+    para: tartaruga/cima
+    pontos: 0
+passos:
+  - texto: { pt: "Quando ele entrar nas pernas, jogue o quadril para frente: ele tem que bater numa parede", en: "When they shoot, drive your hips forward: they should hit a wall" }
+    erro: { pt: "Andar para trás: ele continua empurrando e você cai", en: "Backing up: they keep driving and you go down" }
+  - texto: { pt: "Lance as pernas para trás e bata o quadril no chão primeiro, com o peso em cima dele", en: "Kick your legs back and hit the mat with your hips first, your weight on top of them" }
+    erro: { pt: "Cair com os joelhos ou as coxas no chão: o quadril fica longe e ele termina a queda", en: "Landing on your knees or thighs: your hips stay far away and they finish the takedown" }
+  - texto: { pt: "Coloque as mãos na parte de dentro das coxas ou nos ombros dele para separar as pernas dele de você", en: "Put your hands on the inside of their thighs or on their shoulders to keep their legs away from you" }
+    detalhe: { pt: "Não abrace o tronco dele: isso tira a sua força", en: "Don't hug their torso: it takes away your strength" }
+  - texto: { pt: "Com a pegada dele escapando, gire para as costas ou ataque o pescoço", en: "As their grip slips, spin to the back or attack the neck" }
+encadeia: [guilhotina, pegada-de-costas]
+descricao: { pt: "A defesa básica contra quedas nas pernas: o quadril pesa em cima do adversário e ele acaba de quatro apoios, por baixo.", en: "The basic defense against leg attacks: your hips drop onto the opponent and they end up on all fours underneath." }
+midia:
+  videos:
+    - { youtube: nHKFz4Ntfew, inicio: "1:03", fim: "6:00", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Defesa do double leg: o quadril como parede e o bloqueio com os braços até virar para o 100 kg", en: "Double leg defense: hips as a wall and the arm block that turns them into side control" } }
+    - { youtube: nHKFz4Ntfew, inicio: "6:00", fim: "9:45", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: sprawl, titulo: { pt: "Sprawl: quadril no chão primeiro e mãos na parte de dentro das coxas dele", en: "Sprawl: hips to the mat first and hands on the inside of their thighs" } }

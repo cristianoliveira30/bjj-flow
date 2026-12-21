@@ -4,3 +4,5 @@ categoria: guarda
 modalidade: kimono
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
 controles_definidores: [pegada-gola, pegada-manga]
+videos:
+  - { youtube: VAtF0bEQwDs, inicio: "0:21", fim: "4:13", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Como chegar na gola e manga (da aranha, da De La Riva, contra o joelho cruzado) e por que a mão na gola é obrigatória", en: "How to get to collar-sleeve (from spider, from De La Riva, against the knee cut) and why the collar grip is mandatory" } }

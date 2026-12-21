@@ -12,9 +12,23 @@ transicoes:
   - id: fuga-da-single-leg-x
     de: single-leg-x/cima
     para: guarda-aberta/cima
+  - id: fuga-da-50-50
+    de: 50-50/neutro
+    para: guarda-aberta/cima
+    passos:
+      - texto: { pt: "Feche o joelho (adução da coxa) para proteger o calcanhar e segure a lateral da calça ou da perna dele", en: "Pinch your knee in to protect your heel and grip the side of their pants or leg" }
+        erro: { pt: "Jogar o peso em cima dele: ele faz a gangorra e te raspa", en: "Putting your weight on top of them: they seesaw and sweep you" }
+      - texto: { pt: "Faça uma meia subida, apoie o peito do pé na coxa dele e estenda a perna", en: "Come halfway up, put your instep on their thigh and extend your leg" }
+      - texto: { pt: "Tire o gancho, passe a perna por baixo e suba para o leg drag", en: "Pull the hook out, thread your leg underneath and come up into a leg drag" }
+      - texto: { pt: "Se ele fechar o triângulo, suba de joelhos, segure a calça por trás da perna, dê a ombrada e recolha o joelho", en: "If they lock the triangle, come up to your knees, grab the pants behind their leg, drive your shoulder and pull your knee out" }
+        detalhe: { pt: "Cruzar a perna por cima do joelho dele é reap: só sem kimono para marrom e preta; abaixo do joelho pode", en: "Crossing your leg over their knee is a reap: no-gi brown and black only; below the knee is legal" }
 passos:
   - texto: { pt: "Antes de tudo, esconda o calcanhar e lute com as mãos para tirar as pegadas dele do seu pé", en: "First hide your heel and hand-fight to strip their grips from your foot" }
   - texto: { pt: "Tire o seu joelho de entre as pernas dele, passando da linha do quadril dele", en: "Pull your knee out from between their legs, past the line of their hips" }
     erro: { pt: "Girar o corpo com o joelho ainda preso: é assim que o joelho se machuca", en: "Spinning while your knee is still trapped: that's how knees get hurt" }
   - texto: { pt: "Empurre a perna de cima dele para baixo e puxe a sua perna para fora", en: "Push their top leg down and pull your leg out" }
   - texto: { pt: "Fique por cima, de frente para as pernas dele, e comece a passagem", en: "Come up on top facing their legs and start passing" }
+midia:
+  videos:
+    - { youtube: f8IyufDgu_A, inicio: "0:27", fim: "5:13", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: fuga-da-50-50, titulo: { pt: "Saída da 50/50: meia subida, peito do pé na coxa e leg drag", en: "50/50 escape: half stand-up, instep on the thigh and leg drag" } }
+    - { youtube: f8IyufDgu_A, inicio: "5:13", fim: "6:37", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: fuga-da-50-50, titulo: { pt: "Saída da 50/50 com triângulo fechado: de joelhos, ombrada e recolha o joelho", en: "50/50 escape against a locked triangle: on your knees, shoulder drive and pull the knee out" } }

@@ -18,6 +18,12 @@ transicoes:
     de: gola-e-manga/baixo
     para: null
     exige: [pegada-gola, pegada-manga]
+  - id: triangulo-da-de-la-riva
+    de: de-la-riva/baixo
+    para: null
+  - id: triangulo-da-de-la-riva-reversa
+    de: de-la-riva-reversa/baixo
+    para: null
   - id: triangulo-da-montada
     de: montada/cima
     para: null
@@ -35,3 +41,6 @@ midia:
     - { youtube: NJV0HIN5GWI, inicio: "25:13", fim: "26:24", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: triangulo-da-guarda, titulo: { pt: "Triângulo da guarda fechada", en: "Triangle choke from closed guard" } }
     - { youtube: NJV0HIN5GWI, inicio: "32:16", fim: "33:15", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: triangulo-da-aranha, titulo: { pt: "Triângulo da guarda aranha", en: "Triangle choke from spider guard" } }
     - { youtube: HAZyWEEfQxE, inicio: "2:11", fim: "3:16", canal: "Manual do Jiu-Jitsu", modalidade: sem-kimono, idioma: pt, transicao: triangulo-da-guarda, titulo: { pt: "Triângulo da guarda fechada (sem kimono), em sequência à chave de braço", en: "Triangle choke from closed guard (no-gi), chained from the armbar" } }
+    - { youtube: ZnjBdXUww3A, inicio: "12:51", fim: "13:20", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: triangulo-da-de-la-riva, titulo: { pt: "Da De La Riva: desequilibre, pé no quadril e, com a mão dele na sua lapela, suba a perna e feche o triângulo", en: "From De La Riva: off-balance them, foot on the hip and, with their hand on your lapel, climb the leg and lock the triangle" } }
+    - { youtube: t4jBGGQZyOY, inicio: "13:46", fim: "15:05", canal: "Michael Reihner Easy Jiu-jitsu", modalidade: kimono, idioma: pt, transicao: triangulo-da-de-la-riva-reversa, titulo: { pt: "Da De La Riva invertida: ele segura a gola com o braço esticado, abra a perna de baixo e dê o bote no triângulo", en: "From reverse De La Riva: they grab your collar with a straight arm, open your bottom leg and strike with the triangle" } }
+    - { youtube: VAtF0bEQwDs, inicio: "8:26", fim: "10:15", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: triangulo-da-gola-e-manga, titulo: { pt: "Da gola e manga: troque o gancho pelo pé no quadril, afaste o quadril do cotovelo e feche o triângulo", en: "From collar-sleeve: switch the hook for a foot on the hip, separate hip from elbow and lock the triangle" } }

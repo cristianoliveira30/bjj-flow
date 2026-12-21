@@ -1,0 +1,40 @@
+nome: { pt: Entrada no lockdown, en: Lockdown entry }
+tipo: transicao
+faixa_minima: branca
+apelidos: [Lockdown entry, Trançar o lockdown]
+transicoes:
+  - id: entrada-no-lockdown
+    de: meia-guarda/baixo
+    para: lockdown/baixo
+  - id: entrada-no-lockdown-do-shin-hook
+    de: guarda-aberta/baixo
+    para: lockdown/baixo
+    passos:
+      - texto: { pt: "Ele vem passar com um joelho no chão e o outro alto: coloque a canela atravessada na frente do joelho alto (shin hook)", en: "They come in to pass with one knee down and one knee up: put your shin across in front of the raised knee (shin hook)" }
+      - texto: { pt: "Quando ele jogar o peso para frente para cortar com o joelho, estenda a canela e derrube o joelho dele no chão entre as suas pernas", en: "When they shift their weight forward to knee cut, extend your shin and drop their knee to the mat between your legs" }
+      - texto: { pt: "Passe a perna por cima da perna dele para bloquear o joelho, troque as pernas e trance o lockdown", en: "Bring your leg over theirs to block the knee, switch your legs and lace the lockdown" }
+      - texto: { pt: "Ele perde a base para frente: abrace e quebre a postura dele", en: "They lose their balance forward: clinch and break their posture" }
+  - id: entrada-no-lockdown-da-de-la-riva
+    de: de-la-riva/baixo
+    para: lockdown/baixo
+    passos:
+      - texto: { pt: "Da De La Riva, desequilibre-o até ele pôr o joelho no chão", en: "From De La Riva, off-balance them until they put a knee down" }
+      - texto: { pt: "Crie um pouco de espaço e deslize o pé do gancho pela canela dele até o tornozelo: as pernas já ficam quase travadas", en: "Make a little space and slide your hooking foot down their shin to the ankle: your legs are almost locked already" }
+      - texto: { pt: "Puxe-o para frente para o abraço e estenda as pernas no lockdown", en: "Pull them forward into the clinch and extend your legs into the lockdown" }
+passos:
+  - texto: { pt: "Na meia-guarda, com o joelho dele no chão e a canela para trás, passe a perna de fora por cima da panturrilha dele", en: "In half guard, with their knee down and shin pointing back, bring your outside leg over their calf" }
+    erro: { pt: "Tentar trançar com o joelho dele passando para o meio do seu quadril (quarter guard): não trava", en: "Trying to lace it with their knee through to the middle of your hips (quarter guard): it won't lock" }
+  - texto: { pt: "Encaixe o pé de fora por baixo da sua própria panturrilha de dentro", en: "Tuck that outside foot under your own inside calf" }
+  - texto: { pt: "Passe o pé de dentro por baixo do tornozelo dele e estenda a perna de fora", en: "Slide your inside foot under their ankle and extend your outside leg" }
+    detalhe: { pt: "Flexione os pés para trás e para fora: ele não consegue puxar o calcanhar", en: "Flex your feet back and turn them out: they can't pull their heel free" }
+    erro: { pt: "Esticar a perna de dentro: ele puxa o calcanhar e solta", en: "Extending your inside leg: they pull their heel out" }
+  - texto: { pt: "Estenda as pernas para quebrar a postura dele e busque o underhook", en: "Extend your legs to break their posture and go for the underhook" }
+encadeia: [raspagem-velha-escola, cadeira-eletrica]
+midia:
+  videos:
+    - { youtube: ygySbdIpfrA, inicio: "0:00", fim: "3:15", canal: "Jiu-Jitsu Basics | Brandon Mccaghren", modalidade: sem-kimono, idioma: en, transicao: entrada-no-lockdown, titulo: { pt: "Como trançar o lockdown: perna de fora sob a panturrilha, estenda a de fora e vire os pés para fora", en: "How to lace the lockdown: outside leg under your calf, extend the outside leg and flex the feet out" } }
+    - { youtube: b6PvbfAz2N0, inicio: "0:28", fim: "1:58", canal: "The Grapple Lab", modalidade: kimono, idioma: en, transicao: entrada-no-lockdown, titulo: { pt: "Da meia-guarda para o lockdown trocando as pernas", en: "From half guard to lockdown by switching your legs" } }
+    - { youtube: eNV3QW8K4AI, inicio: "7:38", fim: "9:51", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, transicao: entrada-no-lockdown, titulo: { pt: "Da meia-guarda tradicional: lockdown reverso ou passar a perna de fora por cima", en: "From traditional half guard: reverse lockdown or step the outside leg over" } }
+    - { youtube: eNV3QW8K4AI, inicio: "9:51", fim: "13:45", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, transicao: entrada-no-lockdown, titulo: { pt: "Quando ele senta na cadeirinha: joelho colado no chão e empurre a perna dele para trás", en: "When they chair sit: keep your knee pinned to the mat and push their leg back" } }
+    - { youtube: eNV3QW8K4AI, inicio: "1:00", fim: "5:50", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, transicao: entrada-no-lockdown-do-shin-hook, titulo: { pt: "Do shin hook: derrube o joelho dele quando ele tentar cortar e entre no lockdown", en: "From a shin hook: drop their knee as they try to knee cut and enter the lockdown" } }
+    - { youtube: eNV3QW8K4AI, inicio: "5:50", fim: "7:38", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, transicao: entrada-no-lockdown-da-de-la-riva, titulo: { pt: "Da De La Riva (e da De La Riva reversa): desça o gancho até o tornozelo", en: "From De La Riva (and reverse De La Riva): slide the hook down to the ankle" } }

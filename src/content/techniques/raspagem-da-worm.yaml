@@ -1,0 +1,21 @@
+nome: { pt: Raspagem da guarda worm, en: Worm guard sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Worm guard sweep, Raspagem da lapela]
+transicoes:
+  - id: raspagem-da-worm
+    modalidade: kimono
+    de: worm/baixo
+    para: guarda-aberta/cima
+    pontos: 2
+    exige: [pegada-lapela]
+passos:
+  - texto: { pt: "Da De La Riva com a gola cruzada, tire a lapela dele e passe-a por trás da perna, pegando curto", en: "From De La Riva with a cross collar grip, pull out their lapel and feed it behind their leg, gripping it short" }
+  - texto: { pt: "Veja onde está o pé dele: se estiver por fora do seu quadril, caia para trás", en: "Check their foot: if it is outside your hip, fall back" }
+  - texto: { pt: "Troque a mão, apoie o cotovelo, prenda o pé dele e chute a linha do quadril até ele cair", en: "Switch hands, post your elbow, trap their foot and kick at the hip line until they fall" }
+    erro: { pt: "Soltar as pernas e tentar subir longe do quadril dele: ele ainda tem base e desfaz a posição", en: "Releasing your legs and coming up far from their hips: they still have base and undo the position" }
+  - texto: { pt: "Suba por cima; se conseguir passar do joelho dele, vá direto para a montada", en: "Come up on top; if you get past their knee, go straight to mount" }
+encadeia: [berimbolo]
+midia:
+  videos:
+    - { youtube: spdvP8heqAk, inicio: "0:09", fim: "1:42", canal: "BASE Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-da-worm, titulo: { pt: "Pé dele por fora do quadril: caia para trás, prenda o pé e chute a linha do quadril", en: "Their foot outside your hip: fall back, trap the foot and kick at the hip line" } }

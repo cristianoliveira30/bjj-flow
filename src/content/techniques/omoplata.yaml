@@ -13,6 +13,11 @@ transicoes:
     de: laco/baixo
     para: null
     exige: [pegada-manga, perna-em-laco]
+  - id: omoplata-da-gola-e-manga
+    modalidade: kimono
+    de: gola-e-manga/baixo
+    para: null
+    exige: [pegada-gola, pegada-manga]
   - id: omoplata-da-aranha
     modalidade: kimono
     de: aranha/baixo
@@ -38,3 +43,4 @@ midia:
     - { youtube: NJV0HIN5GWI, inicio: "26:34", fim: "28:28", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: omoplata-da-guarda, titulo: { pt: "Omoplata partindo da guarda fechada", en: "Omoplata from closed guard" } }
     - { youtube: NJV0HIN5GWI, inicio: "34:38", fim: "35:52", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: omoplata-da-aranha, titulo: { pt: "Omoplata da guarda aranha", en: "Omoplata from spider guard" } }
     - { youtube: HAZyWEEfQxE, inicio: "3:16", fim: "4:24", canal: "Manual do Jiu-Jitsu", modalidade: sem-kimono, idioma: pt, transicao: omoplata-da-guarda, titulo: { pt: "Omoplata da guarda fechada (sem kimono), quando o triângulo é defendido", en: "Omoplata from closed guard (no-gi), when the triangle is defended" } }
+    - { youtube: VAtF0bEQwDs, inicio: "10:15", fim: "10:53", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: omoplata-da-gola-e-manga, titulo: { pt: "Da gola e manga: se ele escapa do triângulo para o outro lado, trave a faixa, sente-o e gire na omoplata", en: "From collar-sleeve: if they escape the triangle to the other side, grab the belt, sit them down and swing into the omoplata" } }

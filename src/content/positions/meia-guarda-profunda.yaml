@@ -2,3 +2,5 @@ nome: { pt: Meia-guarda profunda, en: Deep half guard }
 pai: meia-guarda
 categoria: meia-guarda
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+videos:
+  - { youtube: HLHIu6mlh60, inicio: "3:00", fim: "3:57", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Proteja o braço de dentro e troque a pegada da faixa para a lapela", en: "Protect your inside arm and switch the belt grip to the lapel" } }

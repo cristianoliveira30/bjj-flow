@@ -1,0 +1,27 @@
+nome: { pt: Passagem da guarda Z, en: Z-guard pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [Knee shield pass, Passagem do joelho escudo]
+transicoes:
+  - id: passagem-da-guarda-z
+    modalidade: kimono
+    de: z-guard/cima
+    para: 100kg/cima
+    pontos: 3
+    exige: [pegada-calca, pegada-gola]
+passos:
+  - texto: { pt: "Joelho em cima da coxa dele e na ponta do pé, pressionando para frente", en: "Knee on top of their thigh, up on your toes, driving pressure forward" }
+    erro: { pt: "Apoiar o peito do pé no chão: a pressão some e ele repõe a guarda", en: "Resting on your instep: the pressure disappears and they recover guard" }
+  - texto: { pt: "Livre a mão e segure qualquer pano para trazê-lo para perto de você", en: "Free your hand and grab any cloth to pull them close" }
+  - texto: { pt: "Por entre as suas pernas, segure a boca da calça da perna de baixo dele", en: "Reach between your legs and grab the pant cuff of their bottom leg" }
+    detalhe: { pt: "É a perna de baixo que repõe a guarda: com ela presa, ele não volta", en: "The bottom leg is the one that recovers guard: with it trapped, they can't come back" }
+  - texto: { pt: "Cruze o joelho apontando para trás, para a canela dele, e não para frente", en: "Cross your knee pointing back toward their shin, not forward" }
+  - texto: { pt: "Afunde a mão na gola, torça o tronco dele e estabilize no 100kg", en: "Sink your hand into the collar, twist their torso and settle into side control" }
+midia:
+  videos:
+    - { youtube: WpdBRnxbBNY, inicio: "0:14", fim: "3:24", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: passagem-da-guarda-z, titulo: { pt: "Mão de soco no quadril, abra o gancho com o joelho e torça passando", en: "Fist on the hip, open the hook with your knee and twist to pass" } }
+    - { youtube: WpdBRnxbBNY, inicio: "3:24", fim: "5:21", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: passagem-da-guarda-z, titulo: { pt: "Boca da calça entre as pernas e joelho apontando para trás", en: "Pant cuff between your legs and knee pointing back" } }
+    - { youtube: WpdBRnxbBNY, inicio: "6:55", fim: "8:25", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: passagem-da-guarda-z, titulo: { pt: "Segure o tríceps e jogue o quadril à frente para tirar o escudo", en: "Grip the triceps and throw your hips forward to clear the shield" } }
+    - { youtube: uaHJWhGUU7A, inicio: "0:13", fim: "2:44", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: passagem-da-guarda-z, titulo: { pt: "Boca da calça e torção: a perna de baixo não repõe", en: "Pant cuff and twist: the bottom leg can't recover guard" } }
+    - { youtube: uaHJWhGUU7A, inicio: "3:40", fim: "6:53", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: passagem-da-guarda-z, titulo: { pt: "Passagem do Gracie convidado: lapela baixa, levante o joelho de fora e gire o pé em meia-lua", en: "Guest Gracie pass: low lapel grip, lift your outside knee and circle the foot in a half moon" } }
+    - { youtube: uaHJWhGUU7A, inicio: "7:57", fim: "8:50", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: passagem-da-guarda-z, titulo: { pt: "Passagem do Gracie convidado: dê um passo e não encoste o quadril no chão", en: "Guest Gracie pass: take a step and keep your hips off the mat" } }

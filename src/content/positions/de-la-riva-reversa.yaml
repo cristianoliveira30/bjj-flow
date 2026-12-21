@@ -3,3 +3,8 @@ pai: de-la-riva
 categoria: guarda
 apelidos: [RDLR]
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
+videos:
+  - { youtube: t4jBGGQZyOY, inicio: "0:55", fim: "5:08", canal: "Michael Reihner Easy Jiu-jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Montando a De La Riva invertida: lado da trava dos pés, pegada cruzada na calça, quadril desalinhado e pé alto", en: "Setting up reverse De La Riva: which way to lock the feet, cross grip on the pants, angled hips and a high foot" } }
+  - { youtube: t4jBGGQZyOY, inicio: "7:17", fim: "10:53", canal: "Michael Reihner Easy Jiu-jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Quando ele cruza o joelho: trave o calcanhar, abrace a coxa e role-o para frente", en: "When they knee-cut: lock over the heel, hug the thigh and roll them forward" } }
+  - { youtube: t4jBGGQZyOY, inicio: "15:05", fim: "18:20", canal: "Michael Reihner Easy Jiu-jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Abrace a perna dele: se ele ajoelha, triângulo nas pernas e ataque no pé; se fica em pé, tesoura com a canela", en: "Hug their leg: if they kneel, triangle the legs and attack the foot; if they stay up, scissor with your shin" } }
+  - { youtube: 12WCafd9fs0, inicio: "0:16", fim: "2:11", canal: "CRISTIANO CARVALHO JIU JITSU EXPERIENCE", modalidade: kimono, idioma: pt, titulo: { pt: "Três opções da De La Riva invertida: raspagens e ataques ao braço (triângulo e chave de braço)", en: "Three reverse De La Riva options: sweeps and arm attacks (triangle and armbar)" } }

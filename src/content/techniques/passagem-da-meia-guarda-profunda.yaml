@@ -1,0 +1,21 @@
+nome: { pt: Passagem da meia-guarda profunda, en: Deep half guard pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [Deep half pass, Sair da meia-guarda profunda]
+transicoes:
+  - id: passagem-da-meia-guarda-profunda
+    modalidade: kimono
+    de: meia-guarda-profunda/cima
+    para: 100kg/cima
+    pontos: 3
+    exige: [pegada-calca]
+passos:
+  - texto: { pt: "Segure a calça da perna livre dele e ponha a outra mão no chão como apoio", en: "Grip the pants of their free leg and post your other hand on the mat" }
+    erro: { pt: "Ficar sem a pegada na calça: quando ele virar, você é raspado", en: "Losing the pant grip: when they turn, you get swept" }
+  - texto: { pt: "Empurre a perna livre dele para longe e pese para dobrar o queixo dele no peito", en: "Push their free leg away and drive your weight to curl their chin to their chest" }
+  - texto: { pt: "Quando ele esticar o corpo, passe a perna para o outro lado e entre na meia-guarda invertida", en: "When they stretch back out, step your leg to the other side into reverse half guard" }
+  - texto: { pt: "Deite em cima do braço dele abrindo o cotovelo, puxe a calça e chute a perna de baixo para soltá-la", en: "Lie on their arm to open the elbow, pull the pants and kick your bottom leg free" }
+  - texto: { pt: "Troque a base e estabilize no 100kg", en: "Switch your base and settle into side control" }
+midia:
+  videos:
+    - { youtube: HLHIu6mlh60, inicio: "6:51", fim: "9:42", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-da-meia-guarda-profunda, titulo: { pt: "Passando a meia-guarda profunda: pegada na calça, queixo no peito, meia-guarda invertida e chute a perna", en: "Passing deep half: pant grip, chin to chest, reverse half guard and kick the leg free" } }

@@ -1,0 +1,25 @@
+nome: { pt: Passagem da guarda laço, en: Lasso guard pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [Lasso pass, Passagem do laço]
+transicoes:
+  - id: passagem-do-laco
+    modalidade: kimono
+    de: laco/cima
+    para: 100kg/cima
+    pontos: 3
+passos:
+  - texto: { pt: "Feche a mão e gire o braço laçado para fora para cansar a pegada da manga", en: "Make a fist and rotate the lassoed arm outward to wear down the sleeve grip" }
+  - texto: { pt: "Tire o pé do bíceps (ou da axila) com o ombro e o cotovelo, ou batendo o joelho atrás da perna dele", en: "Clear the foot from your biceps (or armpit) with your shoulder and elbow, or by knocking your knee behind their leg" }
+  - texto: { pt: "Com a mão laçada por fora da perna, engula a perna dele e puxe o braço para cima e para fora", en: "With your lassoed hand outside their leg, swallow the leg and pull your arm up and out" }
+    erro: { pt: "Passar com a mão por dentro: você fica exposto à raspagem", en: "Passing with your hand inside: you are exposed to the sweep" }
+  - texto: { pt: "Saia para o lado e estabilize no 100kg", en: "Step around to the side and settle into side control" }
+contras: [raspagem-do-laco]
+midia:
+  videos:
+    - { youtube: j3i-MZ7WoCk, inicio: "0:19", fim: "2:06", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-do-laco, titulo: { pt: "Passagem 1: joelho atrás da perna, mão por fora e engula a perna", en: "Pass 1: knee behind the leg, hand outside and swallow the leg" } }
+    - { youtube: j3i-MZ7WoCk, inicio: "2:07", fim: "3:24", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-do-laco, titulo: { pt: "Passagem 2: tire o pé com ombro e cotovelo e passe para o lado do laço", en: "Pass 2: clear the foot with shoulder and elbow and pass to the lasso side" } }
+    - { youtube: j3i-MZ7WoCk, inicio: "3:46", fim: "5:00", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-do-laco, titulo: { pt: "Passagem 3: desfaça o laço abrindo o cotovelo e baixando a cabeça", en: "Pass 3: undo the lasso by opening your elbow and dropping your head" } }
+    - { youtube: FbEKyrd98j0, inicio: "9:30", fim: "11:02", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-do-laco, titulo: { pt: "Tire o pé do bíceps com o joelho, engula a perna e gire a mão para fora", en: "Clear the biceps foot with your knee, swallow the leg and turn your hand out" } }
+    - { youtube: FbEKyrd98j0, inicio: "11:18", fim: "12:25", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-do-laco, titulo: { pt: "Passando para o lado do laço: ombro e cotovelo tiram o pé da axila", en: "Passing to the lasso side: shoulder and elbow pull the foot out of your armpit" } }
+    - { youtube: FbEKyrd98j0, inicio: "12:37", fim: "13:58", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-do-laco, titulo: { pt: "Desfazendo o laço com o ombro e o cotovelo, depois passe para o 100kg", en: "Unwinding the lasso with shoulder and elbow, then pass to side control" } }

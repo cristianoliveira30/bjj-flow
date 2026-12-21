@@ -25,3 +25,9 @@ passos:
     erro: { pt: "Ficar com o tronco alto: ele recupera a guarda ou pega as suas costas", en: "Staying upright: they recover guard or take your back" }
   - texto: { pt: "Tire a perna e estabilize no 100kg", en: "Free your leg and settle into side control" }
     detalhe: { pt: "Os 3 pontos só contam depois de 3 segundos de controle", en: "The 3 points only count after 3 seconds of control" }
+midia:
+  videos:
+    - { youtube: FbEKyrd98j0, inicio: "24:40", fim: "26:00", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-de-joelho-da-meia-guarda, titulo: { pt: "Contra o escudo na meia-guarda: pegada na clavícula, coloque-o de costas e passe cruzando o joelho", en: "Against the half guard knee shield: collarbone grip, flatten them and knee cut through" } }
+    - { youtube: FbEKyrd98j0, inicio: "26:15", fim: "27:10", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-de-joelho-da-meia-guarda, titulo: { pt: "Contra o escudo: ele empurra de volta, mude o ângulo e passe para o outro lado", en: "Against the knee shield: they push back, change angle and pass to the other side" } }
+    - { youtube: FbEKyrd98j0, inicio: "27:15", fim: "28:25", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-de-joelho-da-meia-guarda, titulo: { pt: "Meia-guarda peito a peito: gancho por dentro do cadeado para soltar o joelho e cruzar", en: "Chest-to-chest half guard: hook inside their leg lock to free your knee and cut through" } }
+    - { youtube: FbEKyrd98j0, inicio: "17:50", fim: "19:10", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Da De La Riva: engula a perna, lateralize com o joelho e deslize para o 100kg", en: "From De La Riva: swallow the leg, turn them sideways with your knee and slide to side control" } }

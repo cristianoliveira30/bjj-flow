@@ -1,0 +1,22 @@
+nome: { pt: Raspagem da meia-guarda profunda (troca de base), en: Deep half base-switch sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Barrigada da meia-guarda profunda]
+transicoes:
+  - id: raspagem-da-meia-guarda-profunda
+    modalidade: kimono
+    de: meia-guarda-profunda/baixo
+    para: guarda-aberta/cima
+    pontos: 2
+    exige: [pegada-faixa]
+passos:
+  - texto: { pt: "Na meia-guarda profunda, cotovelo colado no corpo e a mão de trás na faixa dele", en: "In deep half, elbow tight to your body and your back hand on their belt" }
+    erro: { pt: "Deixar o braço exposto: ele ataca chave de braço", en: "Leaving your arm exposed: they attack an armlock" }
+  - texto: { pt: "Abra as pernas e vire de barriga num movimento explosivo, trocando as pernas", en: "Open your legs and turn belly-down in one explosive motion, switching your legs" }
+  - texto: { pt: "Empurre-o para trás, por cima da perna presa: sem a perna para se apoiar, ele cai sentado", en: "Drive them backward over the trapped leg: with no leg to post on, they fall onto their back" }
+    detalhe: { pt: "Variação: ponha o gancho por dentro da coxa e chute para cima para jogá-lo", en: "Variation: put a hook inside their thigh and kick up to throw them" }
+  - texto: { pt: "Suba controlando as duas pernas dele e já trabalhe a passagem", en: "Come up controlling both legs and start passing" }
+contras: [passagem-da-meia-guarda-profunda]
+midia:
+  videos:
+    - { youtube: HLHIu6mlh60, inicio: "3:57", fim: "5:21", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-da-meia-guarda-profunda, titulo: { pt: "Raspagem com barrigada e troca de pernas, e a variação com o gancho", en: "Belly-turn sweep switching the legs, and the hook variation" } }

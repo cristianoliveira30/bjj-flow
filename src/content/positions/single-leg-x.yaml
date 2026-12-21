@@ -3,3 +3,6 @@ pai: guarda-x
 categoria: guarda
 apelidos: [SLX, Ashi garami (guarda)]
 papeis: { baixo: { dominancia: 5 }, cima: { dominancia: 3 } }
+videos:
+  - { youtube: 9wwKB2kkurY, inicio: "0:38", fim: "4:00", canal: "Living From Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Conceitos: ângulo do quadril, pé na costela com os dedos para fora e controle da distância", en: "Concepts: hip angle, foot on the ribs with toes pointing out, and distance control" } }
+  - { youtube: qunBiGVhOlQ, inicio: "4:01", fim: "6:30", canal: "BJJPROTECH", modalidade: kimono, idioma: pt, titulo: { pt: "Pegada na calça em vez de abraçar a perna: mais opções para subir", en: "Pant grip instead of hugging the leg: more options to come up" } }

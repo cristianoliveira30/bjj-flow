@@ -1,0 +1,22 @@
+nome: { pt: Raspagem da gola e manga, en: Collar-sleeve sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Collar sleeve sweep]
+transicoes:
+  - id: raspagem-da-gola-e-manga
+    modalidade: kimono
+    de: gola-e-manga/baixo
+    para: meia-guarda/cima
+    pontos: 2
+    exige: [pegada-gola, pegada-manga]
+passos:
+  - texto: { pt: "Com gola e manga, gancho De La Riva de um lado e pé no bíceps do outro, puxe a gola para quebrar a postura dele", en: "With collar and sleeve, a De La Riva hook on one side and a foot on the biceps on the other, pull the collar to break their posture" }
+  - texto: { pt: "Tire o pé do bíceps e pise rápido no quadril dele, chutando para trás: ele apoia a mão no chão", en: "Take the foot off the biceps and step it quickly onto their hip, kicking back: they post a hand on the mat" }
+    erro: { pt: "Pisar no quadril e parar: ele engole a sua perna e avança", en: "Stepping on the hip and stopping: they swallow your leg and come forward" }
+  - texto: { pt: "Gire o quadril e prenda o braço de apoio dele atrás do seu joelho", en: "Turn your hips and trap their posting arm behind your knee" }
+  - texto: { pt: "Quando ele tentar voltar para frente, desequilibre-o de vez para o lado do braço preso", en: "When they try to come back to center, off-balance them all the way toward the trapped arm" }
+  - texto: { pt: "Suba por cima na meia-guarda com underhook, pressionando o pescoço dele", en: "Come up on top in half guard with an underhook, pressuring their neck" }
+encadeia: [raspagem-por-cima-da-cabeca, triangulo, omoplata]
+midia:
+  videos:
+    - { youtube: VAtF0bEQwDs, inicio: "4:13", fim: "5:57", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-da-gola-e-manga, titulo: { pt: "Chute para trás, prenda o braço de apoio atrás do joelho e suba na meia-guarda", en: "Kick them back, trap the posting arm behind your knee and come up in half guard" } }

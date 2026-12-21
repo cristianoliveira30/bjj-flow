@@ -3,6 +3,18 @@ tipo: pegada-costas
 faixa_minima: branca
 apelidos: [Back take, Tomada das costas]
 transicoes:
+  - id: pegada-de-costas-da-de-la-riva
+    modalidade: kimono
+    de: de-la-riva/baixo
+    para: costas/atacante
+    pontos: 4
+    exige: [gancho-de-la-riva, pegada-gola]
+    passos:
+      - texto: { pt: "Da De La Riva, desequilibre-o para o lado até ele ficar de lado para você", en: "From De La Riva, off-balance them to the side until they are sideways to you" }
+      - texto: { pt: "Puxe-o para perto e pegue a faixa dele", en: "Pull them in close and grab their belt" }
+      - texto: { pt: "Saia com o quadril, coloque as duas pernas atrás do joelho dele e puxe e empurre até ele sentar", en: "Hip escape, put both legs behind their knee and pull and push until they sit down" }
+      - texto: { pt: "Cinto de segurança, primeiro gancho, segundo gancho", en: "Seat belt, first hook, second hook" }
+        detalhe: { pt: "IBJJF: 4 pontos com os dois ganchos por 3 segundos", en: "IBJJF: 4 points with both hooks held for 3 seconds" }
   - id: pegada-de-costas-da-tartaruga
     de: tartaruga/cima
     para: costas/atacante
@@ -18,6 +30,39 @@ transicoes:
     para: costas/atacante
     pontos: 4
     exige: [seat-belt]
+  - id: pegada-de-costas-do-norte-sul-por-baixo
+    de: norte-sul/baixo
+    para: costas/atacante
+    pontos: 4
+    passos:
+      - texto: { pt: "Segure o quadril ou a faixa dele e mexa o quadril para trás, criando distância", en: "Grip their hip or belt and walk your hips back to make distance" }
+      - texto: { pt: "Veja para que lado ele olha e jogue o seu peso sobre o ombro desse lado", en: "See which way they face and load your weight onto your shoulder on that side" }
+      - texto: { pt: "Suba o quadril e role para trás por cima do ombro, levando as pernas para baixo das dele", en: "Lift your hips and roll back over the shoulder, bringing your legs under theirs" }
+        erro: { pt: "Rolar colado nele: sem espaço, o peso dele te prende no chão", en: "Rolling while glued to them: with no space, their weight pins you" }
+      - texto: { pt: "Coloque o primeiro e o segundo gancho e estabilize as costas", en: "Insert the first and second hooks and settle on the back" }
+  - id: pegada-de-costas-da-meia-guarda-profunda
+    modalidade: kimono
+    de: meia-guarda-profunda/baixo
+    para: costas/atacante
+    pontos: 4
+    exige: [pegada-faixa]
+    passos:
+      - texto: { pt: "Na meia-guarda profunda, segure a faixa dele e ponha o gancho por dentro da coxa", en: "In deep half, grip their belt and put a hook inside their thigh" }
+      - texto: { pt: "Em vez de jogá-lo para trás, empurre-o para frente e saia por baixo, atrás dele", en: "Instead of tipping them backward, drive them forward and come out underneath, behind them" }
+      - texto: { pt: "Mantenha a mão na faixa, a outra busca a outra perna dele", en: "Keep the belt grip; your other hand reaches for their other leg" }
+      - texto: { pt: "Puxe-o para cima de você, deixe-o escorregar para o seu colo e coloque os ganchos", en: "Pull them onto you, let them slide into your lap and insert the hooks" }
+        detalhe: { pt: "Se ele virar de quatro apoios, suba e ataque as costas pela tartaruga", en: "If they turn to all fours, come up and take the back from turtle" }
+  - id: pegada-de-costas-por-cima-da-meia-guarda-profunda
+    modalidade: kimono
+    de: meia-guarda-profunda/cima
+    para: costas/atacante
+    pontos: 4
+    exige: [pegada-calca]
+    passos:
+      - texto: { pt: "Por cima da meia-guarda profunda, segure a calça e jogue a cabeça dele para o lado", en: "On top of deep half, grip the pants and push their head to the side" }
+      - texto: { pt: "Salte colocando o peito por baixo do quadril dele e o joelho atrás da perna dele", en: "Hop to put your chest under their hips and your knee behind their leg" }
+      - texto: { pt: "Com o gancho firme, coloque as duas pernas dele no chão e troque a pegada para o ombro", en: "With a strong hook, put both their legs on the mat and switch your grip to their shoulder" }
+      - texto: { pt: "Caia nas costas dele com os ganchos", en: "Land on their back with your hooks in" }
 passos:
   - texto: { pt: "Pegue o cinto de segurança: um braço por cima do ombro, o outro por baixo da axila", en: "Take the seat belt: one arm over the shoulder, the other under the armpit" }
   - texto: { pt: "Cole o peito nas costas dele, sem espaço", en: "Glue your chest to their back with no space" }
@@ -26,3 +71,9 @@ passos:
   - texto: { pt: "Caia para o lado do braço de baixo do cinto, deixando o braço do estrangulamento por cima", en: "Fall to the side of your bottom seat-belt arm, keeping your choking arm on top" }
     detalhe: { pt: "IBJJF: 4 pontos com os dois ganchos (ou triângulo de pernas) por 3 segundos", en: "IBJJF: 4 points with both hooks (or a body triangle) for 3 seconds" }
 encadeia: [mata-leao, estrangulamento-arco-e-flecha]
+midia:
+  videos:
+    - { youtube: S-5xpqo43b4, inicio: "4:22", fim: "5:50", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: pegada-de-costas-do-norte-sul-por-baixo, titulo: { pt: "Saída do norte-sul pelas costas: afaste o quadril, role para trás sobre o ombro e coloque os ganchos", en: "North-south escape to the back: move your hips away, roll back over the shoulder and insert the hooks" } }
+    - { youtube: ZnjBdXUww3A, inicio: "12:05", fim: "12:50", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: pegada-de-costas-da-de-la-riva, titulo: { pt: "Da De La Riva sem berimbolo: desequilibre, pegue a faixa, pernas atrás do joelho, ele senta e você coloca os ganchos", en: "From De La Riva without a berimbolo: off-balance, grab the belt, legs behind the knee, they sit and you put in the hooks" } }
+    - { youtube: HLHIu6mlh60, inicio: "5:21", fim: "6:50", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: pegada-de-costas-da-meia-guarda-profunda, titulo: { pt: "Da meia-guarda profunda: jogue-o para frente, saia por trás e puxe-o para o seu colo", en: "From deep half: tip them forward, come out behind and pull them into your lap" } }
+    - { youtube: HLHIu6mlh60, inicio: "9:42", fim: "10:45", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: pegada-de-costas-por-cima-da-meia-guarda-profunda, titulo: { pt: "Por cima da meia-guarda profunda: peito sob o quadril, joelho atrás da perna e caia nas costas", en: "On top of deep half: chest under the hips, knee behind the leg and land on the back" } }

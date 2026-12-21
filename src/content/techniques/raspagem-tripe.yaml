@@ -13,6 +13,11 @@ transicoes:
     para: guarda-aberta/cima
     pontos: 2
     exige: [controle-tornozelo]
+  - id: raspagem-tripe-da-de-la-riva-reversa
+    de: de-la-riva-reversa/baixo
+    para: guarda-aberta/cima
+    pontos: 2
+    exige: [controle-tornozelo]
 passos:
   - texto: { pt: "Segure o tornozelo (ou a calça na altura do tornozelo) da perna mais próxima dele", en: "Grab the ankle (or the pant cuff) of their near leg" }
   - texto: { pt: "Enganche um pé atrás desse tornozelo e coloque o outro pé no quadril do lado oposto", en: "Hook one foot behind that ankle and place your other foot on their opposite hip" }
@@ -22,3 +27,5 @@ passos:
 midia:
   videos:
     - { youtube: _zCJLahwFjs, inicio: "12:35", fim: "13:55", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-tripe-da-de-la-riva, titulo: { pt: "Raspagem tripé da De La Riva: pé no quadril, gancho atrás do joelho e puxe o tornozelo", en: "Tripod sweep from De La Riva: foot on the hip, hook behind the knee and pull the ankle" } }
+    - { youtube: t4jBGGQZyOY, inicio: "5:08", fim: "7:16", canal: "Michael Reihner Easy Jiu-jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-tripe-da-de-la-riva-reversa, titulo: { pt: "Da De La Riva invertida: ele quebra a pegada, pé no quadril, perna atrás do joelho, crie a distância e faça a meia levantada técnica", en: "From reverse De La Riva: they break the grip, foot on the hip, leg behind the knee, create distance and half technical stand-up" } }
+    - { youtube: t4jBGGQZyOY, inicio: "11:35", fim: "13:33", canal: "Michael Reihner Easy Jiu-jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-tripe-da-de-la-riva-reversa, titulo: { pt: "Variação: puxe-o para o lado, pé atrás do joelho e na costela, joelho para dentro e suba segurando a calça", en: "Variation: pull them to the side, feet behind the knee and on the ribs, knee in, and come up holding the pants" } }

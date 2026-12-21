@@ -11,13 +11,17 @@ passos:
   - texto: { pt: "Mude de nível: dobre os joelhos e abaixe o quadril, sem curvar as costas", en: "Change levels: bend your knees and drop your hips without rounding your back" }
     detalhe: { pt: "Cabeça erguida e olhar para frente", en: "Head up, eyes forward" }
   - texto: { pt: "Dê o passo de penetração entre os pés dele, com o joelho de trás descendo ao chão", en: "Take a penetration step between their feet, letting your back knee touch the mat" }
-  - texto: { pt: "Abrace as duas pernas atrás dos joelhos, com a cabeça colada na lateral do corpo dele", en: "Wrap both legs behind the knees with your head tight to the side of their body" }
+  - texto: { pt: "Abrace as duas pernas atrás dos joelhos, com a cabeça por fora, colada no tronco dele", en: "Wrap both legs behind the knees with your head outside, glued to their torso" }
     erro: { pt: "Cabeça na frente do corpo dele, deixando o pescoço exposto para a guilhotina", en: "Head in front of their body, leaving your neck open to a guillotine" }
   - texto: { pt: "Empurre com a cabeça e o ombro enquanto puxa as pernas, girando para o lado da sua cabeça", en: "Drive with your head and shoulder while pulling the legs, turning the corner toward your head side" }
   - texto: { pt: "Caia por cima, entre as pernas dele, e já comece a passagem", en: "Land on top between their legs and start passing right away" }
     detalhe: { pt: "Para os 2 pontos ele precisa cair de costas, sentado ou de lado e você estabilizar por cima por 3 segundos", en: "To score 2 they must land on their back, seat or side and you must stabilize on top for 3 seconds" }
-contras: [guilhotina]
+contras: [guilhotina, sprawl]
 encadeia: [queda-de-uma-perna]
 midia:
   videos:
     - { youtube: L-67nqfrQvg, inicio: "6:32", fim: "9:36", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: queda-de-duas-pernas, titulo: { pt: "Double leg (baiana): aproximação, mudança de nível, com e sem joelho no tatame", en: "Double leg: entry, level change, with and without the knee on the mat" } }
+    - { youtube: N5A82-b_lOI, inicio: "1:03", fim: "6:20", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: queda-de-duas-pernas, titulo: { pt: "Double leg sem joelho no chão: distância de um braço, mudança de nível e derrubar para o lado", en: "Double leg without the knee down: one-arm distance, level change and taking them down to the side" } }
+    - { youtube: N5A82-b_lOI, inicio: "6:20", fim: "9:03", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: queda-de-duas-pernas, titulo: { pt: "Double leg com o joelho no chão (step): entrar embaixo da base e cair no 100 kg", en: "Double leg with the knee down (penetration step): get under their base and land in side control" } }
+    - { youtube: 3sTp4tCp74Q, inicio: "1:05", fim: "6:54", canal: "Manual do Jiu-Jitsu", modalidade: sem-kimono, idioma: pt, transicao: queda-de-duas-pernas, titulo: { pt: "Três erros do double leg (com um lutador de wrestling) e as entradas em pé e com joelho no chão", en: "Three double leg mistakes (with a wrestler) and the standing and knee-down entries" } }
+    - { youtube: AjiLapXnns4, inicio: "0:00", fim: "1:29", canal: "Azamat Dugulubgov", modalidade: sem-kimono, idioma: en, transicao: queda-de-duas-pernas, titulo: { pt: "Treino solo da penetração do double leg: calcanhar, peito no joelho e peito para cima", en: "Solo double leg shot drill: heel first, chest to knee, then chest up" } }

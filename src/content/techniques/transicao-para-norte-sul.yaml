@@ -11,3 +11,7 @@ passos:
   - texto: { pt: "Caminhe em volta da cabeça dele sem tirar o peso", en: "Walk around their head without taking your weight off" }
     erro: { pt: "Levantar o peito para girar: ele vira de frente ou recupera a guarda", en: "Lifting your chest to turn: they face you or recover guard" }
   - texto: { pt: "Chegue no norte-sul com os braços controlando os dele", en: "Arrive in north-south with your arms controlling theirs" }
+midia:
+  videos:
+    - { youtube: GfrrCjRl6es, inicio: "0:41", fim: "2:10", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: norte-sul-do-100kg, titulo: { pt: "Do 100kg para o norte-sul: solte a cabeça, segure o tríceps e caminhe", en: "From side control to north-south: release the head, grab the triceps and walk around" } }
+    - { youtube: eo83Q-t1rKs, inicio: "9:14", fim: "10:38", canal: "BIG OSS BRAZIL", modalidade: kimono, idioma: pt, transicao: norte-sul-do-100kg, titulo: { pt: "Do 100kg para o norte-sul: trave o quadril, sprawl no braço e controle só a cabeça", en: "From side control to north-south: block the hip, sprawl on the arm and control only the head" } }

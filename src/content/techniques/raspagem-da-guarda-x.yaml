@@ -15,3 +15,8 @@ passos:
   - texto: { pt: "Faça a levantada técnica sem soltar a perna dele", en: "Do a technical stand-up without letting go of their leg" }
     erro: { pt: "Soltar a perna ao levantar: ele recompõe a guarda", en: "Releasing the leg as you stand: they recover guard" }
   - texto: { pt: "Fique por cima controlando a perna e estabilize para pontuar", en: "Come up on top controlling the leg and stabilize to score" }
+midia:
+  videos:
+    - { youtube: VAtF0bEQwDs, inicio: "7:04", fim: "8:18", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-da-guarda-x, titulo: { pt: "Da gola e manga para a guarda X: se ele não volta, atravesse o gancho, feche o X e raspe para o lado que quiser", en: "From collar-sleeve to X-guard: if they don't come back, slide the hook across, form the X and sweep to either side" } }
+    - { youtube: 1g8eugfu8Ek, inicio: "4:02", fim: "6:46", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-da-guarda-x, titulo: { pt: "Pé no quadril do outro lado, ele apoia a mão, gancho atrás do joelho e levantada técnica", en: "Foot on the far hip, they post a hand, hook behind the knee and technical stand-up" } }
+    - { youtube: 9wwKB2kkurY, inicio: "4:04", fim: "5:53", canal: "Living From Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-da-guarda-x, titulo: { pt: "Da single leg X para a X: esgrima por dentro, balance a perna, chute e levante", en: "From single leg X to X-guard: underhook the leg, swing your leg in, kick and stand up" } }

@@ -14,8 +14,14 @@ passos:
   - texto: { pt: "Mantenha a cabeça alta e as costas retas para ele não pesar em cima de você", en: "Keep your head up and back straight so they can't sprawl on you" }
   - texto: { pt: "Finalize girando o corpo para o lado ou varrendo o pé de apoio dele", en: "Finish by turning the corner or sweeping their standing foot" }
   - texto: { pt: "Caia por cima, controlando a perna, e estabilize para pontuar", en: "Land on top controlling the leg and stabilize to score" }
-contras: [guilhotina]
+contras: [guilhotina, sprawl]
 encadeia: [queda-de-duas-pernas]
 midia:
   videos:
     - { youtube: L-67nqfrQvg, inicio: "3:25", fim: "6:30", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: queda-de-uma-perna, titulo: { pt: "Single leg: perna da frente, cabeça por dentro e mudança de nível", en: "Single leg: lead leg, head inside and level change" } }
+    - { youtube: 95ciz7Dd0jU, inicio: "1:06", fim: "5:12", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: queda-de-uma-perna, titulo: { pt: "Single leg sem pegada: passo por fora, cabeça por dentro e derrube sem cair junto", en: "Single leg without grips: step outside, head inside, and finish without falling with them" } }
+    - { youtube: 95ciz7Dd0jU, inicio: "5:12", fim: "6:58", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: queda-de-uma-perna, titulo: { pt: "Single leg com pegada: abra o cotovelo dele, puxe pela gola e cate a perna", en: "Single leg with grips: open their elbow, pull by the collar and grab the leg" } }
+    - { youtube: G8VudRXDMtU, inicio: "0:00", fim: "3:47", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: queda-de-uma-perna, titulo: { pt: "Entradas 1 e 2 sem pegada: base espelhada, finta e entrada baixa deslizando", en: "Entries 1 and 2 without grips: mirrored stance, feint and low sliding shot" } }
+    - { youtube: G8VudRXDMtU, inicio: "3:47", fim: "8:31", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: queda-de-uma-perna, titulo: { pt: "Entradas 3 e 4 com pegada: ceder ao empurrão, levantar o cotovelo ou estourar a pegada", en: "Entries 3 and 4 with grips: give way to their push, lift the elbow or break the grip" } }
+    - { youtube: G8VudRXDMtU, inicio: "8:31", fim: "9:58", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: queda-de-uma-perna, titulo: { pt: "Entrada 5: do arrastão de braço para a single leg quando ele recupera a base", en: "Entry 5: from the arm drag to the single leg when they recover their base" } }
+    - { youtube: JZlAAdHIqhE, inicio: "0:23", fim: "7:58", canal: "Felipe Siqueira Jiu Jitsu", modalidade: sem-kimono, idioma: pt, transicao: queda-de-uma-perna, titulo: { pt: "Entrada de penetração (passo, joelho, passo), prender o tornozelo entre as pernas e finalizar com o peso", en: "Penetration step entry (step, knee, step), trap the ankle between your legs and finish with your weight" } }

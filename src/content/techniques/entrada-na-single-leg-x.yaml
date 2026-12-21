@@ -10,6 +10,20 @@ transicoes:
   - id: entrada-na-single-leg-x-da-guarda-x
     de: guarda-x/baixo
     para: single-leg-x/baixo
+  - id: entrada-na-single-leg-x-da-de-la-riva
+    modalidade: kimono
+    de: de-la-riva/baixo
+    para: single-leg-x/baixo
+    exige: [gancho-de-la-riva, pegada-gola]
+    passos:
+      - texto: { pt: "Da De La Riva, quebre a postura dele com a pegada de gola alta e empurre a outra perna", en: "From De La Riva, break their posture with a high collar grip and push their other leg" }
+      - texto: { pt: "Fique de lado, levando a cabeça para longe, até tirar o pé dele do chão", en: "Turn onto your side, taking your head away, until their foot comes off the mat" }
+        erro: { pt: "Deixar o pé dele no chão: ele se reposiciona e volta à postura", en: "Leaving their foot on the mat: they readjust and recover posture" }
+      - texto: { pt: "Circule a perna por dentro, canela embaixo da canela dele, e traga a perna dele para cima do seu antebraço", en: "Circle your leg inside, shin under their shin, and bring their leg up onto your forearm" }
+      - texto: { pt: "Prenda o pé dele na axila com pegada na calça, pé no quadril e o outro gancho atrás do quadril dele", en: "Trap their foot in your armpit with a pant grip, foot on the hip and your other hook behind their hip" }
+  - id: entrada-na-single-leg-x-da-guarda-sentada
+    de: guarda-sentada/baixo
+    para: single-leg-x/baixo
 passos:
   - texto: { pt: "Levante uma perna dele com o gancho para tirar o peso dela", en: "Lift one of their legs with your hook to take the weight off it" }
   - texto: { pt: "Abrace essa perna e prenda o pé dele junto ao seu quadril", en: "Hug that leg and trap their foot against your hip" }
@@ -17,3 +31,8 @@ passos:
     erro: { pt: "Deixar o joelho dele livre: ele se ajoelha e passa por cima", en: "Leaving their knee free: they kneel down and pass over you" }
   - texto: { pt: "Com a perna isolada, escolha entre raspar ou atacar o pé", en: "With the leg isolated, choose between sweeping or attacking the foot" }
 encadeia: [raspagem-da-single-leg-x, chave-de-pe-reta]
+midia:
+  videos:
+    - { youtube: vd1CX4_nfEw, inicio: "13:59", fim: "20:41", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: entrada-na-single-leg-x-da-guarda-sentada, titulo: { pt: "One leg (single leg X): pés sempre por dentro, puxe-o para cima de você e prenda a perna levantada", en: "One leg (single leg X): feet always inside, pull them over you and trap the raised leg" } }
+    - { youtube: vd1CX4_nfEw, inicio: "23:33", fim: "26:02", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: entrada-na-single-leg-x-da-de-la-riva, titulo: { pt: "Da De La Riva para o one leg: desequilibre, ele põe a mão no chão e as duas pernas entram por dentro", en: "From De La Riva to one leg (single leg X): off-balance them, their hand hits the mat and both legs go inside" } }
+    - { youtube: qunBiGVhOlQ, inicio: "0:12", fim: "4:01", canal: "BJJPROTECH", modalidade: kimono, idioma: pt, transicao: entrada-na-single-leg-x-da-de-la-riva, titulo: { pt: "Da De La Riva para a one leg: gola alta, tire o pé do chão e circule a perna", en: "From De La Riva to single leg X: high collar, lift the foot off the mat and circle your leg" } }

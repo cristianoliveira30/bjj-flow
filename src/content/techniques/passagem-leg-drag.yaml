@@ -11,6 +11,10 @@ transicoes:
     de: de-la-riva/cima
     para: 100kg/cima
     pontos: 3
+  - id: passagem-leg-drag-da-de-la-riva-reversa
+    de: de-la-riva-reversa/cima
+    para: 100kg/cima
+    pontos: 3
 passos:
   - texto: { pt: "Segure a perna dele (calça ou tornozelo e joelho) e arraste-a para o outro lado do seu corpo", en: "Grab their leg (pants, or ankle and knee) and drag it across your body" }
   - texto: { pt: "Prenda a perna cruzada com o seu quadril colado atrás da coxa dele", en: "Pin the crossed leg with your hip tight against the back of their thigh" }
@@ -19,3 +23,6 @@ passos:
   - texto: { pt: "Estabilize no 100kg", en: "Settle into side control" }
     detalhe: { pt: "O leg drag deixa as costas dele expostas: se ele virar de lado, pegue as costas", en: "The leg drag exposes their back: if they turn away, take the back" }
 encadeia: [pegada-de-costas]
+midia:
+  videos:
+    - { youtube: FbEKyrd98j0, inicio: "14:27", fim: "16:10", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-leg-drag-da-de-la-riva, titulo: { pt: "Da De La Riva: quebre a pegada, solte o gancho girando o pé e faça o leg drag", en: "From De La Riva: break the grip, clear the hook by turning your foot out and leg drag" } }

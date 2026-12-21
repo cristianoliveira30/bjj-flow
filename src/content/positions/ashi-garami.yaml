@@ -2,3 +2,5 @@ nome: { pt: Ashi garami, en: Ashi garami }
 categoria: entrelacamento
 apelidos: [Straight ashi]
 papeis: { atacante: { dominancia: 6 }, defensor: { dominancia: 3 } }
+videos:
+  - { youtube: VLHU1Y3eeOI, inicio: "0:12", fim: "4:56", canal: "BJJPROTECH", modalidade: sem-kimono, idioma: pt, titulo: { pt: "Felipe Machado: nomes dos ashi garamis (reto, cruzado, inside, outside, 50/50 e reverso)", en: "Felipe Machado: ashi garami names (straight, cross, inside, outside, 50/50 and reverse)" } }

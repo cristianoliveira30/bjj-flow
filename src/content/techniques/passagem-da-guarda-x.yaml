@@ -1,0 +1,22 @@
+nome: { pt: Passagem da guarda X, en: X-guard pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [X-guard pass, Passar a guarda X]
+transicoes:
+  - id: passagem-da-guarda-x
+    de: guarda-x/cima
+    para: 100kg/cima
+    pontos: 3
+passos:
+  - texto: { pt: "Feche os joelhos e vire o pé para dentro para ganhar equilíbrio; se puder, controle o braço dele", en: "Close your knees and turn your foot in to gain balance; if you can, control their arm" }
+    erro: { pt: "Ficar com as pernas abertas: ele raspa no primeiro empurrão", en: "Keeping your legs wide: they sweep you on the first push" }
+  - texto: { pt: "Mate o gancho do quadril: sente o peso e empurre o pé dele pelo dedinho até o gancho sair", en: "Kill the hip hook: sit your weight down and push their foot by the little toe until the hook comes off" }
+    detalhe: { pt: "Sem esse gancho, o gancho de trás não consegue raspar sozinho", en: "Without that hook, the hook behind your knee can't sweep on its own" }
+  - texto: { pt: "Jogue o joelho no peito dele e solte a perna que ficou leve", en: "Drive your knee onto their chest and free the leg that went light" }
+  - texto: { pt: "Empurre a perna dele para baixo, marque o quadril e estabilize no 100kg", en: "Push their leg down, pin the hip and settle into side control" }
+    detalhe: { pt: "Os 3 pontos só contam depois de 3 segundos de controle", en: "The 3 points only count after 3 seconds of control" }
+midia:
+  videos:
+    - { youtube: CLVYNwojd9s, inicio: "0:16", fim: "4:52", canal: "Marcelo Galdino BJJ", modalidade: kimono, idioma: pt, transicao: passagem-da-guarda-x, titulo: { pt: "Mate o gancho do quadril empurrando o pé pelo dedinho e passe com o joelho", en: "Kill the hip hook by pushing the foot at the little toe and pass with your knee" } }
+    - { youtube: 1g8eugfu8Ek, inicio: "6:46", fim: "9:52", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: passagem-da-guarda-x, titulo: { pt: "Equilíbrio de joelhos fechados, joelho no peito e passe para o 100kg", en: "Balance with knees closed, knee on the chest and pass to side control" } }
+    - { youtube: iYHAu7xU2lU, inicio: "0:14", fim: "3:36", canal: "GRACIEMAG", modalidade: kimono, idioma: pt, transicao: passagem-da-guarda-x, titulo: { pt: "Lucas Hulk: duas opções para passar a guarda X", en: "Lucas Hulk: two options to pass the X-guard" } }

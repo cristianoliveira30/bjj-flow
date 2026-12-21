@@ -14,3 +14,6 @@ passos:
     erro: { pt: "Ponte reta para cima: sem direção, ele só se equilibra", en: "Bridging straight up: with no direction they just rebalance" }
   - texto: { pt: "Role por cima e fique dentro da guarda dele, com postura", en: "Roll over and come up inside their guard with good posture" }
 encadeia: [fuga-cotovelo-joelho]
+midia:
+  videos:
+    - { youtube: PT-IifpEp6o, inicio: "0:00", fim: "1:16", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: upa, titulo: { pt: "Upa da montada: se ele está alto, prenda o braço, mão nas costas e ponte para cima e para o lado", en: "Bridge and roll from mount: if they sit high, trap the arm, hand on the back and bridge up and to the side" } }

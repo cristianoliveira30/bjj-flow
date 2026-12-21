@@ -3,3 +3,6 @@ pai: guarda-aberta
 categoria: guarda
 papeis: { baixo: { dominancia: 5 }, cima: { dominancia: 3 } }
 controles_definidores: [gancho-x]
+videos:
+  - { youtube: 1g8eugfu8Ek, inicio: "3:38", fim: "4:04", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Postura: ganchos um puxando e outro empurrando, embaixo do centro de gravidade", en: "Posture: one hook pulling and one pushing, under their center of gravity" } }
+  - { youtube: qFFTlwjHE38, inicio: "8:16", fim: "8:46", canal: "Thales Sapulha", modalidade: kimono, idioma: pt, titulo: { pt: "O joelho de dentro fica embaixo dele, como um banquinho", en: "Your inside knee stays under them, like a stool" } }

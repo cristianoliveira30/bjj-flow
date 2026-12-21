@@ -4,3 +4,6 @@ categoria: guarda
 apelidos: [DLR]
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
 controles_definidores: [gancho-de-la-riva]
+videos:
+  - { youtube: ZnjBdXUww3A, inicio: "1:09", fim: "6:41", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Pegadas (calça ou tornozelo), gancho ativo e o drill de desequilíbrio: direita, esquerda, para trás e para cima", en: "Grips (pant or ankle), an active hook and the off-balancing drill: right, left, back and up" } }
+  - { youtube: ZnjBdXUww3A, inicio: "6:41", fim: "9:52", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Mantendo a De La Riva: quando ele quebra a pegada, empurra o gancho ou engole a sua perna", en: "Keeping De La Riva: when they break the grip, push the hook down or swallow your leg" } }

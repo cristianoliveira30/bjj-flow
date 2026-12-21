@@ -19,3 +19,6 @@ passos:
   - texto: { pt: "Controle o pé dele e prepare a chave de calcanhar", en: "Control their foot and set up the heel hook" }
     erro: { pt: "Deixar espaço entre o seu quadril e o dele: ele limpa o joelho e escapa", en: "Leaving space between your hips and theirs: they clear the knee and escape" }
 encadeia: [chave-de-calcanhar]
+midia:
+  videos:
+    - { youtube: NRhuP0W_vzI, inicio: "0:00", fim: "4:36", canal: "RAPHA COM ÉLLES", modalidade: sem-kimono, idioma: pt, transicao: entrada-no-saddle-da-single-leg-x, titulo: { pt: "Canela com canela contra o adversário em pé, empurre o joelho para dentro e faça o reap", en: "Shin-to-shin against a standing opponent, push the knee in and reap" } }

@@ -1,3 +1,8 @@
 nome: { pt: Montada, en: Mount }
 categoria: controle
 papeis: { cima: { dominancia: 8 }, baixo: { dominancia: 1 } }
+videos:
+  - { youtube: 0aX7ixf_8LI, inicio: "0:01", fim: "2:04", canal: "Fabio Gurgel", modalidade: kimono, idioma: pt, titulo: { pt: "Estabilize antes de atacar: peito perto do rosto, controle a cabeça e adiante o joelho", en: "Stabilize before attacking: chest near the face, control the head and slide the knee forward" } }
+  - { youtube: KHL5zVhkd1I, inicio: "0:43", fim: "5:08", canal: "Felipe Siqueira Jiu Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Por que subir a montada: no quadril a ponte dele tem força, no peito não", en: "Why climb the mount: on the hips their bridge is strong, on the chest it is not" } }
+  - { youtube: KHL5zVhkd1I, inicio: "5:08", fim: "7:27", canal: "Felipe Siqueira Jiu Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Como tirar os cotovelos dele e subir a montada", en: "How to clear their elbows and climb the mount" } }
+  - { youtube: KHL5zVhkd1I, inicio: "7:27", fim: "10:26", canal: "Felipe Siqueira Jiu Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Progressão da montada: da montada baixa à alta (montada técnica) e quadril solto", en: "Mount progression: from low to high mount (technical mount) with loose hips" } }

@@ -1,0 +1,21 @@
+nome: { pt: Raspagem por cima da cabeça, en: Overhead sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Overhead sweep, Tomoe nage]
+transicoes:
+  - id: raspagem-por-cima-da-cabeca-da-gola-e-manga
+    modalidade: kimono
+    de: gola-e-manga/baixo
+    para: montada/cima
+    pontos: 6 # IBJJF: 2 (sweep) + 4 (mount held 3 s)
+    exige: [pegada-gola, pegada-manga]
+passos:
+  - texto: { pt: "Da gola e manga, chute-o para trás para ele reagir voltando para frente", en: "From collar-sleeve, kick them back so they react by coming forward again" }
+  - texto: { pt: "No momento em que ele volta, puxe a cabeça dele para baixo pela gola e levante-o com as pernas por cima de você", en: "As they come back, pull their head down by the collar and lift them over you with your legs" }
+    erro: { pt: "Tentar sem o impulso dele vindo para frente: você levanta peso morto", en: "Trying it without their forward momentum: you lift dead weight" }
+  - texto: { pt: "Role para trás sobre o ombro acompanhando o giro", en: "Roll back over your shoulder, following the throw" }
+  - texto: { pt: "Caia na montada (se ele prender seu pé, você cai na meia-guarda por cima)", en: "Land in mount (if they catch your foot, you land on top in half guard)" }
+    detalhe: { pt: "6 pontos: 2 da raspagem + 4 da montada, estabilizada por 3 s", en: "6 points: 2 for the sweep + 4 for the mount, held for 3 s" }
+midia:
+  videos:
+    - { youtube: VAtF0bEQwDs, inicio: "5:57", fim: "7:04", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-por-cima-da-cabeca-da-gola-e-manga, titulo: { pt: "Quando ele volta para frente, puxe a cabeça e jogue-o por cima, rolando até a montada", en: "As they come forward, pull the head and throw them overhead, rolling into mount" } }

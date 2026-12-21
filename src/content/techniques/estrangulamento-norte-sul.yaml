@@ -13,3 +13,7 @@ passos:
   - texto: { pt: "Abaixe o quadril, abra as pernas e gire levemente em direção aos pés dele", en: "Drop your hips, sprawl your legs and turn slightly toward their feet" }
     erro: { pt: "Apertar só com o braço, sem usar o peso do tronco", en: "Squeezing with your arm only, without your torso's weight" }
     detalhe: { pt: "O estrangulamento vem da pressão do seu lado do tronco contra o pescoço", en: "The choke comes from the side of your torso pressing into the neck" }
+midia:
+  videos:
+    - { youtube: GfrrCjRl6es, inicio: "3:41", fim: "5:30", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: estrangulamento-norte-sul, titulo: { pt: "Estrangulamento norte-sul: abrace a cabeça, ombro na frente do pescoço e escorregue para apertar", en: "North-south choke: wrap the head, shoulder in front of the neck and slide down to squeeze" } }
+    - { youtube: eo83Q-t1rKs, inicio: "5:29", fim: "9:12", canal: "BIG OSS BRAZIL", modalidade: kimono, idioma: pt, transicao: estrangulamento-norte-sul, titulo: { pt: "O encaixe do norte-sul: costela no rosto, ponta do triângulo sob o queixo e mãos por baixo da coluna", en: "Fitting the north-south choke: ribs on the face, tip of the triangle under the chin and hands under the spine" } }

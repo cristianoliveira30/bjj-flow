@@ -1,7 +1,7 @@
 nome: { pt: Paper cutter, en: Paper cutter choke }
 tipo: finalizacao
 faixa_minima: branca
-apelidos: [Cortador de papel, Estrangulamento do 100kg]
+apelidos: [Cortador de papel, Cortador de pão, Bread cutter, Estrangulamento do 100kg]
 finalizacao: { tipo: estrangulamento, alvo: pescoco }
 transicoes:
   - id: estrangulamento-cortador-de-papel
@@ -9,8 +9,16 @@ transicoes:
     de: 100kg/cima
     para: null
     exige: [pegada-gola]
+  - id: estrangulamento-cortador-de-papel-do-norte-sul
+    modalidade: kimono
+    de: norte-sul/cima
+    para: null
+    exige: [pegada-gola]
 passos:
   - texto: { pt: "Abra a gola dele e coloque a mão do lado da cabeça bem fundo, polegar por dentro", en: "Open their collar and feed your head-side hand deep into it, thumb inside" }
   - texto: { pt: "Passe o antebraço do outro braço por cima do pescoço dele, como a lâmina de um cortador de papel", en: "Bring your other forearm across their neck like the blade of a paper cutter" }
   - texto: { pt: "Baixe esse cotovelo em direção ao chão, do outro lado da cabeça dele, mantendo o peito pesado", en: "Drop that elbow toward the mat on the far side of their head, keeping your chest heavy" }
     erro: { pt: "Levantar o peito para apertar: ele vira de frente e escapa", en: "Lifting your chest to squeeze: they turn in and escape" }
+midia:
+  videos:
+    - { youtube: GfrrCjRl6es, inicio: "2:10", fim: "3:41", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: estrangulamento-cortador-de-papel-do-norte-sul, titulo: { pt: "Cortador de pão do norte-sul: quatro dedos na gola atrás da nuca e antebraço na garganta", en: "Bread cutter choke from north-south: four fingers in the collar behind the neck and forearm across the throat" } }

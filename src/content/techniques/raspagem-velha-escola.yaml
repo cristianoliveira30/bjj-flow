@@ -20,3 +20,8 @@ passos:
   - texto: { pt: "Puxe o tornozelo e empurre com o ombro para o lado da perna presa", en: "Pull the ankle and drive with your shoulder toward the trapped leg's side" }
     detalhe: { pt: "Ele não consegue dar o passo para se apoiar, porque a perna está presa", en: "They can't step out to post because that leg is trapped" }
   - texto: { pt: "Suba por cima e estabilize", en: "Come up on top and stabilize" }
+midia:
+  videos:
+    - { youtube: k94IzteKRvE, inicio: "1:00", fim: "6:38", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, transicao: raspagem-velha-escola-do-lockdown, titulo: { pt: "Velha escola do lockdown: pegada nos dedos do pé, tire a perna presa e suba com o reap", en: "Old school from lockdown: toe grip, free the trapped leg and come up with the reap" } }
+    - { youtube: k94IzteKRvE, inicio: "6:38", fim: "8:23", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, transicao: raspagem-velha-escola-do-lockdown, titulo: { pt: "Variação dope school: mesma raspagem terminando direto na montada", en: "Dope school variation: same sweep finishing straight into mount" } }
+    - { youtube: b6PvbfAz2N0, inicio: "4:10", fim: "5:09", canal: "The Grapple Lab", modalidade: kimono, idioma: en, transicao: raspagem-velha-escola-do-lockdown, titulo: { pt: "Velha escola com kimono a partir do lockdown com underhook profundo", en: "Old school in the gi from lockdown with a deep underhook" } }

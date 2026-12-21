@@ -11,6 +11,17 @@ transicoes:
     de: joelho-na-barriga/cima
     para: montada/cima
     pontos: 4
+  - id: montada-direto-da-meia-guarda
+    de: meia-guarda/cima
+    para: montada/cima
+    pontos: 7
+    exige: [cross-face]
+    passos:
+      - texto: { pt: "Na meia-guarda, pese o ombro no rosto dele (cross-face)", en: "In half guard, drive your shoulder into their face (cross-face)" }
+      - texto: { pt: "Jogue o peso para o lado da cabeça e ande com as pernas até soltar o joelho", en: "Load your weight toward their head and walk your legs until your knee is free" }
+      - texto: { pt: "Não cruze as mãos: deixe uma mão de apoio no chão e a testa no tatame para não ser raspado na barrigada", en: "Don't lock your hands: keep one hand posted and your forehead on the mat so the bridge can't sweep you" }
+      - texto: { pt: "Uma perna ajuda a outra a sair e você passa direto para a montada", en: "Use one leg to help free the other and pass straight to mount" }
+        detalhe: { pt: "IBJJF: 3 da passagem + 4 da montada = 7 pontos", en: "IBJJF: 3 for the pass + 4 for the mount = 7 points" }
 passos:
   - texto: { pt: "Controle a cabeça e o quadril dele (cross-face e pressão)", en: "Control their head and hips (cross-face and pressure)" }
   - texto: { pt: "Deslize o joelho por cima da barriga dele, colado ao corpo", en: "Slide your knee across their belly, tight to their body" }
@@ -18,3 +29,6 @@ passos:
     erro: { pt: "Levantar o quadril e criar espaço: ele coloca o joelho e recupera a guarda", en: "Lifting your hips and making space: they insert a knee and recover guard" }
   - texto: { pt: "Apoie o joelho do outro lado e ajuste a montada, com os joelhos altos", en: "Post your knee on the far side and settle the mount, knees high" }
     detalhe: { pt: "IBJJF: 4 pontos após 3 segundos estabilizado", en: "IBJJF: 4 points after 3 seconds of stable control" }
+midia:
+  videos:
+    - { youtube: FbEKyrd98j0, inicio: "28:55", fim: "30:20", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: montada-direto-da-meia-guarda, titulo: { pt: "Passando a meia-guarda direto para a montada: cross-face, mão de apoio e 7 pontos", en: "Passing half guard straight to mount: cross-face, posted hand and 7 points" } }

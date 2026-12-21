@@ -1,0 +1,24 @@
+nome: { pt: Raspagem do laço, en: Lasso sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Lasso sweep, Raspagem da guarda laçada]
+transicoes:
+  - id: raspagem-do-laco
+    modalidade: kimono
+    de: laco/baixo
+    para: 100kg/cima
+    pontos: 2
+    exige: [pegada-manga, perna-em-laco]
+passos:
+  - texto: { pt: "Segure as duas mangas, saia com o quadril e fique de lado; dobre o seu braço e estique o dele antes de passar o laço", en: "Grip both sleeves, hip escape onto your side; bend your arm and straighten theirs before you wrap the lasso" }
+    erro: { pt: "Laçar com o seu braço esticado: ele trava o cotovelo e anula o laço", en: "Lassoing with your arm straight: they lock the elbow and kill the lasso" }
+  - texto: { pt: "Laço justo, outro pé no quadril dele e joelho no ombro", en: "Tight lasso, other foot on their hip and knee on their shoulder" }
+  - texto: { pt: "Tire o pé do quadril, apoie no chão e use o quadril como alavanca para derrubá-lo de lado", en: "Take that foot off the hip, plant it on the mat and use your hips as a lever to tip them over" }
+  - texto: { pt: "Solte a mão do laço, mantenha a outra manga e suba direto no 100kg", en: "Let go of the lasso hand, keep the other sleeve and come up straight into side control" }
+    erro: { pt: "Soltar a manga de fora: ele sobe de joelhos e recompõe", en: "Releasing the far sleeve: they come up to their knees and recover" }
+encadeia: [omoplata]
+midia:
+  videos:
+    - { youtube: C6tf9A_AIIw, inicio: "0:12", fim: "2:25", canal: "BIG OSS BRAZIL", modalidade: kimono, idioma: pt, transicao: raspagem-do-laco, titulo: { pt: "Raspagem 1: pé no quadril, joelho no ombro e alavanca do quadril até o 100kg", en: "Sweep 1: foot on the hip, knee on the shoulder and a hip lever into side control" } }
+    - { youtube: C6tf9A_AIIw, inicio: "2:25", fim: "4:15", canal: "BIG OSS BRAZIL", modalidade: kimono, idioma: pt, transicao: raspagem-do-laco, titulo: { pt: "Raspagem 2: ele fecha o cotovelo, pé entre as pernas dele e estique a perna", en: "Sweep 2: they close the elbow, so put your foot between their legs and extend" } }
+    - { youtube: C6tf9A_AIIw, inicio: "4:15", fim: "7:00", canal: "BIG OSS BRAZIL", modalidade: kimono, idioma: pt, transicao: raspagem-do-laco, titulo: { pt: "Raspagem 3: ele fica em pé, segure o calcanhar e tire a base com um gancho", en: "Sweep 3: they stand up, grab the heel and take away their base with a hook" } }

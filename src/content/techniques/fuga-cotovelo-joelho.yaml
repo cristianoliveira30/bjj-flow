@@ -16,3 +16,7 @@ passos:
   - texto: { pt: "Saia com o quadril (fuga de quadril) e encaixe o seu joelho entre as pernas dele", en: "Shrimp your hips out and slide your knee between their legs" }
   - texto: { pt: "Prenda a perna dele para chegar na meia-guarda; repita do outro lado para recuperar a guarda fechada", en: "Trap their leg to reach half guard; repeat on the other side to recover closed guard" }
 encadeia: [upa]
+midia:
+  videos:
+    - { youtube: PT-IifpEp6o, inicio: "1:16", fim: "4:18", canal: "JURA BJJ", modalidade: kimono, idioma: pt, transicao: fuga-cotovelo-joelho-para-meia-guarda, titulo: { pt: "Com a mão dele na gola: proteja o pescoço com o antebraço, upa de lado, entre na meia-guarda e fuja de quadril", en: "With their hand in your collar: protect the neck with your forearm, bridge to the side, enter half guard and shrimp out" } }
+    - { youtube: PT-IifpEp6o, inicio: "4:33", fim: "7:40", canal: "JURA BJJ", modalidade: kimono, idioma: pt, titulo: { pt: "Saída para quem é elástico: pegada na axila, upa até ele apoiar as mãos e encaixe as pernas", en: "Escape for flexible players: grip at the armpit, bridge until they post both hands, then insert your legs" } }

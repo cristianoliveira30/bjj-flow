@@ -1,3 +1,5 @@
 nome: { pt: Norte-sul, en: North-south }
 categoria: controle
 papeis: { cima: { dominancia: 7 }, baixo: { dominancia: 2 } }
+videos:
+  - { youtube: bOU0J35n8dQ, inicio: "0:00", fim: "6:20", canal: "Marcelo Galdino BJJ", modalidade: kimono, idioma: pt, titulo: { pt: "Três finalizações a partir do norte-sul", en: "Three submissions from north-south" } }

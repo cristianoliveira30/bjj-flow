@@ -1,0 +1,24 @@
+nome: { pt: Cadeira elétrica, en: Electric chair sweep }
+tipo: raspagem
+faixa_minima: branca
+apelidos: [Electric chair]
+transicoes:
+  - id: cadeira-eletrica
+    de: lockdown/baixo
+    para: meia-guarda/cima
+    pontos: 2
+    exige: [trava-lockdown, underhook]
+passos:
+  - texto: { pt: "No lockdown, de lado e com underhook, ele afasta o pé para fugir da velha escola", en: "In lockdown, on your side with the underhook, they kick their foot away to avoid the old school sweep" }
+  - texto: { pt: "Mergulhe no espaço: o braço de baixo faz underhook na perna livre dele e a outra mão vai na costela", en: "Dive into the space: your bottom arm underhooks their free leg and your other hand goes to their ribs" }
+  - texto: { pt: "Em vez de rolar, faça pequenas fugas de quadril para baixo dele até a perna dele subir perto da sua cabeça", en: "Instead of rolling, mini-shrimp underneath them until their leg is up by your head" }
+    erro: { pt: "Só girar o quadril: se ele está com as duas mãos na base, não vai cair", en: "Only rolling your hips: if they are posted on both hands, they won't go over" }
+  - texto: { pt: "Mantenha o lockdown e estenda as pernas abrindo as pernas dele: ou ele bate (abertura de quadril) ou cai de costas", en: "Keep the lockdown and extend your legs, splitting theirs: they either tap (hip split) or roll to their back" }
+    detalhe: { pt: "A abertura como finalização não vale em todos os regulamentos: confira as regras e treine como raspagem", en: "The split as a submission is not legal under every ruleset: check the rules and drill it as a sweep" }
+  - texto: { pt: "Suba por cima com um cradle lateral, solte o lockdown e saia para o 100kg", en: "Come up top with a side cradle, release the lockdown and walk out to side control" }
+contras: [passagem-do-lockdown]
+encadeia: [raspagem-velha-escola]
+midia:
+  videos:
+    - { youtube: M_aipFOoBEA, inicio: "1:24", fim: "8:05", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, transicao: cadeira-eletrica, titulo: { pt: "Cadeira elétrica: mergulhe, underhook na perna, fugas de quadril, cheque a abertura e suba com o cradle", en: "Electric chair: dive under, underhook the leg, mini-shrimps, check the split and come up with the cradle" } }
+    - { youtube: M_aipFOoBEA, inicio: "8:05", fim: "11:20", canal: "Cheat Code Jiu Jitsu", modalidade: sem-kimono, idioma: en, transicao: cadeira-eletrica, titulo: { pt: "Quando ele empurra de volta, e a entrada pelo whip down", en: "When they push back into you, and the whip-down setup" } }

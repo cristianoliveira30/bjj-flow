@@ -1,0 +1,20 @@
+nome: { pt: Passagem do lockdown, en: Lockdown escape and pass }
+tipo: passagem
+faixa_minima: branca
+apelidos: [Sair do lockdown, Lockdown escape]
+transicoes:
+  - id: passagem-do-lockdown
+    de: lockdown/cima
+    para: 100kg/cima
+    pontos: 3
+passos:
+  - texto: { pt: "Controle o tronco dele (underhook ou braço e cabeça) e jogue o peso para o lado da cabeça dele", en: "Control their torso (underhook or head and arm) and load your weight toward their head side" }
+    erro: { pt: "Inclinar demais para fora: você perde a base e ele raspa", en: "Leaning too far out: you lose your base and they sweep you" }
+  - texto: { pt: "Chute o calcanhar da perna presa para trás e estique o pé, sem empurrar para baixo", en: "Kick the trapped leg's heel back and straighten your foot, not pushing down" }
+  - texto: { pt: "Apoie os dedos e a sola do pé no tatame: a trava do lockdown afrouxa", en: "Plant your toes and then the sole of your foot on the mat: the lockdown loosens" }
+  - texto: { pt: "Com a mão no joelho dele, empurre e puxe a perna para fora", en: "With your hand on their knee, push and pull your leg free" }
+  - texto: { pt: "Passe para o 100kg (ou para o twister side control, sem kimono)", en: "Pass to side control (or twister side control in no-gi)" }
+contras: [entrada-no-lockdown]
+midia:
+  videos:
+    - { youtube: 8WSE0rwHNWw, inicio: "0:44", fim: "3:08", canal: "Submissions101", modalidade: sem-kimono, idioma: en, transicao: passagem-do-lockdown, titulo: { pt: "Saindo do lockdown: peso na cabeça, chute o calcanhar, pé no chão e empurre o joelho", en: "Escaping the lockdown: weight on the head, kick the heel, foot on the mat and push the knee" } }
