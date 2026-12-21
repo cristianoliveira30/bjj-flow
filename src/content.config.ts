@@ -22,12 +22,14 @@ export const video = z
     modalidade: z.enum(['kimono', 'sem-kimono']),
     idioma: z.enum(['pt', 'en']),
     transicao: z.string().optional(), // id of a transition of the same technique; checked in src/lib/graph.ts
+    foco: z.enum(['ataque', 'defesa']).default('ataque'), // ataque = how to do it; defesa = how to defend/escape/counter it
     titulo: texto,
   })
   .superRefine((v, ctx) => {
     if (parseTime(v.fim) <= parseTime(v.inicio)) ctx.addIssue({ code: 'custom', message: `vídeo ${v.youtube}: "fim" precisa vir depois de "inicio"` });
   });
-export type Video = z.infer<typeof video>;
+// input type: `foco` may be omitted (TS-authored clips in i18n/fundamentals.ts); read it as `v.foco ?? 'ataque'`
+export type Video = z.input<typeof video>;
 
 const controls = defineCollection({
   loader: file('src/content/controls.yaml'),

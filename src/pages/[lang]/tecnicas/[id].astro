@@ -16,6 +16,7 @@ import { href, langs, tx, type Lang } from '../../../i18n/ui';
 import { alvoLabel, finalizacaoTipoLabel, label, modalidadeLabel, papelLabel, tipoLabel } from '../../../i18n/terms';
 import { pg } from '../../../i18n/pages';
 import { loadGraph, parseState, type Technique, type Transition } from '../../../lib/graph';
+import { escapesAgainst } from '../../../lib/defense';
 import { longestWord, otherLang, sortTechniques, techniqueMode } from '../../../components/content/helpers';
 
 export async function getStaticPaths() {
@@ -56,7 +57,6 @@ const sequences = [
 
 const refs = (list: { id: string }[]) => list.map((r) => g.technique.get(r.id)).filter((x): x is Technique => !!x);
 const relations = [
-  { key: 'tec.contras' as const, items: refs(d.contras) },
   { key: 'tec.encadeia' as const, items: refs(d.encadeia) },
   { key: 'tec.vem' as const, items: g.techniques.filter((o) => o.data.encadeia.some((r) => r.id === t.id)) },
 ].filter((r) => r.items.length);
@@ -67,6 +67,15 @@ const prev = at > 0 ? ordered[at - 1] : undefined;
 const next = at < ordered.length - 1 ? ordered[at + 1] : undefined;
 
 const videos = d.midia.videos;
+const hero = videos.find((v) => v.foco === 'ataque');
+const attackVideos = videos.filter((v) => v.foco === 'ataque').length;
+const defenseVideos = videos.length - attackVideos;
+// Defense = declared counters + the defender's escapes from each position this technique starts from.
+const papeisOf = (posicao: string) => Object.keys(g.position.get(posicao)?.data.papeis ?? {});
+const tipoOfTech = (id: string) => g.technique.get(id)?.data.tipo ?? '';
+const defenses = [...new Set([...d.contras.map((r) => r.id), ...escapesAgainst(t.id, transitions, g.transitions, papeisOf, tipoOfTech)])]
+  .map((id) => g.technique.get(id))
+  .filter((x): x is Technique => !!x);
 // Hero art when there's no video: this technique's own map (origins left, destinations right).
 const short = (v: string) => (v.length > 22 ? v.slice(0, 21) + '…' : v);
 const posName = (state: string | null) => (state ? tx(g.position.get(parseState(state).posicao)?.data.nome, lang) : p('end.short'));
@@ -108,9 +117,9 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
     </div>
 
     <figure class="media" data-hero-item>
-      {videos.length ? (
+      {hero ? (
         <>
-          <VideoEmbed video={videos[0]} lang={lang} id="video-hero" />
+          <VideoEmbed video={hero} lang={lang} id="video-hero" />
           {videos.length > 1 && <figcaption>{p('vid.more', { n: videos.length - 1 })}</figcaption>}
         </>
       ) : (
@@ -194,16 +203,38 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
     </ul>
   </section>
 
-  {videos.length > 0 && (
-    <section class="section container" id="videos" aria-labelledby="h-vid">
-      <header class="c-head" data-reveal>
-        <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
-        <h2 id="h-vid">{p('vid.title')}</h2>
-        <p>{p('vid.hint')}</p>
-      </header>
-      <VideoList videos={videos} lang={lang} />
-    </section>
-  )}
+  <section class="section container" id="videos" aria-labelledby="h-vid">
+    <header class="c-head" data-reveal>
+      <span class="c-head-n" aria-hidden="true">{sectionN()}</span>
+      <h2 id="h-vid">{p('vid.title')}</h2>
+      <p>{p('vid.hint')}</p>
+    </header>
+    <div class="duo">
+      <section class="duo-part" id="fazer" aria-labelledby="h-do">
+        <header class="duo-head" data-reveal>
+          <h3 id="h-do">{p('def.do')}</h3>
+          <p>{p('def.doHint')}</p>
+        </header>
+        {attackVideos > 0 ? <VideoList videos={videos} lang={lang} foco="ataque" /> : <p class="muted" data-reveal>{p('def.doEmpty')}</p>}
+      </section>
+      <section class="duo-part duo-part--def" id="defesa" aria-labelledby="h-def">
+        <header class="duo-head" data-reveal>
+          <h3 id="h-def">{p('def.defend')}</h3>
+          <p>{p('def.defendHint')}</p>
+        </header>
+        {defenseVideos > 0 && <VideoList videos={videos} lang={lang} foco="defesa" />}
+        {defenseVideos === 0 && <p class="muted" data-reveal>{p(defenses.length ? 'def.noVideo' : 'def.none')}</p>}
+        {defenses.length > 0 && (
+          <>
+            {defenseVideos > 0 && <h4 class="duo-sub" data-reveal>{p('def.techs')}</h4>}
+            <ul class="c-cards" role="list" data-stagger>
+              {defenses.map((o) => <li><TechniqueCard technique={o} lang={lang} headingLevel="h4" /></li>)}
+            </ul>
+          </>
+        )}
+      </section>
+    </div>
+  </section>
 
   <section class="section container split" aria-labelledby="h-steps">
     <header class="c-head split-head" data-reveal>
@@ -315,6 +346,13 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
   .seq-title { font-size: var(--step-1); margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
 
   .rel { padding-top: 0; }
+
+  .duo { display: flex; flex-direction: column; gap: var(--space-6); }
+  .duo-part { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-3); border-top: 2px solid var(--text); scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+  .duo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); }
+  .duo-head h3 { font-size: var(--step-2); }
+  .duo-head p { color: var(--muted); max-width: 60ch; }
+  .duo-sub { font-family: var(--font-body); font-size: var(--step--1); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
 
   .pager {
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: var(--space-4);

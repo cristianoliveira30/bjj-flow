@@ -13,6 +13,7 @@ import { href, langs, tx, type Lang } from '../../../i18n/ui';
 import { categoriaLabel, label, papelLabel, tipoLabel, tipoPlural } from '../../../i18n/terms';
 import { pg } from '../../../i18n/pages';
 import { childrenOf, incoming, loadGraph, outgoing, type Transition } from '../../../lib/graph';
+import { opponentStates } from '../../../lib/defense';
 import { ancestors, longestWord, otherLang, tipoOrder } from '../../../components/content/helpers';
 
 export async function getStaticPaths() {
@@ -49,7 +50,9 @@ const roles = Object.entries(d.papeis).map(([papel, v]) => {
   const groups = tipoOrder
     .map((tipo) => ({ tipo, moves: out.filter((tr) => tipoOf(tr.tecnica) === tipo) }))
     .filter((grp) => grp.moves.length);
-  return { papel, dominancia: v!.dominancia, state, groups, exits: out.length, entries: merge(incoming(g.transitions, state), (tr) => tr.de) };
+  // the opponent's moves from the other side(s) of this same position
+  const threats = merge(opponentStates(state, Object.keys(d.papeis)).flatMap((s) => outgoing(g.transitions, s)), () => ''); // one row per technique
+  return { papel, dominancia: v!.dominancia, state, groups, exits: out.length, entries: merge(incoming(g.transitions, state), (tr) => tr.de), threats };
 });
 const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(categoriaLabel, d.categoria, lang)}. ${p('pos.intro')}`;
 ---
@@ -150,6 +153,25 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ca
               </div>
             ))}
           </div>
+          <div class="role-col role-col--watch">
+            <h4 class="col-title">{p('pos.watch')} <span class="col-n">{r.threats.length}</span></h4>
+            {r.threats.length === 0 && <p class="empty">{p('pos.noneWatch')}</p>}
+            {r.threats.length > 0 && (
+              <ul class="moves" role="list">
+                {r.threats.map((tr) => (
+                  <li class:list={['move', 'move--watch', { 'move--end': !tr.para }]} data-move>
+                    <span class="move-via">
+                      <TipoIcon tipo={tipoOf(tr.tecnica)} size={18} />
+                      <span class="visually-hidden">{label(tipoLabel, tipoOf(tr.tecnica), lang)}:</span>
+                      <a class="move-name" href={href.technique(lang, tr.tecnica)}>{techName(tr.tecnica)}</a>
+                      {tr.modalidade !== 'ambos' && <ModalidadeTag modalidade={tr.modalidade} lang={lang} />}
+                    </span>
+                    <a class="move-def" href={`${href.technique(lang, tr.tecnica)}#defesa`} aria-label={p('pos.watchLabel', { name: techName(tr.tecnica) })}>{p('pos.defend')} →</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           <div class="role-col role-col--in">
             <h4 class="col-title">{p('pos.to')} <span class="col-n">{r.entries.length}</span></h4>
             {r.entries.length === 0 && <p class="empty">{p('pos.noneTo')}</p>}
@@ -239,7 +261,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ca
   :global(.has-js) .roles--tabbed .role-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   :global(.has-js) .roles--tabbed .role-panel { border-top: 0; padding-top: var(--space-2); margin-top: 0; }
 
-  .role-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-5) var(--space-6); }
+  .role-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); }
   .col-title {
     display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
     font-family: var(--font-body); font-size: var(--step--1); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
@@ -265,12 +287,26 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ca
   .move-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: 0.9em; }
   .move-meta:empty { display: none; }
   .move-arrow { width: 28px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .move--in { grid-template-columns: auto minmax(0, 1fr); }
+  /* three columns are narrow: the origin pill sits above the technique */
+  .move--in { grid-template-columns: minmax(0, 1fr); }
+  .move--in > :global(.state) { justify-self: start; }
   .move-via { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--muted); }
   .move-via .move-name { color: var(--text); }
 
+  .move--watch { grid-template-columns: minmax(0, 1fr) auto; }
+  .move-def {
+    font-size: var(--step--1); font-weight: 600; white-space: nowrap; text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 0.2em 0.8em;
+  }
+  .move-def:hover { border-color: var(--text); }
+
   .back { margin-top: var(--space-6); }
 
+  @media (max-width: 1100px) {
+    /* from-here on its own row; the two shorter lists side by side */
+    .role-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .role-cols > :first-child { grid-column: 1 / -1; }
+  }
   @media (max-width: 900px) {
     .pos-intro, .role-cols { grid-template-columns: minmax(0, 1fr); }
   }
@@ -280,8 +316,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ca
     .move { grid-template-columns: auto minmax(0, 1fr); }
     .move > :global(.state) { justify-self: start; }
     .move-what { grid-column: 1 / -1; }
+    .move--watch { grid-template-columns: minmax(0, 1fr) auto; }
     .move-arrow { width: 22px; }
-    .move--in { grid-template-columns: minmax(0, 1fr); }
-    .move--in > :global(.state) { justify-self: start; }
   }
 </style>

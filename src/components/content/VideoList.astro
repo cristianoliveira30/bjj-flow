@@ -4,17 +4,22 @@ import type { Video } from '../../content.config';
 import { pg } from '../../i18n/pages';
 import type { Lang } from '../../i18n/ui';
 
-interface Props { videos: Video[]; lang: Lang; /** anchor prefix: "video" -> #video-0, #video-1… */ prefix?: string }
-const { videos, lang, prefix = 'video' } = Astro.props;
+interface Props {
+  videos: Video[]; lang: Lang;
+  /** anchor prefix: "video" -> #video-0, #video-1… */ prefix?: string;
+  /** show only this focus; anchors keep the index in the full list */ foco?: 'ataque' | 'defesa';
+}
+const { lang, prefix = 'video', foco } = Astro.props;
+const videos = Astro.props.videos.map((v, i) => ({ v, i })).filter(({ v }) => !foco || (v.foco ?? 'ataque') === foco);
 const p = pg(lang);
 // The note only matters when a Portuguese clip is shown on an English page.
-const note = lang === 'en' && videos.some((v) => v.idioma === 'pt') ? p('vid.enNote') : '';
+const note = lang === 'en' && videos.some(({ v }) => v.idioma === 'pt') ? p('vid.enNote') : '';
 ---
 
 {note && <p class="vid-note muted">{note}</p>}
 <ul class="vid-grid" role="list">
   {/* #video-i anchors: lib/client-graph.ts and tecnicas/[id].astro use the same source-order index; change together if sorting */}
-  {videos.map((v, i) => <li data-reveal><VideoEmbed video={v} lang={lang} id={`${prefix}-${i}`} /></li>)}
+  {videos.map(({ v, i }) => <li data-reveal><VideoEmbed video={v} lang={lang} id={`${prefix}-${i}`} /></li>)}
 </ul>
 
 <style>
