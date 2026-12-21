@@ -1,7 +1,305 @@
 ---
-// STUB — to be implemented.
-import type { Lang } from '../../i18n/ui';
+import { href, tx, type Lang } from '../../i18n/ui';
+import { label, tipoLabel } from '../../i18n/terms';
+import { hs, type HomeKey } from '../../i18n/home';
+import { loadGraph, type Position } from '../../lib/graph';
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const s = hs(lang);
+const g = await loadGraph();
+
+const posName = (p: Position) => tx(p.data.nome, lang);
+const nameOf = (id: string, fallback: string) => {
+  const p = g.position.get(id);
+  return p ? posName(p) : fallback;
+};
+// dominance of the player climbing: top / attacker / neutral role
+const topDom = (p: Position) => {
+  const r = p.data.papeis;
+  return (r.cima ?? r.atacante ?? r.neutro)?.dominancia ?? 0;
+};
+
+const degree = (id: string) =>
+  g.transitions.filter((t) => t.de.startsWith(`${id}/`) || t.para?.startsWith(`${id}/`)).length;
+
+// Curated canonical order; membership comes from the data (category + top dominance), so new
+// positions land on the right rung by themselves. Points: IBJJF scoring for reaching the rung.
+const defs: { id: string; name: string; pts: number; match: (p: Position) => boolean }[] = [
+  { id: 'em-pe', name: nameOf('em-pe', 'Em pé'), pts: 0, match: (p) => p.data.categoria === 'em-pe' },
+  { id: 'guarda', name: s('ladder.guard'), pts: 2, match: (p) => p.data.categoria === 'guarda' },
+  { id: 'meia-guarda', name: nameOf('meia-guarda', 'Meia-guarda'), pts: 0, match: (p) => p.data.categoria === 'meia-guarda' },
+  { id: 'passagem', name: label(tipoLabel, 'passagem', lang), pts: 3, match: (p) => p.data.categoria === 'controle' && topDom(p) < 8 },
+  { id: 'montada', name: nameOf('montada', 'Montada'), pts: 4, match: (p) => p.data.categoria === 'controle' && topDom(p) >= 8 },
+  { id: 'costas', name: nameOf('costas', 'Costas'), pts: 4, match: (p) => p.data.categoria === 'costas' },
+];
+
+const MAX_CHIPS = 3;
+type Member = { name: string; href: string };
+let total = 0;
+const rungs = [
+  ...defs.map((d) => {
+    const found = g.positions.filter(d.match);
+    // most connected first (the canonical position of the rung), then roots before variations, then alphabetical
+    found.sort((a, b) => degree(b.id) - degree(a.id) || Number(!!a.data.pai) - Number(!!b.data.pai) || posName(a).localeCompare(posName(b), lang));
+    total += d.pts;
+    return {
+      id: d.id,
+      name: d.name,
+      pts: d.pts,
+      total,
+      end: false,
+      dom: found.length ? Math.max(...found.map(topDom)) : undefined,
+      members: found.map((p): Member => ({ name: posName(p), href: href.position(lang, p.id) })),
+    };
+  }),
+  {
+    id: 'finalizacao',
+    name: label(tipoLabel, 'finalizacao', lang),
+    pts: 0,
+    total,
+    end: true,
+    dom: 10,
+    members: g.techniques
+      .filter((t) => t.data.tipo === 'finalizacao')
+      .map((t): Member => ({ name: tx(t.data.nome, lang), href: href.technique(lang, t.id) })),
+  },
+];
+const note = (id: string) => s(`ladder.note.${id}` as HomeKey);
+const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<section class="section container" id="stub-DominanceLadder"><h2>DominanceLadder ({lang})</h2></section>
+
+<section class="ladder" id="ladder" data-ladder aria-labelledby="ladder-title">
+  <div class="container ladder__stage">
+    <div class="ladder__intro">
+      <p class="eyebrow">{s('ladder.eyebrow')}</p>
+      <h2 class="ladder__title" id="ladder-title">{s('ladder.title')}</h2>
+      <p class="ladder__lead">{s('ladder.lead')}</p>
+
+      <!-- scoreboard + current rung note: a visual summary of the list, shown only in the pinned view -->
+      <div class="board" aria-hidden="true">
+        <p class="eyebrow">{s('ladder.score')}</p>
+        <p class="board__score display">
+          <span class="board__num" data-score>0</span><span class="board__unit">{s('ladder.pts')}</span>
+          <span class="board__over">{s('ladder.over')}</span>
+        </p>
+        <div class="board__notes">
+          {rungs.map((r) => <p class:list={['board__note', { 'board__note--end': r.end }]} data-note>{note(r.id)}</p>)}
+        </div>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-live></p>
+    </div>
+
+    <div class="ladder__ladder" style={`--n:${rungs.length}`}>
+      <span class="ladder__rail" aria-hidden="true">
+        <span class="ladder__fill"></span>
+        <span class="ladder__track"><span class="ladder__marker"></span></span>
+      </span>
+      <ol class="ladder__list">
+        {rungs.map((r, i) => (
+          <li class:list={['rung', { 'rung--end': r.end }]} data-rung data-total={r.total} data-end={r.end ? '' : undefined}
+              data-live-text={r.end ? s('ladder.liveOver', { rung: r.name }) : s('ladder.live', { rung: r.name, score: r.total })}>
+            <span class="rung__index" aria-hidden="true">{pad(i)}</span>
+            <div class="rung__main">
+              <h3 class="rung__name">{r.name}</h3>
+              <p class="rung__note">{note(r.id)}</p>
+              <div class="rung__meta">
+                {r.dom !== undefined && (
+                  <span class="rung__meter" title={s('ladder.dominance', { n: r.dom })}>
+                    <span class="visually-hidden">{s('ladder.dominance', { n: r.dom })}</span>
+                    <span class="rung__ticks" aria-hidden="true">
+                      {Array.from({ length: 10 }, (_, k) => <i class:list={{ on: k < (r.dom ?? 0) }} />)}
+                    </span>
+                  </span>
+                )}
+                {r.members.length > 0 && (
+                  <ul class="rung__members">
+                    {r.members.slice(0, MAX_CHIPS).map((m) => <li><a class="chip" href={m.href}>{m.name}</a></li>)}
+                    {r.members.length > MAX_CHIPS && <li class="rung__more">{s('ladder.more', { n: r.members.length - MAX_CHIPS })}</li>}
+                  </ul>
+                )}
+              </div>
+            </div>
+            <div class="rung__score">
+              {r.end ? (
+                <>
+                  <span class="rung__end" aria-hidden="true"></span>
+                  <span class="rung__caption accent">{s('ladder.over')}</span>
+                </>
+              ) : (
+                <>
+                  <span class="rung__pts display">{r.pts > 0 ? `+${r.pts}` : '0'}</span>
+                  <span class="rung__caption">{r.pts > 0 ? s('ladder.total', { n: r.total }) : i === 0 ? s('ladder.start') : s('ladder.zero')}</span>
+                </>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/home/ladder';
+</script>
+
+<style>
+  .ladder { padding-block: var(--space-7); }
+  .ladder__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .ladder__title { font-size: var(--step-4); line-height: 1.04; margin-block: var(--space-3) var(--space-4); max-width: 12ch; }
+  .is-pinned .ladder__title { font-size: var(--step-3); }
+  .is-pinned .ladder__lead { font-size: var(--step-0); }
+  .ladder__lead { font-size: var(--step-1); line-height: 1.5; color: var(--muted); max-width: 36ch; }
+
+  /* ---- the ladder (static view: a vertical list, bottom rung first) ---- */
+  .ladder__ladder { --p: 0; position: relative; }
+  .ladder__list { list-style: none; padding: 0; display: flex; flex-direction: column; }
+  .ladder__rail { position: absolute; left: 1rem; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .ladder__fill, .ladder__track { display: none; }
+
+  .rung {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: var(--space-2) var(--space-3);
+    align-items: start;
+    padding: var(--space-4) 0 var(--space-4) 2.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  /* rung dot on the rail */
+  .rung::before {
+    content: '';
+    position: absolute;
+    left: calc(1rem - 4.5px);
+    top: calc(var(--space-4) + 0.8rem);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--text);
+  }
+  .rung--end::before { background: var(--red); border-color: var(--red); }
+  .rung__index { font-size: var(--step--1); font-weight: 600; letter-spacing: 0.12em; color: var(--muted); padding-top: 0.45rem; }
+  .rung__main { display: grid; gap: var(--space-2); }
+  .rung__name { font-size: var(--step-2); }
+  .rung--end .rung__name { color: var(--accent-text); }
+  .rung__note { color: var(--muted); max-width: 44ch; }
+  .rung__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+  .rung__ticks { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .rung__ticks i { width: 5px; height: 14px; border-radius: 1px; background: var(--line); }
+  .rung__ticks i.on { background: var(--text); }
+  .rung--end .rung__ticks i.on { background: var(--red); }
+  .rung__members { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .rung__more { font-size: var(--step--1); color: var(--muted); align-self: center; }
+  .rung__score { grid-column: 3; grid-row: 1; display: grid; justify-items: end; gap: 0.2rem; text-align: right; }
+  .rung__pts { font-size: var(--step-3); line-height: 0.9; }
+  .rung__caption { font-size: var(--step--1); color: var(--muted); white-space: nowrap; }
+  .rung__end { width: 1.6rem; height: 1.6rem; margin-block: 0.4rem; border-radius: 50%; background: var(--red); }
+
+  .board { display: none; }
+
+  /* ---- pinned view (wide screens, motion allowed; class added by JS) ---- */
+  .ladder.is-pinned { padding-block: 0 var(--space-6); }
+  .is-pinned .ladder__stage {
+    height: calc(100svh - var(--header-h));
+    align-items: center;
+    padding-block: var(--space-5);
+  }
+  .is-pinned .ladder__ladder {
+    --f: calc((0.5 + var(--p) * (var(--n) - 1)) / var(--n));
+    height: min(100%, 50rem);
+  }
+  .is-pinned .ladder__list { flex-direction: column-reverse; height: 100%; }
+  .is-pinned .rung {
+    flex: 1 1 0;
+    min-height: 0;
+    align-items: center;
+    padding-block: 0;
+    border-bottom: 0;
+    border-top: 1px solid var(--line);
+    transition: opacity 0.5s var(--ease-out);
+  }
+  .is-pinned .rung:not(.is-active):not(.is-past) { opacity: 0.32; }
+  .is-pinned .rung.is-past { opacity: 0.62; }
+  .is-pinned .rung::before { top: 50%; translate: 0 -50%; }
+  .is-pinned .rung.is-past::before, .is-pinned .rung.is-active::before { background: var(--text); }
+  .is-pinned .rung--end.is-active::before { background: var(--red); }
+  .is-pinned .rung__index, .is-pinned .rung__main { align-self: center; padding-top: 0; }
+  .is-pinned .rung__note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .is-pinned .rung__name { font-size: var(--step-2); transition: transform 0.6s var(--ease-out); transform-origin: left center; }
+  .is-pinned .rung.is-active .rung__name { transform: scale(1.12); }
+  .is-pinned .rung__score { align-self: center; }
+  .is-pinned .rung__main { gap: var(--space-1); }
+  .is-pinned .rung__meta { flex-wrap: nowrap; min-width: 0; }
+  .is-pinned .rung__members { flex-wrap: nowrap; overflow: hidden; min-width: 0; padding: 2px; }
+  .is-pinned .rung__members .chip { font-size: 0.75rem; padding: 0.2em 0.75em; }
+  .is-pinned .rung__members li { flex: none; }
+  .is-pinned .rung__pts { font-size: var(--step-2); }
+
+  .is-pinned .ladder__fill, .is-pinned .ladder__track { display: block; position: absolute; left: 0; top: 0; width: 1px; height: 100%; }
+  .is-pinned .ladder__fill { background: var(--text); transform-origin: bottom; transform: scaleY(var(--f)); }
+  .is-pinned .ladder__track { transform: translateY(calc(var(--f) * -100%)); }
+  .ladder__marker {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 21px;
+    height: 21px;
+    translate: -50% 50%;
+    border-radius: 50%;
+    background: var(--text);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--text) 14%, transparent);
+    transition: background-color 0.4s, box-shadow 0.4s;
+  }
+  .is-over .ladder__marker { background: var(--red); box-shadow: 0 0 0 8px color-mix(in srgb, var(--red) 25%, transparent); }
+
+  .is-pinned .board {
+    display: block;
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--text);
+  }
+  .board__score { position: relative; display: flex; align-items: baseline; gap: 0.15em; font-size: var(--step-4); line-height: 0.9; margin-top: var(--space-2); }
+  .board__num { font-variant-numeric: tabular-nums; transition: opacity 0.4s; }
+  .board__unit { font-size: 0.25em; color: var(--muted); }
+  .board__over {
+    position: absolute;
+    left: 0;
+    bottom: 0.08em;
+    font-size: 0.48em;
+    color: var(--accent-text);
+    opacity: 0;
+    transform: translateY(0.3em);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  .is-over .board__num, .is-over .board__unit { opacity: 0.08; }
+  .is-over .board__over { opacity: 1; transform: none; }
+  .board__notes { display: grid; margin-top: var(--space-4); max-width: 34ch; }
+  .board__note {
+    grid-area: 1 / 1;
+    font-size: var(--step-1);
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(0.6em);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  .board__note.is-active { opacity: 1; transform: none; }
+  .board__note--end { color: var(--accent-text); }
+
+  @media (max-width: 899.98px) {
+    .ladder__stage { grid-template-columns: 1fr; gap: var(--space-5); }
+  }
+  @media (max-width: 520px) {
+    .rung { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-1); }
+    .rung__index { grid-area: 1 / 1; padding-top: 0; }
+    .rung__main { grid-area: 2 / 1 / 3 / 3; }
+    .rung__score { grid-area: 1 / 2 / 3 / 3; align-self: start; }
+    .rung::before { top: calc(var(--space-4) + 0.3rem); }
+  }
+</style>

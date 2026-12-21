@@ -1,7 +1,263 @@
 ---
-// STUB — to be implemented.
-import type { Lang } from '../../i18n/ui';
+import { tx, type Lang } from '../../i18n/ui';
+import { label, modalidadeLabel, papelLabel, tipoLabel } from '../../i18n/terms';
+import { hs, lcFirst } from '../../i18n/home';
+import { loadGraph, parseState, type Papel } from '../../lib/graph';
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const s = hs(lang);
+const g = await loadGraph();
+
+// Canonical example: scissor sweep (closed guard bottom -> mount top), then armbar from mount ends the fight.
+// Falls back to ids/defaults so the section still renders if the content changes.
+const sweep = g.technique.get('raspagem-de-tesoura');
+const sweepTr = sweep?.data.transicoes ?? [];
+const from = parseState(sweepTr[0]?.de ?? 'guarda-fechada/baixo');
+const to = parseState(sweepTr[0]?.para ?? 'montada/cima');
+const pts = sweepTr[0]?.pontos ?? 2;
+const armbar = g.technique.get('armlock');
+const finishTr = armbar?.data.transicoes.find((t) => t.de === `${to.posicao}/${to.papel}`);
+
+const posName = (id: string) => tx(g.position.get(id)?.data.nome, lang) || id;
+const role = (p: string) => label(papelLabel, p, lang);
+const dominance = (id: string, papel: Papel) => g.position.get(id)?.data.papeis[papel]?.dominancia;
+
+const ex = {
+  a: posName(from.posicao),
+  aRole: role(from.papel),
+  aDom: dominance(from.posicao, from.papel),
+  b: posName(to.posicao),
+  bRole: role(to.papel),
+  t1: tx(sweep?.data.nome, lang) || 'raspagem-de-tesoura',
+  t1Type: label(tipoLabel, sweep?.data.tipo ?? 'raspagem', lang),
+  t2: tx(armbar?.data.nome, lang) || 'armlock',
+  t2Type: label(tipoLabel, 'finalizacao', lang),
+};
+// preconditions per modality (gi / no-gi): the same path needs different grips
+const requires = sweepTr.map((tr) => ({
+  mod: label(modalidadeLabel, tr.modalidade, lang),
+  grips: tr.exige.map((r) => tx(g.control.get(r.id)?.data.nome, lang) || r.id),
+})).filter((r) => r.grips.length);
+
+const stats = [
+  { n: g.positions.length, label: s('stats.positions') },
+  { n: g.techniques.length, label: s('stats.techniques') },
+  { n: g.transitions.length, label: s('stats.transitions') },
+  { n: g.controls.length, label: s('stats.controls') },
+];
+
+// diagram geometry (viewBox 440 × 640): state, edge, state, edge, end
+const VB = { w: 440, h: 640 };
+const seg1 = 'M70,60 C130,150 10,240 70,330';
+const seg2 = 'M70,330 C130,420 10,510 70,600';
+const full = `${seg1} C130,420 10,510 70,600`;
+const at = (y: number) => `top:${+((y / VB.h) * 100).toFixed(3)}%`;
 ---
-<section class="section container" id="stub-Concept"><h2>Concept ({lang})</h2></section>
+
+<section class="concept section" id="concept" data-concept aria-labelledby="concept-title">
+  <div class="container">
+    <header class="concept__head">
+      <p class="eyebrow">{s('concept.eyebrow')}</p>
+      <h2 id="concept-title" class="concept__title">{s('concept.title')}</h2>
+      <p class="concept__lead">{s('concept.lead')}</p>
+    </header>
+
+    <div class="concept__grid">
+      <div class="concept__aside">
+        <div class="diagram" role="img" aria-label={s('concept.diagram.label', { a: `${ex.a} (${ex.aRole})`, t1: ex.t1, b: `${ex.b} (${ex.bRole})`, t2: ex.t2 })}>
+          <svg class="diagram__svg" viewBox={`0 0 ${VB.w} ${VB.h}`} aria-hidden="true" focusable="false">
+            <path class="diagram__rail" d={full} />
+            <path class="diagram__trace" d={seg1} data-trace />
+            <path class="diagram__trace diagram__trace--end" d={seg2} data-trace />
+            <path class="diagram__motion" id="concept-motion" d={full} />
+            <circle class="diagram__node" cx="70" cy="60" r="9" data-step="1" />
+            <circle class="diagram__node" cx="70" cy="330" r="9" data-step="2" />
+            <circle class="diagram__end" cx="70" cy="600" r="13" data-step="3" />
+            <g class="diagram__dot" data-dot>
+              <circle r="16" class="diagram__dot-halo" />
+              <circle r="6" />
+            </g>
+          </svg>
+          <div class="diagram__label" style={at(60)} data-step="1">
+            <span class="diagram__name">{ex.a}</span>
+            <span class="diagram__meta"><span class="chip">{ex.aRole}</span>{ex.aDom !== undefined && s('concept.dominance', { n: ex.aDom })}</span>
+          </div>
+          <div class="diagram__label diagram__label--edge" style={at(195)} data-step="2">
+            <span class="diagram__tech">{ex.t1}</span>
+            <span class="diagram__meta">{ex.t1Type} · {s('concept.points', { n: pts })}</span>
+          </div>
+          <div class="diagram__label" style={at(330)} data-step="2">
+            <span class="diagram__name">{ex.b}</span>
+            <span class="diagram__meta"><span class="chip">{ex.bRole}</span></span>
+          </div>
+          <div class="diagram__label diagram__label--edge" style={at(465)} data-step="3">
+            <span class="diagram__tech">{ex.t2}</span>
+            <span class="diagram__meta">{ex.t2Type}</span>
+          </div>
+          <div class="diagram__label" style={at(600)} data-step="3">
+            <span class="diagram__name accent">{s('concept.end')}</span>
+          </div>
+        </div>
+      </div>
+
+      <ol class="concept__beats">
+        <li class="beat" data-beat>
+          <span class="beat__num display" aria-hidden="true">01</span>
+          <p class="eyebrow">{s('concept.beat1.kicker')}</p>
+          <h3 class="beat__title">{s('concept.beat1.title')}</h3>
+          <p class="beat__body">{s('concept.beat1.body', { pos: ex.a })}</p>
+          <p class="beat__example"><span class="chip">{ex.a} · {ex.aRole}</span></p>
+        </li>
+        <li class="beat" data-beat>
+          <span class="beat__num display" aria-hidden="true">02</span>
+          <p class="eyebrow">{s('concept.beat2.kicker')}</p>
+          <h3 class="beat__title">{s('concept.beat2.title')}</h3>
+          <p class="beat__body">
+            {s('concept.beat2.body', {
+              tech: lcFirst(ex.t1), from: lcFirst(ex.a), fromRole: lcFirst(ex.aRole), to: lcFirst(ex.b), toRole: lcFirst(ex.bRole), pts,
+            })}
+          </p>
+          {requires.length > 0 && (
+            <dl class="beat__requires">
+              {requires.map((r) => (
+                <div>
+                  <dt class="eyebrow">{s('concept.beat2.requires')} · {r.mod}</dt>
+                  <dd>{r.grips.map((grip) => <span class="chip">{grip}</span>)}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </li>
+        <li class="beat" data-beat>
+          <span class="beat__num display" aria-hidden="true">03</span>
+          <p class="eyebrow">{s('concept.beat3.kicker')}</p>
+          <h3 class="beat__title">{ex.t2Type}</h3>
+          <p class="beat__body">{s('concept.beat3.body', { from: lcFirst(ex.b), tech: finishTr ? lcFirst(ex.t2) : ex.t2 })}</p>
+          <p class="beat__example"><span class="chip chip--end">{ex.t2} → {s('concept.end')}</span></p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="stats" aria-labelledby="stats-title">
+      <h3 class="eyebrow stats__title" id="stats-title">{s('stats.title')}</h3>
+      <dl class="stats__grid">
+        {stats.map((st) => (
+          <div class="stat">
+            <dt class="stat__label">{st.label}</dt>
+            <dd class="stat__num display"><span aria-hidden="true" data-count>{st.n}</span><span class="visually-hidden">{st.n}</span></dd>
+          </div>
+        ))}
+      </dl>
+      <p class="stats__note muted">{s('stats.note')}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/home/concept';
+</script>
+
+<style>
+  .concept { padding-block: var(--space-8) var(--space-7); }
+  .concept__head {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: 'eyebrow eyebrow' 'title lead';
+    gap: var(--space-3) var(--space-6);
+    align-items: end;
+    margin-bottom: var(--space-7);
+  }
+  .concept__head .eyebrow { grid-area: eyebrow; }
+  .concept__title { grid-area: title; font-size: var(--step-4); line-height: 1.04; max-width: 12ch; }
+  .concept__lead { grid-area: lead; font-size: var(--step-0); line-height: 1.6; color: var(--muted); }
+
+  .concept__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .concept__aside {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-5));
+  }
+
+  /* ---- diagram ---- */
+  .diagram {
+    position: relative;
+    aspect-ratio: 440 / 640;
+    width: min(100%, calc((100svh - var(--header-h) - 2 * var(--space-5)) * 440 / 640));
+  }
+  .diagram__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .diagram__rail { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+  .diagram__trace { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+  .diagram__trace--end { stroke: var(--red); }
+  .diagram__motion { fill: none; stroke: none; }
+  .diagram__node { fill: var(--bg); stroke: var(--text); stroke-width: 2.5; }
+  .diagram__end { fill: var(--red); }
+  .diagram__dot { fill: var(--text); visibility: hidden; }
+  .diagram__dot-halo { opacity: 0.16; }
+
+  .diagram__label {
+    position: absolute;
+    left: 28%;
+    right: 0;
+    translate: 0 -50%;
+    display: grid;
+    gap: 0.35em;
+  }
+  .diagram__name { font-family: var(--font-display); text-transform: uppercase; font-size: var(--step-2); line-height: 1; }
+  .diagram__tech { font-weight: 600; font-size: var(--step-0); line-height: 1.2; }
+  .diagram__label--edge { padding-left: var(--space-3); border-left: 1px solid var(--line); }
+  .diagram__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em; font-size: var(--step--1); color: var(--muted); }
+  .diagram__meta .chip { cursor: default; color: var(--text); }
+
+  /* scroll-synced highlighting (class added by JS on wide screens only) */
+  .is-synced [data-step] { transition: opacity 0.6s var(--ease-out); }
+  .is-synced .diagram__label[data-step]:not(.is-on) { opacity: 0.25; }
+  .is-synced circle[data-step]:not(.is-on) { opacity: 0.35; }
+
+  /* ---- beats ---- */
+  .concept__beats { list-style: none; padding: 0; display: grid; }
+  .beat {
+    position: relative;
+    min-height: 72svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--line);
+    transition: opacity 0.6s var(--ease-out);
+  }
+  .is-synced .beat:not(.is-on) { opacity: 0.28; }
+  .beat__num { font-size: var(--step-2); color: var(--muted); line-height: 1; }
+  .beat__title { font-size: var(--step-3); line-height: 1.04; }
+  .beat__body { font-size: var(--step-1); line-height: 1.5; max-width: 34ch; }
+  .beat__example { margin-top: var(--space-2); }
+  .beat .chip { cursor: default; }
+  .chip--end { border-color: var(--red); color: var(--accent-text); }
+  .beat__requires { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
+  .beat__requires dd { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+  /* ---- stats ---- */
+  .stats { margin-top: var(--space-7); border-top: 1px solid var(--text); padding-top: var(--space-4); }
+  .stats__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-5); }
+  .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2); }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: var(--space-4); }
+  .stat__num { font-size: var(--step-5); line-height: 0.85; font-variant-numeric: tabular-nums; }
+  .stat__label { font-size: var(--step--1); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .stats__note { margin-top: var(--space-5); }
+
+  @media (max-width: 899.98px) {
+    .concept { padding-block: var(--space-7) var(--space-6); }
+    .concept__head { grid-template-columns: 1fr; grid-template-areas: 'eyebrow' 'title' 'lead'; margin-bottom: var(--space-5); }
+    .concept__grid { grid-template-columns: 1fr; gap: var(--space-4); }
+    .concept__aside { position: static; }
+    .diagram { width: 100%; max-width: 26rem; }
+    .beat { min-height: 0; padding-block: var(--space-5); }
+    .stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); }
+    .stat + .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+  }
+</style>

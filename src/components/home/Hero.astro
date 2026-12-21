@@ -1,7 +1,249 @@
 ---
-// STUB — to be implemented.
-import type { Lang } from '../../i18n/ui';
+import { href, tx, type Lang } from '../../i18n/ui';
+import { label, tipoLabel } from '../../i18n/terms';
+import { hs } from '../../i18n/home';
+import { loadGraph } from '../../lib/graph';
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const s = hs(lang);
+const g = await loadGraph();
+const name = (id: string) => tx(g.position.get(id)?.data.nome, lang) || id;
+
+// The map, in viewBox units (800 × 720). Nodes are real positions, climbing bottom-left -> top-right.
+const W = 800, H = 720;
+const nodes = [
+  { id: 'em-pe', x: 80, y: 640 },
+  { id: 'guarda-fechada', x: 210, y: 470 },
+  { id: 'meia-guarda', x: 430, y: 600 },
+  { id: '100kg', x: 530, y: 410 },
+  { id: 'montada', x: 690, y: 300 },
+  { id: 'costas', x: 460, y: 230 },
+].filter((n) => g.position.has(n.id));
+const finish = { x: 650, y: 90 };
+
+// Every map line is first a piece of the belt (`belt`), then morphs into its edge (`d`) on scroll.
+// `end` = a terminal transition (submission): those come from the red bar (ponteira) and stay red.
+const edges = [
+  { d: 'M80,640 C90,560 140,500 210,470', belt: 'M30,230 L30,300 Q182,329 335,334' },
+  { d: 'M210,470 C320,330 560,260 690,300', belt: 'M30,230 Q182,259 335,264' },
+  { d: 'M690,300 C620,250 540,225 460,230', belt: 'M465,264 Q618,259 770,230' },
+  { d: 'M530,410 C590,390 650,350 690,300', belt: 'M465,334 Q618,329 770,300 L770,230' },
+  { d: 'M530,410 C500,340 470,290 460,230', belt: 'M352,243 L448,237 Q462,236 463,250 L467,342 Q468,356 454,357 L356,363 Q342,364 341,350 L337,257 Q336,244 352,243 Z' },
+  { d: 'M210,470 C300,480 380,520 430,600', belt: 'M346,296 Q404,282 462,290' },
+  { d: 'M80,640 C200,670 330,650 430,600', belt: 'M345,352 C322,440 282,530 238,612 L300,632 C344,545 384,450 398,360' },
+  { d: 'M430,600 C470,540 500,470 530,410', belt: 'M404,360 C420,450 468,548 506,642 L566,626 C528,530 486,440 458,354' },
+  { d: 'M460,230 C520,170 590,120 650,90', belt: 'M470,557 L531,541', end: true },
+  { d: 'M690,300 C700,220 680,150 650,90', belt: 'M531,541 L552,592', end: true },
+  { d: 'M210,470 C190,300 420,110 650,90', belt: 'M492,608 L552,592', end: true },
+];
+// order in which the belt pieces turn into lines (indexes into `edges`): tails, red bar, knot, band
+const untie = [6, 7, 8, 9, 10, 4, 5, 1, 2, 0, 3];
+const finishDot = { d: 'M636,90 A14,14 0 1,0 664,90 A14,14 0 1,0 636,90 Z', belt: 'M470,557 L531,541 L552,592 L492,608 Z' };
+
+const pct = (v: number, of: number) => `${+((v / of) * 100).toFixed(3)}%`;
+const finishLabel = label(tipoLabel, 'finalizacao', lang);
+const mapLabel = s('hero.map.label', { list: [...nodes.map((n) => name(n.id)), finishLabel].join(' → ') });
 ---
-<section class="section container" id="stub-Hero"><h2>Hero ({lang})</h2></section>
+
+<script is:inline>
+  // Before the hero paints: opt into intro animations (CSS hides animated parts until JS starts them).
+  // Failsafe: if the module never runs, show everything anyway.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const h = document.documentElement;
+    h.classList.add('home-anim');
+    setTimeout(() => h.classList.contains('home-ready') || h.classList.remove('home-anim'), 4000);
+  }
+</script>
+
+<section class="hero" id="hero" data-hero aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow" data-intro>{s('hero.eyebrow')}</p>
+      <h1 class="hero__title" id="hero-title" data-intro>
+        <span class="hero__line">{s('hero.title.1')}</span>
+        <span class="hero__line hero__line--outline">{s('hero.title.2')}</span>
+      </h1>
+      <p class="hero__lead" data-intro>{s('hero.lead')}</p>
+      <div class="hero__ctas" data-intro>
+        <a class="btn btn--primary" href="#explorer">
+          {s('hero.cta.explore')}
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </a>
+        <a class="btn" href={href.techniques(lang)}>
+          {s('hero.cta.techniques')}
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+        </a>
+      </div>
+    </div>
+
+    <figure class="hero__figure" data-intro>
+      <div class="hero__map" role="img" aria-label={mapLabel}>
+        <svg class="hero__svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+          <!-- belt body: only shown while animating (the static/no-JS view is the finished map) -->
+          <g class="hero__belt" data-belt-out>
+            <g data-belt-in>
+              <path class="hero__belt-fill" d="M30,230 Q400,300 770,230 L770,300 Q400,370 30,300 Z" />
+              <path class="hero__stitch" d="M40,246 Q400,316 760,246" />
+              <path class="hero__stitch" d="M40,284 Q400,354 760,284" />
+              <path class="hero__belt-fill" d="M345,352 C322,440 282,530 238,612 L300,632 C344,545 384,450 398,360 Z" />
+              <path class="hero__belt-fill" d="M404,360 C420,450 468,548 506,642 L566,626 C528,530 486,440 458,354 Z" />
+              <path class="hero__belt-fill" d="M352,243 L448,237 Q462,236 463,250 L467,342 Q468,356 454,357 L356,363 Q342,364 341,350 L337,257 Q336,244 352,243 Z" />
+            </g>
+          </g>
+          {edges.map((e, i) => (
+            <path class:list={['hero__edge', { 'hero__edge--end': e.end }]} d={e.d} data-belt={e.belt} data-seq={untie.indexOf(i)} vector-effect="non-scaling-stroke" />
+          ))}
+          <path class="hero__finish" d={finishDot.d} data-belt={finishDot.belt} />
+        </svg>
+        {nodes.map((n, i) => (
+          <span class="hero__node" style={`left:${pct(n.x, W)};top:${pct(n.y, H)}`} data-order={i}>{name(n.id)}</span>
+        ))}
+        <span class="hero__node hero__node--end" style={`left:${pct(finish.x, W)};top:${pct(finish.y - 44, H)}`}>{finishLabel}</span>
+      </div>
+      <figcaption class="hero__caption">{s('hero.caption')}</figcaption>
+    </figure>
+  </div>
+
+  <div class="hero__cue" data-cue-out aria-hidden="true">
+    <span class="hero__cue-inner" data-cue-in><span class="hero__cue-line"></span>{s('hero.scroll')}</span>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/home/hero';
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: calc(100svh - var(--header-h));
+    display: grid;
+    align-items: center;
+    padding-block: var(--space-5) var(--space-6);
+  }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+  .hero__copy { position: relative; z-index: 1; }
+  .hero__eyebrow { display: flex; align-items: center; gap: 0.9em; }
+  .hero__eyebrow::before { content: ''; width: 2.5em; height: 1px; background: currentColor; }
+
+  .hero__title {
+    font-size: min(var(--step-5), 10.2vw);
+    line-height: 0.98; /* room for Portuguese accents (É, Ó) between the lines */
+    letter-spacing: -0.005em;
+    margin-block: var(--space-4) var(--space-5);
+  }
+  /* each line clips its own chars for the reveal; padding keeps accents (É, Ó) inside the clip */
+  .hero__line { display: block; overflow: clip; padding-block: 0.2em 0.04em; margin-block: -0.2em -0.04em; }
+  .hero__line--outline { color: transparent; -webkit-text-stroke: max(1.5px, 0.022em) var(--text); }
+
+  .hero__lead { font-size: var(--step-1); line-height: 1.45; max-width: 34ch; color: var(--muted); }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+  .hero__ctas svg { transition: transform 0.3s var(--ease-out); }
+  .hero__ctas a:hover svg { transform: translate(2px, 2px); }
+  .hero__ctas a + a:hover svg { transform: translateX(3px); }
+
+  .hero__figure { position: relative; }
+  .hero__map {
+    position: relative;
+    aspect-ratio: 800 / 720;
+    width: min(100%, calc((100svh - var(--header-h) - 2 * var(--space-6)) * 800 / 720));
+    margin-inline: auto;
+  }
+  /* tatame grid under the map, fading at the edges */
+  .hero__map::before {
+    content: '';
+    position: absolute;
+    inset: -4%;
+    background-image: radial-gradient(circle, var(--line) 1.1px, transparent 1.6px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(closest-side, #000 30%, transparent);
+    -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .hero__svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+
+  .hero__belt { display: none; }
+  .hero__belt-fill { fill: var(--belt-black); stroke: none; }
+  .hero__stitch { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 6; opacity: 0.55; vector-effect: non-scaling-stroke; }
+
+  .hero__edge { fill: none; stroke: var(--text); stroke-width: 1.5px; stroke-opacity: 0.5; stroke-linecap: round; stroke-linejoin: round; }
+  .hero__edge--end { stroke: var(--red); stroke-opacity: 1; }
+  .hero__finish { fill: var(--red); }
+
+  .hero__node {
+    position: absolute;
+    translate: -50% -50%;
+    padding: 0.4em 0.85em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: clamp(0.62rem, 0.5rem + 0.4vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .hero__node--end { border-color: transparent; background: none; color: var(--accent-text); }
+
+  .hero__caption {
+    margin-top: var(--space-3);
+    text-align: center;
+    font-size: var(--step--1);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .hero__cue {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-4);
+    translate: -50% 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero__cue-inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+  .hero__cue-line { width: 1px; height: 40px; background: var(--line); position: relative; overflow: hidden; }
+  .hero__cue-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--text);
+    transform-origin: top;
+    animation: cue 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  }
+  @keyframes cue {
+    0% { transform: scaleY(0); transform-origin: top; }
+    45% { transform: scaleY(1); transform-origin: top; }
+    55% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* Animated mode (JS + motion allowed): hide what the intro reveals, show the belt. */
+  :global(.home-anim) [data-intro] { visibility: hidden; }
+  :global(.home-anim) .hero__belt { display: inline; }
+
+  @media (max-width: 899.98px) {
+    .hero { min-height: 0; padding-block: var(--space-4) var(--space-7); }
+    /* narrow: title, then the belt (so the signature graphic is on the first screen), then lead + CTAs */
+    .hero__inner { grid-template-columns: 1fr; gap: 0; }
+    .hero__copy { display: contents; }
+    .hero__eyebrow { order: 1; }
+    .hero__title { order: 2; font-size: min(21.5vw, 9rem); margin-bottom: var(--space-3); }
+    .hero__figure { order: 3; }
+    .hero__lead { order: 4; margin-top: var(--space-4); }
+    .hero__ctas { order: 5; }
+    .hero__map { width: min(100%, 34rem); }
+    .hero__cue { display: none; }
+  }
+</style>
