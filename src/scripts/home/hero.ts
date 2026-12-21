@@ -1,10 +1,14 @@
 // Hero: the belt draws itself on load, then unties into the map as you scroll.
 // Static markup is the finished map; here we rewind every line to its belt shape first.
 import { gsap, SplitText, reducedMotion } from '../motion';
-import { headerOffset } from './shared';
+import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin';
+import { headerOffset, NO_PIN_MQ, PIN_MQ } from './shared';
+
+gsap.registerPlugin(MorphSVGPlugin); // home only, so not in motion.ts
 
 const root = document.querySelector<HTMLElement>('[data-hero]');
-if (root && !reducedMotion) init(root);
+// home-anim gone = the 4s failsafe already showed the static map: don't rewind and replay it
+if (root && !reducedMotion && document.documentElement.classList.contains('home-anim')) init(root);
 document.documentElement.classList.add('home-ready');
 
 function init(root: HTMLElement) {
@@ -43,7 +47,7 @@ function init(root: HTMLElement) {
 
   // ---- scroll: the belt unties into the map ----
   const mm = gsap.matchMedia();
-  mm.add({ desktop: '(min-width: 900px)', mobile: '(max-width: 899.98px)' }, (ctx) => {
+  mm.add({ desktop: PIN_MQ, mobile: NO_PIN_MQ }, (ctx) => {
     const desktop = !!ctx.conditions?.desktop;
     const tl = gsap.timeline({
       defaults: { ease: 'power3.inOut' },

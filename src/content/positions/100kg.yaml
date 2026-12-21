@@ -3,3 +3,6 @@ categoria: controle
 apelidos: [Cem quilos, Cem kilos, Side mount]
 papeis: { cima: { dominancia: 7 }, baixo: { dominancia: 2 } }
 controles_definidores: [cross-face, underhook]
+videos:
+  - { youtube: PmNolcuJZGw, inicio: "3:22", fim: "5:12", canal: "Neuro Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "O que o 100kg controla: cabeça e linha dos ombros. Não fique de costas no chão", en: "What side control controls: head and shoulder line. Don't stay flat on your back" } }
+  - { youtube: PmNolcuJZGw, inicio: "14:23", fim: "17:53", canal: "Neuro Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Controle por cima: base em pirâmide, avançar na linha e travar o braço livre", en: "Top control: pyramid base, advance along the line and trap the free arm" } }

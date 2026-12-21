@@ -6,17 +6,17 @@ transicoes:
     modalidade: kimono
     de: guarda-fechada/baixo
     para: montada/cima
-    pontos: 2
+    pontos: 6 # IBJJF: 2 (sweep) + 4 (mount held 3 s)
     exige: [pegada-manga, pegada-gola]
   - id: raspagem-de-tesoura-sem-kimono
     modalidade: sem-kimono
     de: guarda-fechada/baixo
     para: montada/cima
-    pontos: 2
+    pontos: 6 # IBJJF: 2 (sweep) + 4 (mount held 3 s)
     exige: [controle-punho, collar-tie]
 passos:
   - texto: { pt: Abra a guarda e saia com o quadril para o lado, en: Open the guard and shrimp your hips to the side }
-    detalhe: { pt: Fique de lado, nunca de costas no chão, en: Stay on your side, never flat on your back }
+    detalhe: { pt: "Fique de lado, nunca de costas no chão", en: "Stay on your side, never flat on your back" }
   - texto: { pt: Atravesse a canela de cima na barriga do oponente, en: Slide your top shin across their belly }
     detalhe: { pt: A canela funciona como trava e mantém a distância, en: The shin works as a frame and keeps distance }
   - texto: { pt: Perna de baixo no chão atrás do joelho dele, en: Bottom leg on the mat behind their knee }
@@ -24,5 +24,6 @@ passos:
     detalhe: { pt: Puxar o peso dele para cima de você é o que faz a raspagem funcionar, en: Pulling their weight onto you is what makes the sweep work }
     erro: { pt: Chutar sem desequilibrar antes, en: Kicking without breaking their balance first }
   - texto: { pt: Acompanhe o giro e chegue na montada, en: Follow the roll and come up to mount }
+    detalhe: { pt: "6 pontos: 2 da raspagem + 4 da montada, estabilizada por 3 s", en: "6 points: 2 for the sweep + 4 for the mount, held for 3 s" }
 encadeia: [raspagem-de-quadril]
 midia: { animacao: raspagem-de-tesoura }

@@ -15,3 +15,6 @@ passos:
     erro: { pt: "Curvar as costas para alcançar o pé em vez de dobrar os joelhos", en: "Bending at the waist to reach the foot instead of bending your knees" }
   - texto: { pt: "Puxe o tornozelo enquanto empurra a cabeça dele para trás com a amarração", en: "Pull the ankle as you drive their head back with the collar tie" }
   - texto: { pt: "Ele cai sentado: segure o pé e já trabalhe a passagem", en: "They fall onto their seat: keep the foot and start passing" }
+midia:
+  videos:
+    - { youtube: L-67nqfrQvg, inicio: "0:54", fim: "3:25", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: queda-de-tornozelo, titulo: { pt: "Catada de tornozelo: faça ele travar, joelho no chão, mão no tornozelo e empurre o rosto", en: "Ankle pick: get them to stiffen, knee down, hand on the ankle and push the face" } }

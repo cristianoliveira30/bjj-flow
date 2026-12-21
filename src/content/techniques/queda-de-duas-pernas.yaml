@@ -18,3 +18,6 @@ passos:
     detalhe: { pt: "Para os 2 pontos ele precisa cair de costas, sentado ou de lado e você estabilizar por cima por 3 segundos", en: "To score 2 they must land on their back, seat or side and you must stabilize on top for 3 seconds" }
 contras: [guilhotina]
 encadeia: [queda-de-uma-perna]
+midia:
+  videos:
+    - { youtube: L-67nqfrQvg, inicio: "6:32", fim: "9:36", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: queda-de-duas-pernas, titulo: { pt: "Double leg (baiana): aproximação, mudança de nível, com e sem joelho no tatame", en: "Double leg: entry, level change, with and without the knee on the mat" } }

@@ -58,7 +58,7 @@ const chars = Math.max(...f('title').split(/\s+/).map((w) => w.length)) + 1;
 <style>
   .fu-layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-6); align-items: start; }
   .fu-body { min-width: 0; }
-  .fu-body :global(.fu-section) { padding-block: var(--space-6); scroll-margin-top: calc(var(--header-h) + var(--space-3)); }
+  .fu-body :global(.fu-section) { padding-block: var(--space-6); }
   .fu-body :global(.fu-section + .fu-section) { border-top: 1px solid var(--line); }
   .fu-body :global(.fu-head) { margin-bottom: var(--space-5); }
   .fu-body :global(.fu-sub) { font-size: var(--step-2); margin-top: var(--space-6); }
@@ -68,6 +68,6 @@ const chars = Math.max(...f('title').split(/\s+/).map((w) => w.length)) + 1;
   @media (max-width: 960px) {
     .fu-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
     /* below the sticky TOC strip */
-    .fu-body :global(.fu-section) { scroll-margin-top: calc(var(--header-h) + 3.5rem); }
+    .fu-body :global(.fu-section) { scroll-margin-top: calc(3.5rem - var(--space-3)); /* extra room for the sticky mobile Toc */ }
   }
 </style>

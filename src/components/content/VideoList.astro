@@ -13,6 +13,7 @@ const note = lang === 'en' && videos.some((v) => v.idioma === 'pt') ? p('vid.enN
 
 {note && <p class="vid-note muted">{note}</p>}
 <ul class="vid-grid" role="list">
+  {/* #video-i anchors: lib/client-graph.ts and tecnicas/[id].astro use the same source-order index; change together if sorting */}
   {videos.map((v, i) => <li data-reveal><VideoEmbed video={v} lang={lang} id={`${prefix}-${i}`} /></li>)}
 </ul>
 

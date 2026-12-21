@@ -5,7 +5,7 @@
    0.48em ≈ widest average Anton uppercase advance. */
 .c-hero-title {
   font-size: min(var(--step-5), calc(100cqi / (var(--chars, 8) * 0.48)));
-  line-height: 0.86; margin-block: 0.22em var(--space-5); hyphens: manual; /* top room for accents (É, Ã) */
+  line-height: 1; margin-block: 0 var(--space-5); hyphens: manual; /* 1.0: room for accents (É, Ã) on every line */
 }
 .c-crumbs + .eyebrow { margin-top: var(--space-4); }
 .c-lead { font-size: var(--step-1); line-height: 1.45; max-width: 38ch; }

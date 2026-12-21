@@ -5,7 +5,7 @@ RUN npm i -g pnpm@12.30.1
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
-RUN pnpm build
+RUN pnpm test && pnpm build
 
 # Serve: plain nginx, only the static files
 FROM nginx:1.29-alpine

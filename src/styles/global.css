@@ -90,14 +90,18 @@ body::after {
 img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 2px; }
+/* sticky header: every in-page anchor lands below it (Lenis reads this too) */
+html { scroll-padding-top: calc(var(--header-h) + var(--space-3)); }
+/* the hidden attribute must win over component display rules (filters, tabs, explorer) */
+[hidden] { display: none !important; }
 ::selection { background: var(--red); color: var(--on-belt); }
 
 h1, h2, h3, .display {
   font-family: var(--font-display);
   font-weight: 400;
   text-transform: uppercase;
-  line-height: 0.95;
+  line-height: 1.02; /* below ~1 Anton accents (Â, É) hit the line above */
   letter-spacing: 0.01em;
   text-wrap: balance;
 }
@@ -152,5 +156,5 @@ p { text-wrap: pretty; max-width: 65ch; }
 
 /* Anything with [data-reveal] starts visible; JS opts it into animation. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

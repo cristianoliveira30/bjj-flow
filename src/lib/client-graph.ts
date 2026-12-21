@@ -1,6 +1,6 @@
 // Build-time: turns the content graph into a small, already-localized JSON for the browser.
 // The client never sees { pt, en } pairs or ids it can't resolve; everything is ready to print.
-import { allStates, loadGraph, outgoing, parseState, type Graph, type Papel } from './graph';
+import { allStates, loadGraph, outgoing, parseState, type Graph } from './graph';
 import { href, tx, type Lang } from '../i18n/ui';
 import { alvoLabel, categoriaLabel, categoriaOrder, finalizacaoTipoLabel, label, modalidadeLabel, papelLabel, tipoPlural } from '../i18n/terms';
 import { explorerStrings } from '../i18n/explorer';
@@ -10,7 +10,6 @@ export type Mod = 'kimono' | 'sem-kimono' | 'ambos';
 export interface ClientState {
   id: string; // "guarda-fechada/baixo"
   pos: string;
-  role: Papel;
   name: string;
   roleLabel: string;
   cat: string;
@@ -23,7 +22,6 @@ export interface ClientState {
 
 export interface ClientExit {
   id: string;
-  tech: string;
   name: string;
   tipo: string;
   to: string | null; // null = submission
@@ -57,7 +55,6 @@ export function toClientGraph(g: Graph, lang: Lang): ClientGraph {
     states[id] = {
       id,
       pos: posicao,
-      role: papel,
       name: tx(p.data.nome, lang),
       roleLabel: label(papelLabel, papel, lang),
       cat: p.data.categoria,
@@ -76,7 +73,6 @@ export function toClientGraph(g: Graph, lang: Lang): ClientGraph {
     const vi = tech.midia.videos.findIndex((v) => v.transicao === tr.id);
     (exits[tr.de] ??= []).push({
       id: tr.id,
-      tech: tr.tecnica,
       name: tx(tech.nome, lang),
       tipo: tech.tipo,
       to: tr.para,

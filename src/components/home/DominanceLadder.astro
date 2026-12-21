@@ -10,9 +10,10 @@ const s = hs(lang);
 const g = await loadGraph();
 
 const posName = (p: Position) => tx(p.data.nome, lang);
-const nameOf = (id: string, fallback: string) => {
+const nameOf = (id: string) => {
   const p = g.position.get(id);
-  return p ? posName(p) : fallback;
+  if (!p) throw new Error(`DominanceLadder: posição "${id}" não existe`);
+  return posName(p);
 };
 // dominance of the player climbing: top / attacker / neutral role
 const topDom = (p: Position) => {
@@ -26,12 +27,12 @@ const degree = (id: string) =>
 // Curated canonical order; membership comes from the data (category + top dominance), so new
 // positions land on the right rung by themselves. Points: IBJJF scoring for reaching the rung.
 const defs: { id: string; name: string; pts: number; match: (p: Position) => boolean }[] = [
-  { id: 'em-pe', name: nameOf('em-pe', 'Em pé'), pts: 0, match: (p) => p.data.categoria === 'em-pe' },
+  { id: 'em-pe', name: nameOf('em-pe'), pts: 0, match: (p) => p.data.categoria === 'em-pe' },
   { id: 'guarda', name: s('ladder.guard'), pts: 2, match: (p) => p.data.categoria === 'guarda' },
-  { id: 'meia-guarda', name: nameOf('meia-guarda', 'Meia-guarda'), pts: 0, match: (p) => p.data.categoria === 'meia-guarda' },
+  { id: 'meia-guarda', name: nameOf('meia-guarda'), pts: 0, match: (p) => p.data.categoria === 'meia-guarda' },
   { id: 'passagem', name: label(tipoLabel, 'passagem', lang), pts: 3, match: (p) => p.data.categoria === 'controle' && topDom(p) < 8 },
-  { id: 'montada', name: nameOf('montada', 'Montada'), pts: 4, match: (p) => p.data.categoria === 'controle' && topDom(p) >= 8 },
-  { id: 'costas', name: nameOf('costas', 'Costas'), pts: 4, match: (p) => p.data.categoria === 'costas' },
+  { id: 'montada', name: nameOf('montada'), pts: 4, match: (p) => p.data.categoria === 'controle' && topDom(p) >= 8 },
+  { id: 'costas', name: nameOf('costas'), pts: 4, match: (p) => p.data.categoria === 'costas' },
 ];
 
 const MAX_CHIPS = 3;
@@ -49,7 +50,6 @@ const rungs = [
       pts: d.pts,
       total,
       end: false,
-      dom: found.length ? Math.max(...found.map(topDom)) : undefined,
       members: found.map((p): Member => ({ name: posName(p), href: href.position(lang, p.id) })),
     };
   }),
@@ -59,7 +59,6 @@ const rungs = [
     pts: 0,
     total,
     end: true,
-    dom: 10,
     members: g.techniques
       .filter((t) => t.data.tipo === 'finalizacao')
       .map((t): Member => ({ name: tx(t.data.nome, lang), href: href.technique(lang, t.id) })),
@@ -104,14 +103,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
               <h3 class="rung__name">{r.name}</h3>
               <p class="rung__note">{note(r.id)}</p>
               <div class="rung__meta">
-                {r.dom !== undefined && (
-                  <span class="rung__meter" title={s('ladder.dominance', { n: r.dom })}>
-                    <span class="visually-hidden">{s('ladder.dominance', { n: r.dom })}</span>
-                    <span class="rung__ticks" aria-hidden="true">
-                      {Array.from({ length: 10 }, (_, k) => <i class:list={{ on: k < (r.dom ?? 0) }} />)}
-                    </span>
-                  </span>
-                )}
                 {r.members.length > 0 && (
                   <ul class="rung__members">
                     {r.members.slice(0, MAX_CHIPS).map((m) => <li><a class="chip" href={m.href}>{m.name}</a></li>)}
@@ -191,10 +182,6 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   .rung--end .rung__name { color: var(--accent-text); }
   .rung__note { color: var(--muted); max-width: 44ch; }
   .rung__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
-  .rung__ticks { display: inline-flex; gap: 3px; vertical-align: middle; }
-  .rung__ticks i { width: 5px; height: 14px; border-radius: 1px; background: var(--line); }
-  .rung__ticks i.on { background: var(--text); }
-  .rung--end .rung__ticks i.on { background: var(--red); }
   .rung__members { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .rung__more { font-size: var(--step--1); color: var(--muted); align-self: center; }
   .rung__score { grid-column: 3; grid-row: 1; display: grid; justify-items: end; gap: 0.2rem; text-align: right; }

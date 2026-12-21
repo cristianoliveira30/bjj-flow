@@ -301,7 +301,8 @@ export function initExplorer(root: HTMLElement) {
     else if (d.switch) switchSide(d.switch);
     else if (d.goto) jump(steps.slice(0, +d.goto + 1));
     else if (d.mode) setMode(d.mode as Mod);
-    else if ('showAll' in d) setMode('ambos');
+    // the button is re-rendered away: move focus to the now-pressed mode button
+    else if ('showAll' in d) { setMode('ambos'); modeBtns.find((b) => b.dataset.mode === 'ambos')?.focus(); }
     else if ('again' in d || 'exRestart' in d) restart();
     else if ('undo' in d || 'exUndo' in d) {
       // keep focus on the toolbar Back button while it stays usable
@@ -324,6 +325,7 @@ export function initExplorer(root: HTMLElement) {
   // Playing changes the section's height; triggers further down the page must re-measure.
   let refreshTimer = 0;
   new ResizeObserver(() => {
+    if (!gsap.isTweening(dot)) placeDot(dotTarget()); // crumbs reflow on resize / font swap
     clearTimeout(refreshTimer);
     refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
   }).observe(app);

@@ -1,7 +1,7 @@
 // Dominance ladder: on wide screens (motion allowed) the section pins and a marker climbs the rungs
 // while the scoreboard accumulates. Elsewhere it stays a plain vertical list.
 import { gsap, reducedMotion } from '../motion';
-import { headerOffset } from './shared';
+import { headerOffset, PIN_MQ } from './shared';
 
 const root = document.querySelector<HTMLElement>('[data-ladder]');
 if (root && !reducedMotion) init(root);
@@ -37,7 +37,7 @@ function init(root: HTMLElement) {
   };
 
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 900px)', () => {
+  mm.add(PIN_MQ, () => {
     root.classList.add('is-pinned');
     setActive(0, false);
     const tl = gsap.timeline({

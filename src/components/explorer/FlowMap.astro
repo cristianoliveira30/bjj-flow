@@ -91,7 +91,7 @@ const masked = (f: Family) => f === 'reversal' || f === 'recover' || f === 'pull
               </a>
             ))}
             <a class="map-node map-node--end" href={href.techniques(lang)} data-id={END} data-col={cols.length}
-               aria-label={`${tr('map.finish')}: ${fill(tr('map.subs'), { n: end.in })}`}>
+               aria-label={`${tr('map.finish')}: ${fill(tr('map.subs'), { n: subCount })}`}>
               <rect class="map-node__hit" x={end.x - 14} y={end.y - 20} width={colW - 10} height="40" rx="4" />
               <circle class="map-node__ring" cx={end.x} cy={end.y} r="15" />
               <circle class="map-node__dot" cx={end.x} cy={end.y} r="8" />

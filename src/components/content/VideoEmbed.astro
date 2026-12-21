@@ -16,7 +16,7 @@ const dur = formatTime(end - start);
 const title = v.titulo[lang];
 const watch = `https://www.youtube.com/watch?v=${v.youtube}&t=${start}s`;
 const embed = new URL(`https://www.youtube-nocookie.com/embed/${v.youtube}`);
-const params: Record<string, string> = { start: `${start}`, end: `${end}`, autoplay: '1', rel: '0', modestbranding: '1', playsinline: '1' };
+const params: Record<string, string> = { start: `${start}`, end: `${end}`, autoplay: '1', rel: '0', playsinline: '1' };
 // English pages: force English captions (YouTube auto-translates the Portuguese auto-captions)
 if (lang === 'en') Object.assign(params, { cc_load_policy: '1', cc_lang_pref: 'en', hl: 'en' });
 for (const [k, val] of Object.entries(params)) embed.searchParams.set(k, val);
@@ -33,7 +33,7 @@ for (const [k, val] of Object.entries(params)) embed.searchParams.set(k, val);
     <p class="vid-meta">
       <ModalidadeTag modalidade={v.modalidade} lang={lang} />
       <span>{p('vid.audio', { lang: p(`vid.lang.${v.idioma}`) })}</span>
-      <span>{p('vid.channel')}: <a href={watch} rel="noopener" target="_blank">{v.canal}</a></span>
+      <span>{p('vid.channel')}: {v.canal}</span>
     </p>
   </figcaption>
 </figure>
@@ -66,7 +66,7 @@ for (const [k, val] of Object.entries(params)) embed.searchParams.set(k, val);
 </script>
 
 <style>
-  .vid { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+  .vid { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
   .vid-stage, :global(.vid-frame) {
     position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line);
     border-radius: var(--radius); overflow: hidden; background: #000;

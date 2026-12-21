@@ -2,6 +2,7 @@
 // Cards carry data-tipo, data-mods ("kimono sem-kimono"), data-faixa (belt index) and data-search
 // (pt + en names, aliases and positions, already accent-free).
 import { gsap, Flip, ScrollTrigger, reducedMotion } from '../motion';
+import { normalize } from '../../lib/text';
 
 const form = document.querySelector<HTMLFormElement>('[data-filters]');
 if (form) {
@@ -14,8 +15,6 @@ if (form) {
   const modBtns = [...form.querySelectorAll<HTMLButtonElement>('[data-f-mod]')];
   const faixaBtns = [...form.querySelectorAll<HTMLButtonElement>('[data-f-faixa]')];
 
-  // Same rule as normalize() in components/content/helpers.ts.
-  const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const pressed = (b: HTMLButtonElement) => b.getAttribute('aria-pressed') === 'true';
   const press = (b: HTMLButtonElement, on: boolean) => b.setAttribute('aria-pressed', String(on));
 

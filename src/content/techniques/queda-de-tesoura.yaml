@@ -1,0 +1,24 @@
+nome: { pt: Queda de tesoura, en: Scissor takedown }
+tipo: queda
+faixa_minima: branca
+apelidos: [Yoko tomoe, Tesoura em pé]
+transicoes:
+  - id: queda-de-tesoura
+    modalidade: kimono
+    de: em-pe/neutro
+    para: montada/cima
+    pontos: 6 # IBJJF: 2 (takedown) + 4 (mount held 3 s)
+    exige: [pegada-manga, pegada-gola]
+passos:
+  - texto: { pt: "Com manga e gola, dê passos laterais para sair da frente dele, para o lado da gola", en: "With sleeve and collar grips, step sideways out of their line, toward the collar side" }
+    erro: { pt: "Puxar com ele bem de frente: ele só desce na sua guarda", en: "Pulling while square to them: they just drop into your guard" }
+  - texto: { pt: "Antes que ele volte para a sua frente, gire o corpo e puxe-o para cima de você, na ponta dos pés", en: "Before they square up again, turn and pull them onto you, up on their toes" }
+  - texto: { pt: "Bata a perna de cima no quadril ou na costela dele e feche a tesoura", en: "Strike their hip or ribs with your top leg and close the scissor" }
+    erro: { pt: "Tesoura na altura dos joelhos (kani basami): proibida pela IBJJF e destrói o joelho", en: "Scissoring at knee height (kani basami): banned by the IBJJF and wrecks the knee" }
+  - texto: { pt: "Acompanhe a queda e caia montado", en: "Follow the fall and land in mount" }
+    detalhe: { pt: "6 pontos: 2 da queda + 4 da montada, estabilizada por 3 s. Partindo da guarda, o mesmo movimento é a raspagem de tesoura", en: "6 points: 2 for the takedown + 4 for the mount, held for 3 s. From guard, the same move is the scissor sweep" }
+contras: []
+encadeia: [armlock]
+midia:
+  videos:
+    - { youtube: L-67nqfrQvg, inicio: "9:36", fim: "12:07", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: queda-de-tesoura, titulo: { pt: "Queda de tesoura: saia da frente, puxe de lado e caia montado", en: "Scissor takedown: step off the line, pull sideways and land in mount" } }

@@ -11,7 +11,7 @@ transicoes:
   - id: raspagem-de-borboleta-da-guarda-sentada
     de: guarda-sentada/baixo
     para: montada/cima
-    pontos: 2
+    pontos: 6 # IBJJF: 2 (sweep) + 4 (mount held 3 s)
     exige: [gancho-borboleta, overhook]
     passos:
       - texto: { pt: "Sentado com os ganchos, fique mais baixo que ele, mesmo perdendo a briga pelo underhook", en: "Seated with your hooks, stay lower than them, even if you lose the underhook fight" }
@@ -19,6 +19,7 @@ transicoes:
       - texto: { pt: "Ponha a outra mão sobre o ombro e a cabeça dele para ele não levantar o ombro", en: "Put your other hand over their shoulder and head so they can't lift the shoulder" }
       - texto: { pt: "Ele reage empurrando o peso para o outro lado: use isso, levante com o gancho e guie-o para o lado do braço preso", en: "They react by pushing their weight the other way: use it, lift with the hook and guide them toward the trapped arm's side" }
       - texto: { pt: "Acompanhe o giro e caia na montada (se ele prender meia-guarda, você raspou do mesmo jeito)", en: "Follow the roll and land in mount (if they lock half guard, you still got the sweep)" }
+        detalhe: { pt: "6 pontos: 2 da raspagem + 4 da montada, estabilizada por 3 s", en: "6 points: 2 for the sweep + 4 for the mount, held for 3 s" }
 passos:
   - texto: { pt: "Sente-se com os ganchos por dentro das coxas dele, peito colado no dele", en: "Sit up with your hooks inside their thighs, chest against theirs" }
     erro: { pt: "Ficar deitado longe: sem conexão, o gancho não levanta ninguém", en: "Lying back at a distance: with no connection the hook can't lift anyone" }
@@ -31,3 +32,4 @@ encadeia: [arrastao-de-braco, entrada-na-single-leg-x]
 midia:
   videos:
     - { youtube: pMpeSLi-q80, inicio: "8:36", fim: "10:49", canal: "Felipe Siqueira Jiu Jitsu", modalidade: sem-kimono, idioma: pt, transicao: raspagem-de-borboleta-da-guarda-sentada, titulo: { pt: "Raspagem de borboleta com o braço preso, da guarda sentada para a montada", en: "Butterfly sweep with arm trap from seated guard to mount" } }
+    - { youtube: _zCJLahwFjs, inicio: "7:29", fim: "10:26", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Raspagem de borboleta: cabeça baixa, trave o braço e caia de lado", en: "Butterfly sweep: head low, trap the arm and fall to your side" } }

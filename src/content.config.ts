@@ -4,7 +4,8 @@ import { z } from 'astro/zod';
 import { parseTime, TIME_RE } from './lib/time';
 
 // Data ids and values are Portuguese on purpose: BJJ's technical language is Portuguese.
-const texto = z.object({ pt: z.string().min(1), en: z.string().min(1) });
+// strict: an unquoted comma in a YAML flow map (`{ pt: a, b, en: c }`) makes a stray key; fail instead of cutting the text
+const texto = z.object({ pt: z.string().min(1), en: z.string().min(1) }).strict();
 
 export const papel = z.enum(['cima', 'baixo', 'atacante', 'defensor', 'neutro']);
 export const modalidade = z.enum(['kimono', 'sem-kimono', 'ambos']);
@@ -12,7 +13,7 @@ export const modalidade = z.enum(['kimono', 'sem-kimono', 'ambos']);
 const tempo = z.string().regex(TIME_RE, 'use "m:ss" ou "h:mm:ss"');
 
 // A YouTube segment shown as a demonstration. "idioma" is the audio language.
-const video = z
+export const video = z
   .object({
     youtube: z.string().regex(/^[\w-]{11}$/, 'id do YouTube (11 caracteres)'),
     inicio: tempo,

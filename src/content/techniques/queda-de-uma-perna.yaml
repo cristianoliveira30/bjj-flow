@@ -16,3 +16,6 @@ passos:
   - texto: { pt: "Caia por cima, controlando a perna, e estabilize para pontuar", en: "Land on top controlling the leg and stabilize to score" }
 contras: [guilhotina]
 encadeia: [queda-de-duas-pernas]
+midia:
+  videos:
+    - { youtube: L-67nqfrQvg, inicio: "3:25", fim: "6:30", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: queda-de-uma-perna, titulo: { pt: "Single leg: perna da frente, cabeça por dentro e mudança de nível", en: "Single leg: lead leg, head inside and level change" } }

@@ -17,7 +17,6 @@
 
 /* ---- no-JS fallback ---- */
 .ex-fallback { display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-4); border: 1px dashed var(--line); border-radius: var(--radius); }
-.ex-fallback[hidden] { display: none; }
 .ex-fallback ol { padding-left: 1.2em; display: grid; gap: var(--space-2); }
 
 /* ---- toolbar ---- */
@@ -110,7 +109,7 @@ button.ex-step__state:hover { color: var(--text); border-color: var(--muted); }
 .ex-card__cat { font-size: var(--step--1); color: var(--muted); text-align: right; }
 .ex-card__name {
   font-family: var(--font-display); text-transform: uppercase; font-weight: 400;
-  font-size: clamp(2.4rem, 15cqi, 4.6rem); line-height: 0.92; letter-spacing: 0.005em;
+  font-size: clamp(2.4rem, 15cqi, 4.6rem); line-height: 1.02; letter-spacing: 0.005em;
   overflow-wrap: break-word; hyphens: auto; transform-origin: left top; outline-offset: 6px;
 }
 .ex-role {

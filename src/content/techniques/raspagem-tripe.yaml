@@ -19,3 +19,6 @@ passos:
   - texto: { pt: "Puxe o tornozelo com a mão e o gancho enquanto empurra o quadril: ele cai sentado", en: "Pull the ankle with your hand and hook while pushing the hip: they fall onto their seat" }
     erro: { pt: "Empurrar sem puxar o tornozelo: ele só dá um passo para trás", en: "Pushing without pulling the ankle: they just step back" }
   - texto: { pt: "Faça a levantada técnica e estabilize por cima ou já passe", en: "Technical stand-up, then stabilize on top or pass" }
+midia:
+  videos:
+    - { youtube: _zCJLahwFjs, inicio: "12:35", fim: "13:55", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-tripe-da-de-la-riva, titulo: { pt: "Raspagem tripé da De La Riva: pé no quadril, gancho atrás do joelho e puxe o tornozelo", en: "Tripod sweep from De La Riva: foot on the hip, hook behind the knee and pull the ankle" } }

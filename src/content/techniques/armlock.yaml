@@ -45,9 +45,9 @@ passos:
   - texto: { pt: Isole um braço e prenda o punho, en: Isolate one arm and control the wrist }
   - texto: { pt: Aproxime o quadril do ombro dele, en: Bring your hips close to their shoulder }
     detalhe: { pt: Sem espaço entre seu quadril e o ombro dele, en: No space between your hips and their shoulder }
-  - texto: { pt: Joelhos fechados, prendendo o braço, en: Squeeze your knees together to trap the arm }
+  - texto: { pt: "Joelhos fechados, prendendo o braço", en: "Squeeze your knees together to trap the arm" }
     erro: { pt: Deixar os joelhos abertos e o cotovelo escapar, en: Leaving your knees open so the elbow slips out }
-  - texto: { pt: Polegar dele para cima, levante o quadril devagar, en: Their thumb pointing up, lift your hips slowly }
+  - texto: { pt: "Polegar dele para cima, levante o quadril devagar", en: "Their thumb pointing up, lift your hips slowly" }
     detalhe: { pt: Devagar — no treino o parceiro precisa de tempo para bater, en: Slowly — in training your partner needs time to tap }
 encadeia: [triangulo, omoplata]
 midia:

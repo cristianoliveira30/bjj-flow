@@ -80,6 +80,7 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
       const sync = () => {
         const dark = document.documentElement.dataset.theme !== 'light';
         toggle.title = dark ? toggle.dataset.labelLight! : toggle.dataset.labelDark!;
+        toggle.setAttribute('aria-pressed', String(!dark)); // pressed = light (Gi) theme
         document.querySelector('meta[name="theme-color"]')!.setAttribute('content', dark ? '#0f0f11' : '#f2eee6');
       };
       sync();
@@ -108,7 +109,7 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
   .main-nav { display: flex; gap: var(--space-4); margin-inline: auto; }
   .main-nav a, .lang a { text-decoration: none; font-size: var(--step--1); font-weight: 500; color: var(--muted); transition: color 0.2s; }
   .main-nav a:hover, .lang a:hover, .main-nav a[aria-current], .lang a[aria-current] { color: var(--text); }
-  .main-nav a[aria-current] { box-shadow: 0 2px 0 var(--red); }
+  .main-nav a[aria-current] { box-shadow: 0 2px 0 var(--text); }
   .header-tools { display: flex; align-items: center; gap: var(--space-3); }
   .lang { display: flex; gap: 0.6rem; letter-spacing: 0.08em; }
   .theme-toggle { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; background: none; cursor: pointer; }

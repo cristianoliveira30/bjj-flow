@@ -113,7 +113,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ca
           <button class="role-tab" type="button" role="tab" id={`tab-${r.papel}`} aria-controls={r.papel} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
             <span class="role-tab-name display">{label(papelLabel, r.papel, lang)}</span>
             <DominanceMeter value={r.dominancia} lang={lang} />
-            <span class="role-tab-stats">{r.exits} {p('pos.exits')} · {r.entries.length} {p('pos.entries')}</span>
+            <span class="role-tab-stats">{r.exits} {p(r.exits === 1 ? 'pos.exit' : 'pos.exits')} · {r.entries.length} {p(r.entries.length === 1 ? 'pos.entry' : 'pos.entries')}</span>
           </button>
         ))}
       </div>
@@ -212,7 +212,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ca
   .pos-link { font-family: var(--font-display); text-transform: uppercase; font-size: var(--step-1); text-decoration: none; }
   .pos-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-  .roles { padding-top: var(--space-6); scroll-margin-top: var(--header-h); }
+  .roles { padding-top: var(--space-6); }
 
   .role-tabs { display: none; gap: var(--space-2); margin-bottom: var(--space-4); overflow-x: auto; }
   :global(.has-js) .role-tabs { display: flex; }
@@ -232,7 +232,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ca
   .role-tab[aria-selected='true'] :global(.tick) { background: color-mix(in srgb, var(--bg) 30%, transparent); }
   .role-tab[aria-selected='true'] :global(.tick.on) { background: var(--bg); }
 
-  .role-panel { padding-block: var(--space-4) var(--space-5); border-top: 2px solid var(--text); scroll-margin-top: calc(var(--header-h) + var(--space-3)); }
+  .role-panel { padding-block: var(--space-4) var(--space-5); border-top: 2px solid var(--text); }
   .role-panel + .role-panel { margin-top: var(--space-5); }
   .role-title { display: flex; align-items: center; gap: var(--space-3); font-size: var(--step-2); margin-bottom: var(--space-4); }
   /* with tabs the tab itself names the panel */

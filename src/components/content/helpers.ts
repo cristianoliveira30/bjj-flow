@@ -6,8 +6,7 @@ import { tipoLabel } from '../../i18n/terms';
 export const tipoOrder = Object.keys(tipoLabel);
 export const otherLang = (lang: Lang): Lang => (lang === 'pt' ? 'en' : 'pt');
 
-/** Accent- and case-insensitive form used by the technique search (same rule runs in the browser). */
-export const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+export { normalize } from '../../lib/text';
 
 /** Rulesets a technique works in, from its transitions: "kimono", "sem-kimono" or "ambos". */
 export function techniqueMode(t: Technique): 'kimono' | 'sem-kimono' | 'ambos' {

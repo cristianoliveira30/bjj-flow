@@ -1,6 +1,9 @@
 // Concept: a dot travels state -> transition -> end; beats light up in sync (wide screens),
 // or the dot plays once on enter (narrow screens). Stats count up when they appear.
 import { gsap, ScrollTrigger, reducedMotion } from '../motion';
+import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+
+gsap.registerPlugin(MotionPathPlugin); // home only, so not in motion.ts
 
 const root = document.querySelector<HTMLElement>('[data-concept]');
 if (root && !reducedMotion) init(root);

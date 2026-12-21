@@ -6,7 +6,7 @@ transicoes:
   - id: raspagem-de-pendulo
     de: guarda-fechada/baixo
     para: montada/cima
-    pontos: 2
+    pontos: 6 # IBJJF: 2 (sweep) + 4 (mount held 3 s)
     exige: [controle-punho]
 passos:
   - texto: { pt: "Prenda a manga (ou o punho) de um lado e puxe o braço dele para o seu peito", en: "Control the sleeve (or wrist) on one side and pull their arm to your chest" }
@@ -15,4 +15,8 @@ passos:
   - texto: { pt: "Abra a guarda, balance bem alto a perna do lado do gancho (o pêndulo) e corte a coxa dele com a outra perna", en: "Open the guard, swing the leg on the hooked side high (the pendulum) and chop their thigh with your other leg" }
     erro: { pt: "Soltar o braço: ele apoia a mão no chão e trava a raspagem", en: "Letting the arm go: they post their hand and stop the sweep" }
   - texto: { pt: "Ele rola sobre o braço preso; acompanhe o giro e suba na montada", en: "They roll over the trapped arm; follow through and come up to mount" }
+    detalhe: { pt: "6 pontos: 2 da raspagem + 4 da montada, estabilizada por 3 s", en: "6 points: 2 for the sweep + 4 for the mount, held for 3 s" }
 encadeia: [armlock]
+midia:
+  videos:
+    - { youtube: _zCJLahwFjs, inicio: "1:06", fim: "4:37", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-de-pendulo, titulo: { pt: "Raspagem de pêndulo da guarda fechada: quebre a postura, dois contra um e abrace a coxa", en: "Pendulum sweep from closed guard: break posture, two-on-one and hug the thigh" } }

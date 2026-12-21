@@ -10,16 +10,15 @@ const s = hs(lang);
 const g = await loadGraph();
 
 // Canonical example: scissor sweep (closed guard bottom -> mount top), then armbar from mount ends the fight.
-// Falls back to ids/defaults so the section still renders if the content changes.
-const sweep = g.technique.get('raspagem-de-tesoura');
-const sweepTr = sweep?.data.transicoes ?? [];
-const from = parseState(sweepTr[0]?.de ?? 'guarda-fechada/baixo');
-const to = parseState(sweepTr[0]?.para ?? 'montada/cima');
-const pts = sweepTr[0]?.pontos ?? 2;
-const armbar = g.technique.get('armlock');
-const finishTr = armbar?.data.transicoes.find((t) => t.de === `${to.posicao}/${to.papel}`);
+// A missing id fails the build (non-null assertions) instead of shipping wrong copy.
+const sweep = g.technique.get('raspagem-de-tesoura')!;
+const sweepTr = sweep.data.transicoes;
+const from = parseState(sweepTr[0].de);
+const to = parseState(sweepTr[0].para!);
+const pts = sweepTr[0].pontos;
+const armbar = g.technique.get('armlock')!;
 
-const posName = (id: string) => tx(g.position.get(id)?.data.nome, lang) || id;
+const posName = (id: string) => tx(g.position.get(id)!.data.nome, lang);
 const role = (p: string) => label(papelLabel, p, lang);
 const dominance = (id: string, papel: Papel) => g.position.get(id)?.data.papeis[papel]?.dominancia;
 
@@ -29,9 +28,9 @@ const ex = {
   aDom: dominance(from.posicao, from.papel),
   b: posName(to.posicao),
   bRole: role(to.papel),
-  t1: tx(sweep?.data.nome, lang) || 'raspagem-de-tesoura',
-  t1Type: label(tipoLabel, sweep?.data.tipo ?? 'raspagem', lang),
-  t2: tx(armbar?.data.nome, lang) || 'armlock',
+  t1: tx(sweep.data.nome, lang),
+  t1Type: label(tipoLabel, sweep.data.tipo, lang),
+  t2: tx(armbar.data.nome, lang),
   t2Type: label(tipoLabel, 'finalizacao', lang),
 };
 // preconditions per modality (gi / no-gi): the same path needs different grips
@@ -133,14 +132,14 @@ const at = (y: number) => `top:${+((y / VB.h) * 100).toFixed(3)}%`;
           <span class="beat__num display" aria-hidden="true">03</span>
           <p class="eyebrow">{s('concept.beat3.kicker')}</p>
           <h3 class="beat__title">{ex.t2Type}</h3>
-          <p class="beat__body">{s('concept.beat3.body', { from: lcFirst(ex.b), tech: finishTr ? lcFirst(ex.t2) : ex.t2 })}</p>
+          <p class="beat__body">{s('concept.beat3.body', { from: lcFirst(ex.b), tech: lcFirst(ex.t2) })}</p>
           <p class="beat__example"><span class="chip chip--end">{ex.t2} → {s('concept.end')}</span></p>
         </li>
       </ol>
     </div>
 
-    <div class="stats" aria-labelledby="stats-title">
-      <h3 class="eyebrow stats__title" id="stats-title">{s('stats.title')}</h3>
+    <div class="stats">
+      <h3 class="eyebrow stats__title">{s('stats.title')}</h3>
       <dl class="stats__grid">
         {stats.map((st) => (
           <div class="stat">

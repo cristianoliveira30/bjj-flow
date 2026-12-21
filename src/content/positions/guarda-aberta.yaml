@@ -3,3 +3,4 @@ categoria: guarda
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
 videos:
   - { youtube: pMpeSLi-q80, inicio: "0:22", fim: "2:22", canal: "Felipe Siqueira Jiu Jitsu", modalidade: sem-kimono, idioma: pt, titulo: { pt: "Guarda aberta com e sem kimono: pernas por fora ou por dentro do quadril", en: "Open guard in gi vs no-gi: legs outside or inside the hips" } }
+  - { youtube: PmNolcuJZGw, inicio: "0:23", fim: "3:21", canal: "Neuro Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Jogar guarda dominando as mangas para impedir a passagem", en: "Playing guard: control the sleeves to stop the pass" } }

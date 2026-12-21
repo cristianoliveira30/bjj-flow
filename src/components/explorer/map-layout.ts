@@ -88,7 +88,9 @@ export function layoutMap(g: Graph, labelWidth: (id: string, depth: number) => n
       // forward: horizontal tangents, the flow reads left to right
       const sx = a.x + 16 + labelWidth(a.id, a.depth);
       const k = Math.max(20, (b.x - sx) * 0.5);
-      d = `M${sx} ${a.y}C${sx + k} ${a.y + off} ${b.x - k} ${b.y + off} ${b.x} ${b.y}`;
+      // edges that skip columns arc upward, so they never run flat through nodes on a shared row
+      const lift = Math.max(0, b.col - a.col - 1) * 18;
+      d = `M${sx} ${a.y}C${sx + k} ${a.y + off - lift} ${b.x - k} ${b.y + off - lift} ${b.x} ${b.y}`;
     } else {
       // backward (escapes, reversals): an arc under the nodes
       const bow = Math.min(H - Math.max(a.y, b.y) - 6, 30 + Math.abs(dx) * 0.22) / 0.75;

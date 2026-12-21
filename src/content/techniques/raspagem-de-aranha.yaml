@@ -7,7 +7,7 @@ transicoes:
     modalidade: kimono
     de: aranha/baixo
     para: montada/cima
-    pontos: 2
+    pontos: 6 # IBJJF: 2 (sweep) + 4 (mount held 3 s)
     exige: [pegada-manga, pe-no-biceps]
 passos:
   - texto: { pt: "Segure as duas mangas, com um pé no bíceps dele", en: "Grip both sleeves with one foot on their biceps" }
@@ -15,4 +15,8 @@ passos:
   - texto: { pt: "Puxe a manga do lado do gancho e estenda a perna do bíceps em diagonal, cortando com o gancho", en: "Pull the sleeve on the hooked side and extend your biceps leg diagonally while chopping with the hook" }
     erro: { pt: "Soltar as mangas: ele apoia as mãos e trava o giro", en: "Losing the sleeves: they post their hands and stop the roll" }
   - texto: { pt: "Acompanhe o giro e suba na montada", en: "Follow the roll and come up to mount" }
+    detalhe: { pt: "6 pontos: 2 da raspagem + 4 da montada, estabilizada por 3 s", en: "6 points: 2 for the sweep + 4 for the mount, held for 3 s" }
 encadeia: [triangulo, omoplata]
+midia:
+  videos:
+    - { youtube: _zCJLahwFjs, inicio: "10:27", fim: "12:33", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: raspagem-de-aranha, titulo: { pt: "Raspagem da aranha: puxe para ele dar o passo, troque a manga pela calça e chute", en: "Spider guard sweep: pull so they step, switch sleeve for pants grip and kick" } }

@@ -31,3 +31,7 @@ passos:
     detalhe: { pt: "Os enquadramentos seguram o espaço; quem se mexe é o quadril", en: "Your frames hold the space; your hips do the moving" }
   - texto: { pt: "Encaixe o joelho (ou a canela) no espaço que abriu", en: "Slide your knee (or shin) into the space you made" }
   - texto: { pt: "Traga a outra perna e monte a guarda", en: "Bring your other leg in and rebuild your guard" }
+midia:
+  videos:
+    - { youtube: PmNolcuJZGw, inicio: "5:12", fim: "13:31", canal: "Neuro Jitsu", modalidade: kimono, idioma: pt, transicao: reposicao-do-100kg, titulo: { pt: "Saída do 100kg pela cabeça: mão na cabeça, quebre a estrutura e use o peso dele", en: "Side control escape with the head: hand on the head, break their structure and use their weight" } }
+    - { youtube: PmNolcuJZGw, inicio: "17:54", fim: "18:47", canal: "Neuro Jitsu", modalidade: kimono, idioma: pt, transicao: reposicao-do-100kg, titulo: { pt: "Detalhe da saída do 100kg: a mão na cabeça e o quadril alto", en: "Side control escape detail: the hand on the head and high hips" } }

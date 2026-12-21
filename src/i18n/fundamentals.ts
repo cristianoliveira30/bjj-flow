@@ -450,8 +450,8 @@ export const timeline: { year: string; title: T; text: T }[] = [
     year: '1914',
     title: { pt: 'Conde Koma chega ao Brasil', en: 'Count Koma arrives in Brazil' },
     text: {
-      pt: 'Mitsuyo Maeda, judoca do Kodokan que lutava pelo mundo como “Conde Koma”, chega ao Brasil e se fixa em Belém do Pará.',
-      en: 'Mitsuyo Maeda, a Kodokan judoka who fought around the world as “Conde Koma”, arrives in Brazil and settles in Belém, Pará.',
+      pt: 'Mitsuyo Maeda, judoca do Kodokan que lutava pelo mundo como “Conde Koma”, chega ao Brasil e, no ano seguinte, se fixa em Belém do Pará.',
+      en: 'Mitsuyo Maeda, a Kodokan judoka who fought around the world as “Conde Koma”, arrives in Brazil and settles in Belém, Pará, the following year.',
     },
   },
   {
@@ -525,7 +525,7 @@ export const today: T = {
   en: 'A global sport, gi and no-gi, taught in academies all over the world, a base for nearly every MMA fighter and practised by kids, adults and masters alike.',
 };
 
-// Theory clips for the "Watch" block. Same shape as the YAML videos (validated there, typed here).
+// Theory clips for the "Watch" block. Same shape as the YAML videos (validated by the same schema in src/lib/graph.ts).
 export const fundamentalsVideos: Video[] = [
   { youtube: 'O_C0YX_IYeQ', inicio: '36:24', fim: '37:25', canal: 'BJJconceitual', modalidade: 'kimono', idioma: 'pt',
     titulo: { pt: 'Treine uma posição por vez, do simples ao elaborado', en: 'Drill one position at a time, simple to complex' } },
