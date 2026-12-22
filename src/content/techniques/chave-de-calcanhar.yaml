@@ -24,3 +24,6 @@ passos:
   - texto: { pt: "Gire o tronco devagar, levando o calcanhar no sentido que o joelho dele não acompanha", en: "Rotate your torso slowly, turning the heel in the direction their knee can't follow" }
     detalhe: { pt: "A lesão no joelho vem antes da dor: aplique devagar e solte ao primeiro toque. IBJJF: só sem kimono, faixas marrom e preta adulto", en: "Knee damage comes before pain: apply slowly and release at the first tap. IBJJF: no-gi only, adult brown and black belts" }
 encadeia: [chave-de-pe-reta]
+midia:
+  videos:
+    - { youtube: zxjA1GJh5YI, inicio: "0:00", fim: "3:19", canal: "Stephan Kesting", modalidade: sem-kimono, idioma: en, foco: defesa, titulo: { pt: "Defesa da chave de calcanhar: mobilize o quadril e gire o joelho para fora da linha, não role (em inglês)", en: "Heel hook defense: mobilize your hips and rotate the knee through the line, don't roll" } }

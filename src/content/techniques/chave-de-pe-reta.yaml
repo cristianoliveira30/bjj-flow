@@ -36,3 +36,4 @@ encadeia: [mata-leao-no-pe]
 midia:
   videos:
     - { youtube: NJV0HIN5GWI, inicio: "37:29", fim: "39:04", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: chave-de-pe-da-passagem, titulo: { pt: "Chave de pé na passagem de guarda", en: "Straight ankle lock while passing the guard" } }
+    - { youtube: EQJeDhn0MdY, inicio: "0:06", fim: "2:54", canal: "Dojjo Confere (Roger Gracie)", modalidade: kimono, idioma: pt, foco: defesa, titulo: { pt: "Defesa da chave de pé reta (Roger Gracie): segure a gola para ele não se jogar para trás, levante, sola do pé no chão e passe a guarda", en: "Straight ankle lock defense (Roger Gracie): grab the collar so they cannot fall back, stand up, sole of the foot on the mat and pass the guard" } }

@@ -17,3 +17,7 @@ passos:
   - texto: { pt: "Pressione a coxa da perna de baixo com o ombro, empilhando o quadril dele", en: "Drive your shoulder into the 'under' leg's thigh, stacking their hips" }
     erro: { pt: "Tentar passar sem empilhar: ele gira o quadril e recompõe a guarda", en: "Passing without stacking: they turn their hips and recover guard" }
   - texto: { pt: "Caminhe para o lado do braço de cima e desça para o 100kg", en: "Walk toward the 'over' side and come down into side control" }
+midia:
+  videos:
+    - { youtube: lpySDFdrx1c, inicio: "0:00", fim: "5:29", canal: "Fabio Gurgel", modalidade: kimono, idioma: pt, foco: defesa, transicao: passagem-over-under, titulo: { pt: "Defesa da over-under: braço bloqueando a cabeça, fuja o quadril e o tronco, mão na faixa e raspe com pêndulo", en: "Over-under defense: arm blocks their head, escape hips and torso, grab the belt and pendulum sweep" } }
+    - { youtube: n2wVDBDDPbs, inicio: "0:00", fim: "2:30", canal: "BJJ Fanatics Brasil", modalidade: kimono, idioma: pt, foco: defesa, transicao: passagem-over-under, titulo: { pt: "Defesa da over-under com crucifixo: ombro dele longe, mão no punho, cotovelo no chão e gire (Thomas Lisboa)", en: "Over-under defense to crucifix: keep their shoulder away, grab the wrist, elbow down and spin (Thomas Lisboa)" } }

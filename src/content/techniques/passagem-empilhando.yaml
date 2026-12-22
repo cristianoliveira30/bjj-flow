@@ -13,3 +13,6 @@ passos:
   - texto: { pt: "Levante o quadril dele e empilhe-o sobre os ombros, joelhos dele perto do rosto", en: "Lift their hips and stack them onto their shoulders, knees toward their face" }
   - texto: { pt: "Contorne para um lado sem tirar a pressão", en: "Circle to one side without releasing the pressure" }
   - texto: { pt: "Libere as pernas e estabilize no 100kg", en: "Clear the legs and settle into side control" }
+midia:
+  videos:
+    - { youtube: _9Ra_Nu-tSU, inicio: "0:55", fim: "4:42", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, foco: defesa, transicao: passagem-empilhando, titulo: { pt: "Defesa da passagem abraçando as pernas: não empurre, sente com o cotovelo no chão e use o braço como parede para repor", en: "Defending the leg-hug pass: don't push, sit up on your elbow and use your arm as a post to recover guard" } }

@@ -32,3 +32,4 @@ passos:
 midia:
   videos:
     - { youtube: FbEKyrd98j0, inicio: "28:55", fim: "30:20", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: montada-direto-da-meia-guarda, titulo: { pt: "Passando a meia-guarda direto para a montada: cross-face, mão de apoio e 7 pontos", en: "Passing half guard straight to mount: cross-face, posted hand and 7 points" } }
+    - { youtube: hBchV2L07bE, inicio: "0:53", fim: "1:45", canal: "BJJPROTECH", modalidade: kimono, idioma: pt, foco: defesa, transicao: montada-do-100kg, titulo: { pt: "Impedindo a montada e o joelho na barriga no 100kg: braço cruzado por baixo do tronco dele", en: "Stopping the mount and knee on belly from side control: arm across under their torso" } }

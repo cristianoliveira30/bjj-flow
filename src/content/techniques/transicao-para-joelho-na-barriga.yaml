@@ -14,3 +14,6 @@ passos:
     erro: { pt: "Ficar com o peso todo para trás: ele empurra o joelho e foge", en: "Leaning back with no weight on the knee: they push it off and escape" }
   - texto: { pt: "Pese pelo joelho e pelas pegadas, ajustando conforme ele se mexe", en: "Drive weight through the knee and grips, adjusting as they move" }
     detalhe: { pt: "IBJJF: 2 pontos após 3 segundos estabilizado", en: "IBJJF: 2 points after 3 seconds of stable control" }
+midia:
+  videos:
+    - { youtube: hBchV2L07bE, inicio: "0:40", fim: "3:45", canal: "BJJPROTECH", modalidade: kimono, idioma: pt, foco: defesa, transicao: joelho-na-barriga-do-100kg, titulo: { pt: "Defesa do joelho na barriga: dificulte a subida no 100kg, empurre o joelho com fuga de quadril ou desequilibre pela canela", en: "Knee on belly defense: block the transition from side control, push the knee with a hip escape or off-balance via the shin" } }

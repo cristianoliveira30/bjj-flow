@@ -16,4 +16,7 @@ passos:
   - texto: { pt: Gire por cima e caia na montada, en: Roll over and land in mount }
     detalhe: { pt: "6 pontos: 2 da raspagem + 4 da montada, estabilizada por 3 s", en: "6 points: 2 for the sweep + 4 for the mount, held for 3 s" }
 encadeia: [kimura, guilhotina]
-midia: { animacao: raspagem-de-quadril }
+midia:
+  animacao: raspagem-de-quadril
+  videos:
+    - { youtube: -SWnDW1Z43I, inicio: "0:56", fim: "6:24", canal: "Bernardo Faria BJJ Fanatics", modalidade: kimono, idioma: en, foco: defesa, transicao: raspagem-de-quadril, titulo: { pt: "Contra a raspagem de quadril sem perder a postura: trave com o quadril e passe direto para as costas (Henry Akins)", en: "Countering the hip bump without breaking posture: jam with your hips and step over to the back (Henry Akins)" } }

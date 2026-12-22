@@ -24,3 +24,6 @@ passos:
   - texto: { pt: "Pegue o cinto de segurança e coloque os ganchos", en: "Take the seat belt and insert your hooks" }
     detalhe: { pt: "Os 4 pontos exigem os dois ganchos por dentro das coxas (ou o triângulo de pernas) por 3 segundos", en: "The 4 points require both hooks inside the thighs (or a body triangle) for 3 seconds" }
 encadeia: [mata-leao]
+midia:
+  videos:
+    - { youtube: f8Jg_8q2vFk, inicio: "1:05", fim: "4:45", canal: "Calasans Brazilian Jiu Jitsu", modalidade: kimono, idioma: pt, foco: defesa, transicao: berimbolo-kimono, titulo: { pt: "Defesa do berimbolo depois de sentado: quadril para trás, perna como aranha e solte o gancho da De La Riva", en: "Berimbolo defense once you are seated: hips back, spider-like leg frame and clear the De La Riva hook" } }

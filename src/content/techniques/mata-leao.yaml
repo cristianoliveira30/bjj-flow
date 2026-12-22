@@ -19,3 +19,5 @@ encadeia: [estrangulamento-arco-e-flecha, armlock]
 midia:
   videos:
     - { youtube: NJV0HIN5GWI, inicio: "17:55", fim: "18:52", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: mata-leao, titulo: { pt: "Mata-leão partindo das costas", en: "Rear naked choke from back control" } }
+    - { youtube: 0ubZ65hvM2M, inicio: "0:00", fim: "2:29", canal: "Gracie Ohio Jiu-Jitsu Academy", modalidade: kimono, idioma: en, foco: defesa, transicao: mata-leao, titulo: { pt: "Defesa do mata-leão: segure a mão antes de passar pelo pescoço, ataque o braço de apoio e caia para o lado dele", en: "Rear naked choke defense: catch the hand before it crosses the neck, attack the support arm and fall to its side" } }
+    - { youtube: Ff8s879w1gA, inicio: "2:44", fim: "4:40", canal: "FEU BJJ", modalidade: kimono, idioma: pt, foco: defesa, transicao: mata-leao, titulo: { pt: "Saída do mata-leão no jiu-jitsu esportivo: antecipe, vire o rosto para o cotovelo dele, escorregue para baixo e tire um gancho", en: "Escaping the rear naked choke in sport jiu-jitsu: anticipate, turn your face toward their elbow, slide down and clear a hook" } }

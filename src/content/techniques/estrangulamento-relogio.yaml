@@ -17,3 +17,5 @@ passos:
 midia:
   videos:
     - { youtube: NJV0HIN5GWI, inicio: "16:46", fim: "17:54", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: estrangulamento-relogio, titulo: { pt: "Relógio nos quatro apoios", en: "Clock choke from turtle" } }
+    - { youtube: aSgWFVlrPUU, inicio: "0:00", fim: "3:13", canal: "Marcelo Galdino BJJ", modalidade: kimono, idioma: pt, foco: defesa, transicao: estrangulamento-relogio, titulo: { pt: "Defesa do relógio nos quatro apoios: puxe a mão da gola para aliviar, abra a perna, deite de lado e recupere a meia-guarda", en: "Clock choke defense from turtle: pull on the collar hand to relieve pressure, open your leg, roll to your side and recover half guard" } }
+    - { youtube: uHEGjlPMbeE, inicio: "0:01", fim: "2:05", canal: "Schubert Jiu-Jitsu - Gracie System", modalidade: kimono, idioma: pt, foco: defesa, transicao: estrangulamento-relogio, titulo: { pt: "Defesa do relógio: olhe para o lado contrário, enganche o antebraço dele, levante a perna de fora e puxe para a meia-guarda", en: "Clock choke defense: look away from the choke, hook their forearm, lift your outside leg and pull to half guard" } }
