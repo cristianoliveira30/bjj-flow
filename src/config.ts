@@ -3,9 +3,9 @@ export const repoUrl = 'https://github.com/cristianoliveira30/bjj-flow';
 // Donation channels. Leave a field empty until the account exists: the support page only lists filled ones,
 // and with none filled every "support" button asks for a GitHub star instead.
 export const sponsor = {
-  github: '', // GitHub username, once enrolled at github.com/sponsors
-  kofi: '', // ko-fi.com/<this>
-  pixKey: '', // prefer a random key (chave aleatória): it is shown publicly
-  pixName: '', // receiver name the bank app shows, so donors know it is right
+  github: 'cristianoliveira30', // GitHub username, once enrolled at github.com/sponsors
+  kofi: 'cristianoliveira30', // ko-fi.com/<this>
+  pixKey: '+5591981270277', // shown publicly; the owner chose this key
+  pixName: 'Cristian Oliveira', // the bank app shows the full legal name on payment
 };
 export const hasDonation = Object.values(sponsor).some(Boolean);
