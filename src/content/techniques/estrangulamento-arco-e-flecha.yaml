@@ -19,3 +19,4 @@ encadeia: [mata-leao]
 midia:
   videos:
     - { youtube: NJV0HIN5GWI, inicio: "18:52", fim: "20:08", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: estrangulamento-arco-e-flecha, titulo: { pt: "Arco e flecha partindo das costas", en: "Bow and arrow choke from back control" } }
+    - { youtube: QVUP7U8W-0c, inicio: "0:03", fim: "4:05", canal: "Stephan Kesting", modalidade: kimono, idioma: en, foco: defesa, transicao: estrangulamento-arco-e-flecha, titulo: { pt: "Defesa do arco e flecha: desça o quadril ficando paralelo, cabeça na axila dele e puxe o cotovelo", en: "Bow and arrow choke defense: drop your hips staying parallel, head into their armpit and peel the elbow" } }

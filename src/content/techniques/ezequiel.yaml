@@ -31,3 +31,4 @@ midia:
   videos:
     - { youtube: NJV0HIN5GWI, inicio: "4:56", fim: "6:28", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: ezequiel-da-montada, titulo: { pt: "Ezequiel na montada", en: "Ezekiel choke from mount" } }
     - { youtube: NJV0HIN5GWI, inicio: "15:21", fim: "16:40", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: ezequiel-do-100kg, titulo: { pt: "Ezequiel do 100 kg", en: "Ezekiel choke from side control" } }
+    - { youtube: WyG6ONEH-HU, inicio: "0:00", fim: "1:00", canal: "Sensei Leandro Dos Santos Flores", modalidade: kimono, idioma: pt, foco: defesa, transicao: ezequiel-de-dentro-da-guarda, titulo: { pt: "Defesa do ezequiel na guarda fechada: abrace os braços dele, estique as pernas para baixo e os braços para cima e raspe", en: "Ezekiel defense from closed guard: hug their arms, stretch your legs down and arms up, then sweep" } }

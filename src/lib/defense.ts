@@ -1,7 +1,8 @@
 // Pairs attacks with defenses. No runtime imports, so node --test can load it (defense.test.ts).
 import { parseState } from './validate.ts';
 
-const ESCAPE_TIPOS = new Set(['fuga', 'reposicao', 'inversao']);
+// Leaving the position the attack needs defends it: escapes, but also sweeps and passes.
+const ESCAPE_TIPOS = new Set(['fuga', 'reposicao', 'inversao', 'raspagem', 'passagem']);
 
 /** The other side(s) of the same position: "montada/cima" -> ["montada/baixo"]. A single-role position (em-pe/neutro) faces itself. */
 export function opponentStates(state: string, papeis: string[]): string[] {
