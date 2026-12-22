@@ -1,0 +1,35 @@
+---
+import { t, type Lang } from '../../i18n/ui';
+import { donateUrl, repoUrl } from '../../config';
+
+interface Props { lang: Lang; variant?: 1 | 2 | 3 }
+const { lang, variant = 1 } = Astro.props;
+const tr = t(lang);
+---
+
+<aside class="donate container" data-reveal aria-labelledby={`donate-q${variant}`}>
+  <svg class="donate-belt" viewBox="0 0 64 16" aria-hidden="true">
+    <rect width="64" height="16" rx="1" fill="currentColor" />
+    <rect x="40" width="14" height="16" fill="var(--red)" />
+  </svg>
+  <div>
+    <p class="eyebrow">{tr('donate.eyebrow')}</p>
+    <p class="donate-q display" id={`donate-q${variant}`}>{tr(`donate.q${variant}`)}</p>
+    <p class="donate-a">{tr(`donate.a${variant}`)}</p>
+    {donateUrl
+      ? <a class="btn btn--primary" href={donateUrl} rel="noopener">{tr('donate.cta')}</a>
+      : <a class="btn btn--primary" href={repoUrl} rel="noopener">★ {tr('donate.star')}</a>}
+  </div>
+</aside>
+
+<style>
+  .donate {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: start;
+    margin-block: var(--space-7) 0; padding: var(--space-5) var(--space-4);
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  }
+  .donate-belt { width: 64px; color: var(--text); margin-top: 0.4rem; }
+  .donate-q { font-size: var(--step-2); line-height: 1.05; margin-block: var(--space-2) var(--space-3); text-transform: uppercase; }
+  .donate-a { max-width: 60ch; margin-bottom: var(--space-4); color: var(--muted); }
+  @media (max-width: 560px) { .donate { grid-template-columns: 1fr; } }
+</style>

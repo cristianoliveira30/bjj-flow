@@ -19,3 +19,6 @@ passos:
   - texto: { pt: "Controle o joelho dele para ele não rolar e aliviar a pressão", en: "Control their knee so they can't roll to relieve the pressure" }
   - texto: { pt: "Torça o pé para dentro, levando os dedos em direção ao bumbum dele, devagar", en: "Twist the foot inward, toes toward their glutes, slowly" }
     detalhe: { pt: "IBJJF: permitida a partir da faixa marrom; torcer o pé para fora só é permitido sem kimono, para marrom e preta adulto", en: "IBJJF: legal from brown belt; twisting the foot outward is only allowed in no-gi for adult brown and black belts" }
+midia:
+  videos:
+    - { youtube: f4OOg_35Xjk, inicio: "0:13", fim: "2:58", canal: "The Grappling Academy", modalidade: sem-kimono, idioma: en, foco: defesa, titulo: { pt: "Defesa do mata-leão no pé: gire (espiral) para o lado certo; se estiver preso, use o outro pé para chutar as mãos dele (em inglês)", en: "Toe hold defense: spiral out the right way; if you are pinned, use your free foot to kick their hands off" } }

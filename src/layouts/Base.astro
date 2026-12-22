@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import 'lenis/dist/lenis.css';
 import { href, languages, langs, switchLang, t, type Lang } from '../i18n/ui';
+import Contribute from '../components/support/Contribute.astro';
+import { donateUrl, repoUrl } from '../config';
 
 interface Props { lang: Lang; title?: string; description?: string }
 const { lang, title, description } = Astro.props;
@@ -13,6 +15,7 @@ const nav = [
   { href: href.techniques(lang), label: tr('nav.techniques'), match: (p: string) => p.startsWith(href.techniques(lang)) },
   { href: href.fundamentals(lang), label: tr('nav.fundamentals'), match: (p: string) => p.startsWith(href.fundamentals(lang)) },
 ];
+const askContrib = /^\/(en|pt)\/(tecnicas|posicoes|fundamentos)\//.test(path);
 const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
 ---
 
@@ -61,18 +64,25 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
       </div>
     </header>
     <main id="main"><slot /></main>
+    {askContrib && <Contribute lang={lang} />}
     <footer class="site-footer">
       <div class="container footer-inner">
         <span class="display footer-brand">BJJ Flow</span>
         <p class="muted">{tr('footer.note')}</p>
-        <a class="muted" href="https://github.com/cristianoliveira30/bjj-flow">{tr('footer.source')}</a>
+        <span class="footer-links">
+          <a class="muted" href={donateUrl || repoUrl}>{tr('footer.donate')}</a>
+          <a class="muted" href={repoUrl}>{tr('footer.source')}</a>
+        </span>
       </div>
     </footer>
     <script>
       import '../scripts/motion';
       // Remember an explicit language choice; the root redirect honors it.
       document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
-        a.addEventListener('click', () => localStorage.setItem('lang', a.dataset.lang!)),
+        a.addEventListener('click', () => {
+          localStorage.setItem('lang', a.dataset.lang!);
+          document.cookie = `lang=${a.dataset.lang}; path=/; max-age=31536000; SameSite=Lax`; // read by worker/index.js
+        }),
       );
       const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
       const sync = () => {
@@ -115,6 +125,7 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
   :global([data-theme='light']) .theme-toggle svg { transform: rotate(180deg); }
   .site-footer { border-top: 1px solid var(--line); padding-block: var(--space-5); margin-top: var(--space-7); }
   .footer-inner { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: baseline; justify-content: space-between; }
+  .footer-links { display: flex; gap: var(--space-4); }
   .footer-brand { font-size: var(--step-1); }
   /* Phones: two rows (brand + tools, then the four sections spread full width). */
   @media (max-width: 720px) {

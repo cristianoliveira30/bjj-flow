@@ -19,6 +19,12 @@ const strings = {
     'toc.mas': "Don'ts",
     'toc.historia': 'History',
     'toc.assistir': 'Watch',
+    'toc.pegadas': 'Grips',
+    'pegadas.title': 'Grips',
+    'pegadas.lead': 'Before any technique there is a hand holding something. How you hold changes how long your forearm lasts and how hard it is to break your grip.',
+    'pegadas.vacaTitle': 'And the “mão de vaca”?',
+    'pegadas.vacaBody': 'It sounds like a grip, but it is a submission: the wristlock. The grip is only the setup: you trap their hand against your body and bend the wrist.',
+    'pegadas.vacaLink': 'See the wristlock',
     'assistir.title': 'Watch',
     'assistir.lead': 'Short lessons on principles, not techniques: how to train and why posture comes first.',
 
@@ -77,6 +83,12 @@ const strings = {
     'toc.mas': 'O que não fazer',
     'toc.historia': 'História',
     'toc.assistir': 'Para assistir',
+    'toc.pegadas': 'Pegadas',
+    'pegadas.title': 'Pegadas',
+    'pegadas.lead': 'Antes de qualquer técnica existe uma mão segurando alguma coisa. O jeito de segurar muda quanto tempo o antebraço aguenta e quão difícil é quebrar a sua pegada.',
+    'pegadas.vacaTitle': 'E a mão de vaca?',
+    'pegadas.vacaBody': 'Parece nome de pegada, mas é finalização: a chave de punho. A pegada é só a preparação: você prende a mão dele contra o seu corpo e dobra o punho.',
+    'pegadas.vacaLink': 'Ver a mão de vaca',
     'assistir.title': 'Para assistir',
     'assistir.lead': 'Aulas curtas sobre princípios, não técnicas: como treinar e por que a postura vem primeiro.',
 
@@ -534,3 +546,33 @@ export const fundamentalsVideos: Video[] = [
   { youtube: 'pMpeSLi-q80', inicio: '5:51', fim: '7:44', canal: 'Felipe Siqueira Jiu Jitsu', modalidade: 'sem-kimono', idioma: 'pt',
     titulo: { pt: 'Não abra a guarda sem quebrar a postura: pendure-se no oponente', en: "Don't open your guard without breaking posture: hang on your opponent" } },
 ];
+
+// Grip types for the Grips section. `figura` names the drawing in components/fundamentals/Grips.astro.
+export type Grip = { id: string; figura: 'macaco' | 'alicate' | 'pistola' | 'c'; nome: T; modalidade: 'kimono' | 'ambos'; texto: T; uso: T };
+export const grips: Grip[] = [
+  {
+    id: 'pegada-de-macaco', figura: 'macaco', modalidade: 'ambos',
+    nome: { pt: 'Pegada de macaco', en: 'Monkey grip' },
+    texto: { pt: 'Os quatro dedos fazem um gancho e o polegar fica do mesmo lado, sem fechar a mão.', en: 'The four fingers make a hook and the thumb stays on the same side, the hand never closes.' },
+    uso: { pt: 'Pegadas rápidas e para poupar o antebraço: gola, faixa, atrás do joelho, nuca no sem kimono.', en: 'Quick grips that spare your forearm: collar, belt, behind the knee, the back of the neck in no-gi.' },
+  },
+  {
+    id: 'pegada-de-alicate', figura: 'alicate', modalidade: 'kimono',
+    nome: { pt: 'Pegada de alicate', en: 'Pinch grip' },
+    texto: { pt: 'O polegar de um lado do pano e os dedos do outro, beliscando o tecido como um alicate.', en: 'Thumb on one side of the cloth and fingers on the other, pinching the fabric like pliers.' },
+    uso: { pt: 'Na borda da manga e na calça, quando não dá tempo ou espaço de fechar a mão.', en: 'On the edge of the sleeve and the pants, when there is no time or room to close the hand.' },
+  },
+  {
+    id: 'pegada-pistola', figura: 'pistola', modalidade: 'kimono',
+    nome: { pt: 'Pegada pistola', en: 'Pistol grip' },
+    texto: { pt: 'Junte a ponta da manga ou da calça e feche a mão em volta, como no cabo de uma pistola.', en: 'Bunch up the end of the sleeve or pants and close your fist around it, like the handle of a pistol.' },
+    uso: { pt: 'Forte e difícil de quebrar: aranha, laço, De La Riva. Nunca coloque os dedos por dentro da manga ou da calça: é proibido pela IBJJF e quebra dedos.', en: 'Strong and hard to break: spider, lasso, De La Riva. Never put your fingers inside the sleeve or pants: it is illegal under IBJJF rules and breaks fingers.' },
+  },
+  {
+    id: 'pegada-em-c', figura: 'c', modalidade: 'ambos',
+    nome: { pt: 'Pegada em C', en: 'C-grip' },
+    texto: { pt: 'Polegar de um lado e dedos do outro, a mão aberta em forma de C em volta do punho ou do tornozelo.', en: 'Thumb on one side and fingers on the other, the hand open in a C shape around the wrist or ankle.' },
+    uso: { pt: 'A base do sem kimono: controle de punho, de tornozelo e de bíceps.', en: 'The foundation of no-gi: wrist, ankle and biceps control.' },
+  },
+];
+

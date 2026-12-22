@@ -19,3 +19,7 @@ passos:
   - texto: { pt: "Puxe o pé dele para o seu peito e arqueie o quadril devagar", en: "Pull their foot to your chest and arch your hips slowly" }
     detalhe: { pt: "IBJJF: permitida a partir da faixa marrom", en: "IBJJF: legal from brown belt" }
 encadeia: [mata-leao-no-pe]
+midia:
+  videos:
+    - { youtube: HwU4-0-JBUM, inicio: "1:38", fim: "5:47", canal: "Stephan Kesting", modalidade: kimono, idioma: en, foco: defesa, titulo: { pt: "Defesa da chave de joelho: controle o tronco dele para ele não girar; se entrar, triângulo nas pernas (sobre a perna atacada), joelhos no chão, cross face e sprawl (em inglês)", en: "Kneebar defense: control their upper body so they cannot spin; if it comes, triangle your legs (over the attacked leg), knees to the mat, cross-face and sprawl" } }
+    - { youtube: HwU4-0-JBUM, inicio: "5:47", fim: "8:34", canal: "Stephan Kesting", modalidade: kimono, idioma: en, foco: defesa, titulo: { pt: "Último recurso contra a chave de joelho quase esticada: sente, puxe o joelho de cima dele para abrir e gire o pé para fora (em inglês)", en: "Last-ditch kneebar escape when the leg is nearly straight: sit up, pull their top knee open and rotate your foot away" } }

@@ -1,0 +1,22 @@
+nome: { pt: Mão de vaca, en: Wristlock }
+tipo: finalizacao
+# conservador: a legalidade da chave de punho para a faixa branca varia entre fontes; confirmar na tabela da IBJJF
+faixa_minima: azul
+apelidos: [Chave de punho, Wrist lock, Kote gaeshi]
+finalizacao: { tipo: chave, alvo: punho }
+transicoes:
+  - id: mao-de-vaca-da-guarda
+    de: guarda-fechada/baixo
+    para: null
+    exige: [controle-punho]
+  - id: mao-de-vaca-da-montada
+    de: montada/cima
+    para: null
+    exige: [controle-punho]
+passos:
+  - texto: { pt: "Espere ele apoiar a mão no seu peito ou agarrar sua gola e prenda a mão dele ali com as suas", en: "Wait for them to post a hand on your chest or grab your collar, then trap that hand there with yours" }
+    detalhe: { pt: "A mão dele precisa ficar colada no seu corpo: é o seu ponto de apoio", en: "Their hand must stay glued to your body: it is your fulcrum" }
+  - texto: { pt: "Dobre o punho dele para dentro, em direção ao antebraço", en: "Bend their wrist inward, toward the forearm" }
+  - texto: { pt: "Aplique a pressão com o peito ou o antebraço, devagar", en: "Apply the pressure with your chest or forearm, slowly" }
+    erro: { pt: "Dar um tranco: o punho se lesiona antes de dar tempo de bater", en: "Jerking it: the wrist gets hurt before they have time to tap" }
+encadeia: [armlock]

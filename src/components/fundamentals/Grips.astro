@@ -1,0 +1,74 @@
+---
+import { fu, grips } from '../../i18n/fundamentals';
+import { href, tx, type Lang } from '../../i18n/ui';
+import { modalidadeLabel } from '../../i18n/terms';
+
+interface Props { lang: Lang; n: string }
+const { lang, n } = Astro.props;
+const f = fu(lang);
+---
+
+<section class="fu-section" id="pegadas" aria-labelledby="pegadas-title">
+  <header class="c-head fu-head" data-reveal>
+    <span class="c-head-n" aria-hidden="true">{n}</span>
+    <h2 id="pegadas-title">{f('pegadas.title')}</h2>
+    <p>{f('pegadas.lead')}</p>
+  </header>
+
+  <ul class="grips" role="list" data-stagger>
+    {grips.map((g) => (
+      <li class="grip card">
+        <!-- schematic drawings: cloth or limb in grey, the hand in outline, thumb filled -->
+        <svg class="grip-fig" viewBox="0 0 120 80" aria-hidden="true">
+          {g.figura === 'macaco' && <>
+            <rect class="g-cloth" x="4" y="40" width="112" height="16" rx="2" />
+            <rect class="g-hand" x="26" y="6" width="58" height="30" rx="10" />
+            {[30, 43, 56, 69].map((x) => <path class="g-hand" d={`M${x} 30 v20 a5.5 5.5 0 0 0 11 0 v-20`} />)}
+            <rect class="g-thumb" x="88" y="16" width="11" height="26" rx="5.5" />
+          </>}
+          {g.figura === 'alicate' && <>
+            <rect class="g-cloth" x="4" y="34" width="112" height="12" rx="2" />
+            <rect class="g-thumb" x="38" y="20" width="42" height="11" rx="5.5" />
+            <rect class="g-hand" x="32" y="49" width="60" height="13" rx="6.5" />
+            <path class="g-arrow" d="M59 8 v9 M54 13 l5 5 5 -5 M62 74 v-9 M57 69 l5 -5 5 5" />
+          </>}
+          {g.figura === 'pistola' && <>
+            <path class="g-cloth" d="M50 2 h20 l-3 76 h-14 z" />
+            {[24, 34, 44, 54].map((y) => <rect class="g-hand" x="36" y={y} width="48" height="10" rx="5" />)}
+            <rect class="g-thumb" x="40" y="12" width="40" height="10" rx="5" />
+          </>}
+          {g.figura === 'c' && <>
+            <circle class="g-cloth" cx="60" cy="46" r="15" />
+            <path class="g-hand g-c" d="M78 26 A 26 26 0 1 0 82 60" />
+            <circle class="g-thumb" cx="80" cy="26" r="5.5" />
+          </>}
+        </svg>
+        <div>
+          <h3>{tx(g.nome, lang)}</h3>
+          <p class="grip-mod">{modalidadeLabel[g.modalidade][lang]}</p>
+          <p>{tx(g.texto, lang)}</p>
+          <p class="muted">{tx(g.uso, lang)}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <aside class="fu-note" data-reveal>
+    <h3>{f('pegadas.vacaTitle')}</h3>
+    <p>{f('pegadas.vacaBody')}</p>
+    <a href={href.technique(lang, 'mao-de-vaca')}>{f('pegadas.vacaLink')} →</a>
+  </aside>
+</section>
+
+<style>
+  .grips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--space-3); }
+  .grip { display: grid; gap: var(--space-3); }
+  .grip-fig { width: 100%; max-width: 12rem; height: auto; }
+  .grip h3 { font-size: var(--step-1); }
+  .grip-mod { font-size: var(--step--1); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-2); }
+  .g-cloth { fill: var(--surface-2); stroke: var(--muted); stroke-width: 1.5; }
+  .g-hand { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; }
+  .g-c { fill: none; stroke-width: 10; stroke-linecap: round; }
+  .g-thumb { fill: var(--text); }
+  .g-arrow { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>

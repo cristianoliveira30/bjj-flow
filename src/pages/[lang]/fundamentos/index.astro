@@ -1,10 +1,12 @@
 ---
+import Donate from '../../../components/support/Donate.astro';
 import Base from '../../../layouts/Base.astro';
 import PageMotion from '../../../components/content/PageMotion.astro';
 import Toc from '../../../components/fundamentals/Toc.astro';
 import Theory from '../../../components/fundamentals/Theory.astro';
 import Belts from '../../../components/fundamentals/Belts.astro';
 import Practices from '../../../components/fundamentals/Practices.astro';
+import Grips from '../../../components/fundamentals/Grips.astro';
 import History from '../../../components/fundamentals/History.astro';
 import VideoList from '../../../components/content/VideoList.astro';
 import '../../../components/content/content.css';
@@ -18,6 +20,7 @@ const f = fu(lang);
 const toc = [
   { id: 'teoria', label: f('toc.teoria') },
   { id: 'faixas', label: f('toc.faixas') },
+  { id: 'pegadas', label: f('toc.pegadas') },
   { id: 'boas-praticas', label: f('toc.boas') },
   { id: 'mas-praticas', label: f('toc.mas') },
   { id: 'historia', label: f('toc.historia') },
@@ -40,12 +43,13 @@ const chars = Math.max(...f('title').split(/\s+/).map((w) => w.length)) + 1;
     <div class="fu-body">
       <Theory lang={lang} n="01" />
       <Belts lang={lang} n="02" />
-      <Practices lang={lang} n="03" id="boas-praticas" kind="do" title={f('boas.title')} lead={f('boas.lead')} items={goodPractices} />
-      <Practices lang={lang} n="04" id="mas-praticas" kind="dont" title={f('mas.title')} lead={f('mas.lead')} items={badPractices} />
-      <History lang={lang} n="05" />
+      <Grips lang={lang} n="03" />
+      <Practices lang={lang} n="04" id="boas-praticas" kind="do" title={f('boas.title')} lead={f('boas.lead')} items={goodPractices} />
+      <Practices lang={lang} n="05" id="mas-praticas" kind="dont" title={f('mas.title')} lead={f('mas.lead')} items={badPractices} />
+      <History lang={lang} n="06" />
       <section class="fu-section" id="assistir" aria-labelledby="assistir-title">
         <header class="c-head fu-head" data-reveal>
-          <span class="c-head-n" aria-hidden="true">06</span>
+          <span class="c-head-n" aria-hidden="true">07</span>
           <h2 id="assistir-title">{f('assistir.title')}</h2>
           <p>{f('assistir.lead')}</p>
         </header>
@@ -53,6 +57,7 @@ const chars = Math.max(...f('title').split(/\s+/).map((w) => w.length)) + 1;
       </section>
     </div>
   </div>
+  <Donate lang={lang} variant={3} />
 </Base>
 
 <style>

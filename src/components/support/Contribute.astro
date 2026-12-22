@@ -1,0 +1,47 @@
+---
+import { t, type Lang } from '../../i18n/ui';
+import { repoUrl } from '../../config';
+
+interface Props { lang: Lang }
+const tr = t(Astro.props.lang);
+---
+
+<aside class="contrib" aria-labelledby="contrib-title" hidden>
+  <button class="contrib-close" type="button" aria-label={tr('contrib.close')}>×</button>
+  <p class="contrib-title" id="contrib-title">{tr('contrib.title')}</p>
+  <p class="contrib-body">{tr('contrib.body')}</p>
+  <a class="contrib-cta" href={`${repoUrl}/issues/new`} rel="noopener">{tr('contrib.cta')} →</a>
+</aside>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.contrib')!;
+  if (localStorage.getItem('contrib-closed') !== '1') {
+    setTimeout(() => (box.hidden = false), 2500); // let the page settle before asking
+  }
+  box.querySelector('.contrib-close')!.addEventListener('click', () => {
+    box.hidden = true;
+    localStorage.setItem('contrib-closed', '1');
+  });
+</script>
+
+<style>
+  .contrib {
+    position: fixed; z-index: 40; top: calc(var(--header-h) + var(--space-3)); right: var(--space-3);
+    width: min(19rem, calc(100vw - 2 * var(--space-3))); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); font-size: var(--step--1);
+    animation: contrib-in 0.5s var(--ease-out) both;
+  }
+  .contrib[hidden] { display: none; }
+  .contrib-title { font-weight: 700; padding-right: 1.5rem; }
+  .contrib-body { color: var(--muted); margin-block: var(--space-1) var(--space-2); }
+  .contrib-cta { font-weight: 600; }
+  .contrib-close {
+    position: absolute; top: 0.25rem; right: 0.25rem; width: 2rem; height: 2rem;
+    background: none; border: 0; color: var(--muted); font-size: 1.3rem; line-height: 1; cursor: pointer;
+  }
+  .contrib-close:hover { color: var(--text); }
+  @keyframes contrib-in { from { opacity: 0; transform: translateY(-8px); } }
+  @media (max-width: 560px) { .contrib-body { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .contrib { animation: none; } }
+</style>

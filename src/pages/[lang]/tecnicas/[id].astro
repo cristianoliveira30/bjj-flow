@@ -1,4 +1,5 @@
 ---
+import Donate from '../../../components/support/Donate.astro';
 import Base from '../../../layouts/Base.astro';
 import PageMotion from '../../../components/content/PageMotion.astro';
 import BeltBadge from '../../../components/content/BeltBadge.astro';
@@ -279,6 +280,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ti
       </a>
     ) : <span />}
   </nav>
+  <Donate lang={lang} variant={1} />
 </Base>
 
 <style>

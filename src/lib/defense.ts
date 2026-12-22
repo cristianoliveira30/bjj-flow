@@ -12,7 +12,7 @@ export function opponentStates(state: string, papeis: string[]): string[] {
 }
 
 /**
- * Techniques the defender can answer `attacks` with: escape-type exits (fuga, reposicao, inversao)
+ * Techniques the defender can answer `attacks` with: escape, sweep and pass exits (ESCAPE_TIPOS)
  * of the opponent state(s) of each attack's origin. Unique ids, `self` excluded, in first-seen order.
  */
 export function escapesAgainst(

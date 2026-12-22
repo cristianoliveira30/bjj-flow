@@ -1,0 +1,24 @@
+nome: { pt: Armlock voador, en: Flying armbar }
+tipo: finalizacao
+# IBJJF: pular na guarda fechada com o adversário em pé é falta para a faixa branca
+faixa_minima: azul
+apelidos: [Flying armlock, Tobi juji gatame]
+finalizacao: { tipo: chave, alvo: cotovelo }
+transicoes:
+  - id: armlock-voador-kimono
+    modalidade: kimono
+    de: em-pe/neutro
+    para: null
+    exige: [pegada-manga, pegada-gola]
+  - id: armlock-voador-sem-kimono
+    modalidade: sem-kimono
+    de: em-pe/neutro
+    para: null
+    exige: [controle-punho, collar-tie]
+passos:
+  - texto: { pt: "Segure firme a manga (ou o punho) e a gola (ou a nuca) do mesmo lado", en: "Grip the sleeve (or wrist) and the collar (or the back of the neck) hard" }
+    detalhe: { pt: "A pegada é o seu apoio no ar: sem ela você só cai", en: "Your grips hold you up in the air: without them you just fall" }
+  - texto: { pt: "Pise com um pé no quadril dele, do lado do braço que você segura", en: "Step one foot onto their hip, on the side of the arm you hold" }
+  - texto: { pt: "Gire o corpo e passe a outra perna por cima da cabeça dele, puxando o braço contra o peito", en: "Spin and swing your other leg over their head, pulling the arm to your chest" }
+    erro: { pt: "Soltar o braço no giro: você cai de costas sem nada nas mãos", en: "Letting go of the arm mid-spin: you land on your back with nothing" }
+  - texto: { pt: "Joelhos apertados, polegar dele para cima e quadril para frente até a finalização", en: "Squeeze the knees, their thumb up, and lift your hips until the tap" }

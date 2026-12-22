@@ -1,4 +1,5 @@
 ---
+import Donate from '../../../components/support/Donate.astro';
 import Base from '../../../layouts/Base.astro';
 import PageMotion from '../../../components/content/PageMotion.astro';
 import ControlChip from '../../../components/content/ControlChip.astro';
@@ -214,6 +215,7 @@ const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(ca
       {p('pos.back')}
     </a>
   </div>
+  <Donate lang={lang} variant={2} />
 </Base>
 
 <script>
