@@ -82,7 +82,7 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
     <footer class="site-footer">
       <div class="container footer-inner">
         <span class="footer-brand"><Wordmark /></span>
-        <p class="muted">{tr('footer.note')}</p>
+        <p class="muted">{tr('footer.by')} <a href="https://cristianoliveira30.github.io/" rel="author">Cristian Oliveira</a>. {tr('footer.note')}</p>
         <span class="footer-links">
           <a class="muted" href={hasDonation ? href.support(lang) : repoUrl}>{tr('footer.donate')}</a>
           <a class="muted" href={repoUrl}>{tr('footer.source')}</a>
