@@ -7,7 +7,7 @@ export const langs = Object.keys(languages) as Lang[];
 // strings live next to their feature in src/i18n/<feature>.ts.
 const ui = {
   en: {
-    'site.title': 'BJJ Flow',
+    'site.title': 'The BJJ Flow',
     'site.tagline': 'The logic behind Brazilian Jiu-Jitsu',
     'site.description': 'Brazilian Jiu-Jitsu as a map: positions are states, techniques are the paths between them.',
     'nav.home': 'Home',
@@ -36,9 +36,18 @@ const ui = {
     'donate.cta': 'Support the project',
     'donate.star': 'Give it a star on GitHub',
     'footer.donate': 'Support the project',
+    'sup.title': 'Support the project',
+    'sup.lead': 'The BJJ Flow is free, ad-free and made by someone who trains. Donations pay for hosting, the domain and the hours spent mapping every video minute by minute.',
+    'sup.github': 'Monthly or one-time, by card. GitHub takes no fee.',
+    'sup.kofi': 'One-time, by card or PayPal. Good for anywhere in the world.',
+    'sup.pix': 'Instant, no fee, from any Brazilian bank app. Copy the key and pay any amount.',
+    'sup.pixTo': 'Receiver',
+    'sup.copy': 'Copy key',
+    'sup.copied': 'Copied',
+    'sup.free': 'No money? Starring the repository and sharing the site with your academy helps just as much.',
   },
   pt: {
-    'site.title': 'BJJ Flow',
+    'site.title': 'The BJJ Flow',
     'site.tagline': 'A lógica por trás do jiu-jitsu brasileiro',
     'site.description': 'O jiu-jitsu brasileiro como um mapa: posições são estados, técnicas são os caminhos entre eles.',
     'nav.home': 'Início',
@@ -67,6 +76,15 @@ const ui = {
     'donate.cta': 'Apoiar o projeto',
     'donate.star': 'Deixe uma estrela no GitHub',
     'footer.donate': 'Apoie o projeto',
+    'sup.title': 'Apoie o projeto',
+    'sup.lead': 'O The BJJ Flow é gratuito, sem anúncios e feito por quem treina. As doações pagam a hospedagem, o domínio e as horas mapeando cada vídeo minuto a minuto.',
+    'sup.github': 'Mensal ou única, no cartão. O GitHub não cobra taxa.',
+    'sup.kofi': 'Doação única, no cartão ou PayPal. Bom para quem está fora do Brasil.',
+    'sup.pix': 'Na hora, sem taxa, de qualquer banco. Copie a chave e mande qualquer valor.',
+    'sup.pixTo': 'Recebedor',
+    'sup.copy': 'Copiar chave',
+    'sup.copied': 'Copiada',
+    'sup.free': 'Sem grana agora? Deixar uma estrela no repositório e mostrar o site para a sua academia ajuda do mesmo jeito.',
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -86,4 +104,5 @@ export const href = {
   techniques: (lang: Lang) => `/${lang}/tecnicas/`,
   technique: (lang: Lang, id: string) => `/${lang}/tecnicas/${id}/`,
   fundamentals: (lang: Lang) => `/${lang}/fundamentos/`,
+  support: (lang: Lang) => `/${lang}/apoie/`,
 };

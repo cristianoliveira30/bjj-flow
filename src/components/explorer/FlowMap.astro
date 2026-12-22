@@ -46,6 +46,20 @@ const masked = (f: Family) => f === 'reversal' || f === 'recover' || f === 'pull
       </div>
     </header>
 
+    <!-- phones: the animated graph is too heavy, so a plain list of every position stands in for it -->
+    <ol class="map-list" role="list">
+      {cols.map((c, i) => (
+        <li>
+          <p class="map-list__cat"><span>{String(i + 1).padStart(2, '0')}</span>{label(categoriaLabel, c, lang)}</p>
+          <ul role="list">
+            {nodes.filter((n) => n.col === i).map((n) => (
+              <li><a class:list={['chip', { 'is-sub': n.depth > 0 }]} href={href.position(lang, n.id)}>{name(n.id)}</a></li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+
     <p class="map-scroll-hint muted" aria-hidden="true">{tr('map.scroll')} <span>→</span></p>
     <div class="map-scroll" data-lenis-prevent-touch>
       <div class="map-canvas">
@@ -107,5 +121,6 @@ const masked = (f: Family) => f === 'reversal' || f === 'recover' || f === 'pull
 
 <script>
   import { initMap } from '../../scripts/explorer/map';
-  document.querySelectorAll<HTMLElement>('#map').forEach(initMap);
+  // shortcut: decided once on load; rotating a tablet past 900px keeps the static list until reload
+  if (!matchMedia('(max-width: 899.98px)').matches) document.querySelectorAll<HTMLElement>('#map').forEach(initMap);
 </script>

@@ -2,8 +2,9 @@
 import '../styles/global.css';
 import 'lenis/dist/lenis.css';
 import { href, languages, langs, switchLang, t, type Lang } from '../i18n/ui';
+import Wordmark from '../components/brand/Wordmark.astro';
 import Contribute from '../components/support/Contribute.astro';
-import { donateUrl, repoUrl } from '../config';
+import { hasDonation, repoUrl } from '../config';
 
 interface Props { lang: Lang; title?: string; description?: string }
 const { lang, title, description } = Astro.props;
@@ -16,6 +17,10 @@ const nav = [
   { href: href.fundamentals(lang), label: tr('nav.fundamentals'), match: (p: string) => p.startsWith(href.fundamentals(lang)) },
 ];
 const askContrib = /^\/(en|pt)\/(tecnicas|posicoes|fundamentos)\//.test(path);
+const fullTitle = title ? `${title} · ${tr('site.title')}` : `${tr('site.title')} — ${tr('site.tagline')}`;
+const desc = description ?? tr('site.description');
+const canonical = new URL(path, Astro.site);
+const noindex = !/^\/(en|pt)\//.test(path); // 404 and anything outside the language trees
 const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
 ---
 
@@ -25,10 +30,23 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title ? `${title} · ${tr('site.title')}` : `${tr('site.title')} — ${tr('site.tagline')}`}</title>
-    <meta name="description" content={description ?? tr('site.description')} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The BJJ Flow" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0f0f11" />
-    {langs.map((l) => <link rel="alternate" hreflang={hreflang(l)} href={switchLang(path, l)} />)}
+    {!noindex && langs.map((l) => <link rel="alternate" hreflang={hreflang(l)} href={new URL(switchLang(path, l), Astro.site)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <script is:inline>
       // Before paint: apply saved theme (or OS preference) so there's no flash.
       const saved = localStorage.getItem('theme');
@@ -39,12 +57,8 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
     <a class="skip visually-hidden" href="#main">{tr('skip')}</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand display" href={href.home(lang)} aria-label={tr('site.title')}>
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <rect x="2" y="12" width="28" height="8" rx="1" fill="currentColor" />
-            <rect x="20" y="12" width="7" height="8" fill="var(--red)" />
-          </svg>
-          <span class="brand-name">BJJ Flow</span>
+        <a class="brand" href={href.home(lang)}>
+          <Wordmark />
         </a>
         <nav class="main-nav" aria-label={tr('nav.main')}>
           {nav.map((n) => <a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a>)}
@@ -67,10 +81,10 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
     {askContrib && <Contribute lang={lang} />}
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span class="display footer-brand">BJJ Flow</span>
+        <span class="footer-brand"><Wordmark /></span>
         <p class="muted">{tr('footer.note')}</p>
         <span class="footer-links">
-          <a class="muted" href={donateUrl || repoUrl}>{tr('footer.donate')}</a>
+          <a class="muted" href={hasDonation ? href.support(lang) : repoUrl}>{tr('footer.donate')}</a>
           <a class="muted" href={repoUrl}>{tr('footer.source')}</a>
         </span>
       </div>
@@ -112,8 +126,7 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
     border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
   }
   .header-inner { height: 100%; display: flex; align-items: center; gap: var(--space-4); }
-  .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; text-decoration: none; }
-  .brand-mark { width: 28px; height: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.7rem; text-decoration: none; }
   .main-nav { display: flex; gap: var(--space-4); margin-inline: auto; }
   .main-nav a, .lang a { text-decoration: none; font-size: var(--step--1); font-weight: 500; color: var(--muted); transition: color 0.2s; }
   .main-nav a:hover, .lang a:hover, .main-nav a[aria-current], .lang a[aria-current] { color: var(--text); }
@@ -131,7 +144,7 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
   @media (max-width: 720px) {
     .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
     .header-inner { flex-wrap: wrap; align-content: center; gap: 0 var(--space-3); }
-    .brand { font-size: 1.15rem; margin-right: auto; height: 52px; }
+    .brand { font-size: 1.4rem; margin-right: auto; height: 52px; }
     .main-nav { order: 3; flex-basis: 100%; justify-content: space-between; margin: 0; height: 44px; align-items: center; border-top: 1px solid var(--line); }
     .main-nav a { padding-block: 0.4rem; }
   }

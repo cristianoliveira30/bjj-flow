@@ -1,6 +1,6 @@
 ---
-import { t, type Lang } from '../../i18n/ui';
-import { donateUrl, repoUrl } from '../../config';
+import { href, t, type Lang } from '../../i18n/ui';
+import { hasDonation, repoUrl } from '../../config';
 
 interface Props { lang: Lang; variant?: 1 | 2 | 3 }
 const { lang, variant = 1 } = Astro.props;
@@ -16,8 +16,8 @@ const tr = t(lang);
     <p class="eyebrow">{tr('donate.eyebrow')}</p>
     <p class="donate-q display" id={`donate-q${variant}`}>{tr(`donate.q${variant}`)}</p>
     <p class="donate-a">{tr(`donate.a${variant}`)}</p>
-    {donateUrl
-      ? <a class="btn btn--primary" href={donateUrl} rel="noopener">{tr('donate.cta')}</a>
+    {hasDonation
+      ? <a class="btn btn--primary" href={href.support(lang)}>{tr('donate.cta')}</a>
       : <a class="btn btn--primary" href={repoUrl} rel="noopener">★ {tr('donate.star')}</a>}
   </div>
 </aside>

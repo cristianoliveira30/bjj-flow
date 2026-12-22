@@ -255,8 +255,10 @@ export function initExplorer(root: HTMLElement) {
     const stage = card.parentElement!;
     const top = stage.getBoundingClientRect().top;
     if (top < header || top > innerHeight * 0.6) {
-      if (lenis) lenis.scrollTo(stage, { offset: -header - 12, duration: 0.8 });
-      else window.scrollTo({ top: scrollY + top - header - 12 });
+      // absolute target from the real scroll position: Lenis' element offset goes stale while pinned sections resize
+      const y = scrollY + top - header - 12;
+      if (lenis) lenis.scrollTo(y, { duration: 0.8 });
+      else window.scrollTo({ top: y });
     }
   }
 

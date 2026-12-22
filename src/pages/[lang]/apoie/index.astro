@@ -1,0 +1,61 @@
+---
+import Base from '../../../layouts/Base.astro';
+import '../../../components/content/content.css';
+import { langs, t, type Lang } from '../../../i18n/ui';
+import { repoUrl, sponsor } from '../../../config';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+---
+
+<Base lang={lang} title={tr('sup.title')} description={tr('sup.lead')}>
+  <section class="c-hero container">
+    <p class="eyebrow">{tr('donate.eyebrow')}</p>
+    <h1 class="c-hero-title" style="--chars:9">{tr('sup.title')}</h1>
+    <p class="c-lead">{tr('sup.lead')}</p>
+  </section>
+
+  <div class="container sup">
+    {sponsor.pixKey && (
+      <article class="card sup-card">
+        <h2>Pix</h2>
+        <p>{tr('sup.pix')}</p>
+        <p class="sup-key"><code data-pix>{sponsor.pixKey}</code></p>
+        {sponsor.pixName && <p class="muted">{tr('sup.pixTo')}: {sponsor.pixName}</p>}
+        <button class="btn btn--primary" type="button" data-copy data-done={tr('sup.copied')}>{tr('sup.copy')}</button>
+      </article>
+    )}
+    {sponsor.github && (
+      <article class="card sup-card">
+        <h2>GitHub Sponsors</h2>
+        <p>{tr('sup.github')}</p>
+        <a class="btn btn--primary" href={`https://github.com/sponsors/${sponsor.github}`} rel="noopener">GitHub Sponsors ↗</a>
+      </article>
+    )}
+    {sponsor.kofi && (
+      <article class="card sup-card">
+        <h2>Ko-fi</h2>
+        <p>{tr('sup.kofi')}</p>
+        <a class="btn btn--primary" href={`https://ko-fi.com/${sponsor.kofi}`} rel="noopener">Ko-fi ↗</a>
+      </article>
+    )}
+    <p class="sup-free">{tr('sup.free')} <a href={repoUrl} rel="noopener">★ GitHub</a></p>
+  </div>
+</Base>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  btn?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(document.querySelector('[data-pix]')!.textContent!.trim());
+    btn.textContent = btn.dataset.done!;
+  });
+</script>
+
+<style>
+  .sup { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-3); }
+  .sup-card { display: grid; gap: var(--space-3); align-content: start; justify-items: start; }
+  .sup-card h2 { font-size: var(--step-2); }
+  .sup-key code { font-size: var(--step-0); word-break: break-all; }
+  .sup-free { grid-column: 1 / -1; color: var(--muted); margin-top: var(--space-4); }
+</style>

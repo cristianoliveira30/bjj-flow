@@ -86,3 +86,16 @@
 
 .map-caption { margin-top: var(--space-3); font-size: var(--step--1); color: var(--muted); min-height: 1.6em; }
 .map-caption b { color: var(--text); }
+
+/* phones: static list instead of the graph */
+.map-list { display: none; }
+@media (max-width: 899.98px) {
+  .map-scroll, .map-scroll-hint, .map-legend, .map-caption { display: none !important; }
+  .map-list, .map-list ul { list-style: none; padding: 0; margin-inline: 0; }
+  .map-list { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+  .map-list__cat { font-weight: 600; margin-bottom: var(--space-2); }
+  .map-list__cat span { color: var(--muted); font-size: var(--step--1); margin-right: 0.6em; }
+  .map-list ul { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .map-list .chip { text-decoration: none; }
+  .map-list .chip.is-sub { color: var(--muted); }
+}
