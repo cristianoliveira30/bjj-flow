@@ -8,6 +8,10 @@ Dá para sair delas, mas nenhuma técnica leva até elas:
 - Guarda worm (`worm`)
 - Gola e manga (`gola-e-manga`)
 - De La Riva reversa (`de-la-riva-reversa`)
+- 50/50 (`50-50`)
+- Ashi garami (`ashi-garami`)
+- Guarda borboleta (`borboleta`)
+- Z-guard (`z-guard`)
 
 ## Estados sem saída
 - Montada técnica por baixo (`montada-tecnica/baixo`)

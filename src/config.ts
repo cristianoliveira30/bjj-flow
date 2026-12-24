@@ -8,4 +8,4 @@ export const sponsor = {
   pixKey: '+5591981270277', // shown publicly; the owner chose this key
   pixName: 'Cristian Oliveira', // the bank app shows the full legal name on payment
 };
-export const hasDonation = Object.values(sponsor).some(Boolean);
+export const hasDonation = Boolean(sponsor.github || sponsor.kofi || sponsor.pixKey);

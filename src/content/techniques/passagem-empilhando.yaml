@@ -1,4 +1,5 @@
 nome: { pt: Passagem empilhando, en: Double under pass }
+descricao: { pt: "Passagem de pressão com os dois braços por baixo das pernas do adversário, dobrando o quadril dele sobre os ombros antes de contornar.", en: "A pressure pass with both arms under the opponent's legs, stacking their hips over their shoulders before you go around." }
 tipo: passagem
 faixa_minima: branca
 apelidos: [Double under, Stack pass, Passagem de duas por baixo]

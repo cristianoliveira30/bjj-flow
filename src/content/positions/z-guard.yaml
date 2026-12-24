@@ -1,4 +1,5 @@
 nome: { pt: Z-guard, en: Z-guard }
+descricao: { pt: "Meia-guarda com o joelho de cima atravessado na frente do adversário, como um escudo. Mantém a distância e dá tempo para repor a guarda ou preparar o ataque.", en: "A half guard with your top knee across the front of the opponent like a shield. It keeps distance and buys time to recover guard or build an attack." }
 pai: meia-guarda
 categoria: meia-guarda
 apelidos: [Knee shield, Joelho escudo]

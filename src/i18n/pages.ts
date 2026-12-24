@@ -1,4 +1,5 @@
 import type { Lang } from './ui';
+import { fill } from './explorer';
 
 // Strings for the content pages (positions + techniques). "{n}"-style tokens are filled by pg().
 const pages = {
@@ -70,7 +71,6 @@ const pages = {
     'tec.noSteps': 'Steps for this technique are still being written.',
     'tec.detail': 'Key point',
     'tec.error': 'Common mistake',
-    'tec.contras': 'Counters',
     'tec.encadeia': 'Chains into',
     'tec.vem': 'Often follows',
     'tec.prev': 'Previous',
@@ -168,7 +168,6 @@ const pages = {
     'tec.noSteps': 'Os passos desta técnica ainda estão sendo escritos.',
     'tec.detail': 'Detalhe',
     'tec.error': 'Erro comum',
-    'tec.contras': 'Contras',
     'tec.encadeia': 'Encadeia com',
     'tec.vem': 'Costuma vir depois de',
     'tec.prev': 'Anterior',
@@ -204,4 +203,4 @@ export type PageKey = keyof (typeof pages)['en'];
 
 /** pg(lang)('tec.showing', { n: 3, total: 9 }) */
 export const pg = (lang: Lang) => (key: PageKey, vars: Record<string, string | number> = {}) =>
-  pages[lang][key].replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`));
+  fill(pages[lang][key], vars);

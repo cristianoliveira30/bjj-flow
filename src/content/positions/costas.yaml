@@ -1,4 +1,5 @@
 nome: { pt: Costas, en: Back control }
+descricao: { pt: "Peito colado nas costas do adversário, com cinto de segurança e ganchos. Ele não te vê e mal consegue atacar: é a posição mais dominante do jiu-jitsu.", en: "Chest glued to the opponent's back, with a seat belt grip and hooks in. They can't see you and can barely attack: the most dominant position in jiu-jitsu." }
 categoria: costas
 apelidos: [Pegada de costas]
 papeis: { atacante: { dominancia: 9 }, defensor: { dominancia: 1 } }

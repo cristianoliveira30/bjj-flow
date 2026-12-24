@@ -55,10 +55,12 @@ const roles = Object.entries(d.papeis).map(([papel, v]) => {
   const threats = merge(opponentStates(state, Object.keys(d.papeis)).flatMap((s) => outgoing(g.transitions, s)), () => ''); // one row per technique
   return { papel, dominancia: v!.dominancia, state, groups, exits: out.length, entries: merge(incoming(g.transitions, state), (tr) => tr.de), threats };
 });
+// same name in both languages: add the category, so the two pages don't share a <title>
+const title = d.nome[other] === d.nome[lang] ? `${tx(d.nome, lang)} (${label(categoriaLabel, d.categoria, lang)})` : tx(d.nome, lang);
 const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(categoriaLabel, d.categoria, lang)}. ${p('pos.intro')}`;
 ---
 
-<Base lang={lang} title={tx(d.nome, lang)} description={description}>
+<Base lang={lang} title={title} description={description}>
   <PageMotion />
   <section class="c-hero container">
     <nav class="c-crumbs" aria-label={p('pos.breadcrumb')} data-hero-item>

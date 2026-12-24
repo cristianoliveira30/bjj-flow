@@ -1,4 +1,5 @@
 nome: { pt: Saddle, en: Saddle }
+descricao: { pt: "Entrelaçamento em que as suas pernas formam um triângulo em volta da perna do adversário, cruzando a linha do quadril. É o controle mais forte para chave de calcanhar e chave de joelho.", en: "An entanglement where your legs form a triangle around the opponent's leg, across their hip line. It is the strongest control for heel hooks and knee bars." }
 categoria: entrelacamento
 apelidos: [Honey hole, "411", Inside sankaku]
 papeis: { atacante: { dominancia: 8 }, defensor: { dominancia: 2 } }

@@ -1,4 +1,5 @@
 nome: { pt: Abertura da guarda em pé, en: Standing guard break }
+descricao: { pt: "Abrir a guarda fechada levantando com postura e empurrando um joelho até os pés do adversário se soltarem. A base para começar a passar.", en: "Open the closed guard by standing with good posture and pushing one knee until the opponent's feet come apart. The first step to passing." }
 tipo: transicao
 faixa_minima: branca
 apelidos: [Quebra de guarda, Abrir a guarda, Guard break]

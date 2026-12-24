@@ -1,4 +1,5 @@
 nome: { pt: Norte-sul, en: North-south }
+descricao: { pt: "Controle por cima com o peito sobre o adversário e a cabeça virada para as pernas dele. Dificulta a reposição de guarda e abre a kimura e o estrangulamento norte-sul.", en: "Top control with your chest on the opponent and your head toward their legs. It makes guard recovery harder and opens the kimura and the north-south choke." }
 categoria: controle
 papeis: { cima: { dominancia: 7 }, baixo: { dominancia: 2 } }
 videos:

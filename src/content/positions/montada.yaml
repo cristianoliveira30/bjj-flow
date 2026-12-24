@@ -1,4 +1,5 @@
 nome: { pt: Montada, en: Mount }
+descricao: { pt: "Você sentado sobre o tronco do adversário, com os joelhos no chão. A gravidade trabalha a seu favor, e braço e pescoço ficam expostos; quem está por baixo precisa fugir logo.", en: "You sit on the opponent's torso with your knees on the mat. Gravity works for you and the arms and neck are exposed; the bottom player needs to escape early." }
 categoria: controle
 papeis: { cima: { dominancia: 8 }, baixo: { dominancia: 1 } }
 videos:

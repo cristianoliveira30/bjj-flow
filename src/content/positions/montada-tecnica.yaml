@@ -1,4 +1,5 @@
 nome: { pt: Montada técnica, en: Technical mount }
+descricao: { pt: "Montada adaptada para quando o adversário vira de lado: um joelho nas costas dele e o outro pé junto ao tronco. Mantém o controle e deixa perto do armlock e das costas.", en: "A mount adapted for when the opponent turns to the side: one knee behind their back and the other foot by their torso. It keeps control and puts the armbar and the back within reach." }
 pai: montada
 categoria: controle
 apelidos: [S-mount]

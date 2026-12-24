@@ -1,4 +1,5 @@
 nome: { pt: Armlock, en: Armbar }
+descricao: { pt: "Chave que estende o cotovelo do adversário usando a força do quadril. Aparece na guarda fechada, na montada, nas costas e em várias outras posições.", en: "A joint lock that extends the opponent's elbow with the power of your hips. It shows up from closed guard, mount, the back and several other positions." }
 tipo: finalizacao
 apelidos: [Chave de braço, Juji gatame]
 finalizacao: { tipo: chave, alvo: cotovelo }
@@ -51,7 +52,6 @@ passos:
     detalhe: { pt: Devagar — no treino o parceiro precisa de tempo para bater, en: Slowly — in training your partner needs time to tap }
 encadeia: [triangulo, omoplata]
 midia:
-  animacao: armlock
   videos:
     - { youtube: NJV0HIN5GWI, inicio: "0:22", fim: "2:03", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: armlock-da-montada, titulo: { pt: "Chave de braço na montada", en: "Armbar from mount" } }
     - { youtube: NJV0HIN5GWI, inicio: "8:11", fim: "9:38", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, transicao: armlock-do-100kg, titulo: { pt: "Chave de braço do 100 kg", en: "Armbar from side control" } }

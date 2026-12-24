@@ -1,4 +1,5 @@
 nome: { pt: Mão de vaca, en: Wristlock }
+descricao: { pt: "Chave que dobra o punho do adversário em direção ao antebraço, da guarda fechada ou da montada. Entra rápido: aplique devagar.", en: "A lock that folds the opponent's wrist toward the forearm, from closed guard or mount. It comes on fast: apply it slowly." }
 tipo: finalizacao
 # conservador: a legalidade da chave de punho para a faixa branca varia entre fontes; confirmar na tabela da IBJJF
 faixa_minima: azul

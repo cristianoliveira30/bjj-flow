@@ -1,4 +1,5 @@
 nome: { pt: 50/50, en: 50/50 }
+descricao: { pt: "Entrelaçamento simétrico: cada um tem uma perna do outro presa, com as mesmas opções de ataque. Quem controla o calcanhar primeiro leva vantagem.", en: "A symmetrical leg entanglement: each player traps one of the other's legs and has the same attacks. Whoever controls the heel first has the edge." }
 categoria: entrelacamento
 papeis: { neutro: { dominancia: 5 } }
 videos:

@@ -1,4 +1,5 @@
 nome: { pt: Single leg X, en: Single leg X }
+descricao: { pt: "Variação da guarda X que controla uma única perna, com um pé no quadril e o outro atrás do joelho dele. Serve para raspar ou atacar o pé.", en: "An X-guard variation that controls a single leg, with one foot on the hip and the other behind the knee. Use it to sweep or to attack the foot." }
 pai: guarda-x
 categoria: guarda
 apelidos: [SLX, Ashi garami (guarda)]

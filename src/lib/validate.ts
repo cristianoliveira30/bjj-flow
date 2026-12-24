@@ -27,7 +27,15 @@ export function validate(positions: Position[], techniques: Technique[], control
     else if (!(papel in position.data.papeis)) problems.push(`${where}: "${posicao}" não tem o papel "${papel}"`);
   };
 
+  // Astro's reference() doesn't check that the target exists; a typo would silently drop the item from the page
+  const tec = new Set(techniques.map((t) => t.id));
+  const checkRefs = (refs: { id: string }[], known: { has(id: string): boolean }, where: string) => {
+    for (const r of refs) if (!known.has(r.id)) problems.push(`${where}: "${r.id}" não existe`);
+  };
+
   for (const t of techniques) {
+    checkRefs(t.data.contras, tec, `${t.id} › contras`);
+    checkRefs(t.data.encadeia, tec, `${t.id} › encadeia`);
     const own = new Set(t.data.transicoes.map((tr) => tr.id));
     for (const v of t.data.midia.videos)
       if (v.transicao && !own.has(v.transicao))
@@ -38,6 +46,7 @@ export function validate(positions: Position[], techniques: Technique[], control
       seen.add(tr.id);
       checkState(tr.de, where);
       if (tr.para) checkState(tr.para, where);
+      checkRefs(tr.exige, ctl, `${where} › exige`);
       if (tr.modalidade === 'sem-kimono')
         for (const r of tr.exige)
           if (ctl.get(r.id)?.data.modalidade === 'kimono')
@@ -45,6 +54,8 @@ export function validate(positions: Position[], techniques: Technique[], control
     }
   }
   for (const p of positions) {
+    checkRefs(p.data.controles_definidores, ctl, `${p.id} › controles_definidores`);
+    if (p.data.pai) checkRefs([p.data.pai], pos, `${p.id} › pai`);
     for (const v of p.data.videos)
       if (v.transicao) problems.push(`${p.id} › vídeo ${v.youtube}@${v.inicio}: "transicao" só vale em vídeos de técnicas`);
     // walk up the parent chain: catches self-parenting and cycles

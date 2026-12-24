@@ -21,7 +21,7 @@ const PAD_Y = 36;
 const ARC_ROOM = 72; // space under the lowest rows for backward arcs
 export const INDENT = 10;
 
-export interface MapNode { id: string; col: number; x: number; y: number; depth: number; out: number; in: number; subs: number }
+export interface MapNode { id: string; col: number; x: number; y: number; depth: number; out: number; in: number }
 export interface MapEdge { from: string; to: string; family: Family; col: number; d: string; techs: string[] }
 
 /** labelWidth: rendered width of a node's label, so forward lines leave from the label's end, not across it. */
@@ -64,10 +64,10 @@ export function layoutMap(g: Graph, labelWidth: (id: string, depth: number) => n
   ordered.forEach((list, col) => {
     const top = PAD_Y + ((rows - list.length) * ROW) / 2 + ROW / 2;
     list.forEach((r, i) =>
-      nodes.set(r.id, { id: r.id, col, depth: r.depth, x: col * colW + 18 + r.depth * INDENT, y: top + i * ROW, out: 0, in: 0, subs: 0 }),
+      nodes.set(r.id, { id: r.id, col, depth: r.depth, x: col * colW + 18 + r.depth * INDENT, y: top + i * ROW, out: 0, in: 0 }),
     );
   });
-  const end: MapNode = { id: END, col: cols.length, depth: 0, x: cols.length * colW + 18, y: PAD_Y + (rows * ROW) / 2, out: 0, in: 0, subs: 0 };
+  const end: MapNode = { id: END, col: cols.length, depth: 0, x: cols.length * colW + 18, y: PAD_Y + (rows * ROW) / 2, out: 0, in: 0 };
 
   const edges: MapEdge[] = [];
   for (const e of agg.values()) {
@@ -75,7 +75,6 @@ export function layoutMap(g: Graph, labelWidth: (id: string, depth: number) => n
     const b = e.to === END ? end : nodes.get(e.to)!;
     a.out += e.techs.size;
     b.in += e.techs.size;
-    if (e.to === END) a.subs += e.techs.size;
     const off = (families.indexOf(e.family) - 2) * 3; // parallel families between the same pair don't overlap
     const dx = b.x - a.x;
     const dy = b.y - a.y;

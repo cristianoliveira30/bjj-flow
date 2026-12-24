@@ -111,7 +111,6 @@ const hreflang = (l: Lang) => (l === 'pt' ? 'pt-BR' : l);
         document.documentElement.dataset.theme = next;
         localStorage.setItem('theme', next);
         sync();
-        window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
       });
     </script>
   </body>

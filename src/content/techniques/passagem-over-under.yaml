@@ -1,4 +1,5 @@
 nome: { pt: Passagem over-under, en: Over-under pass }
+descricao: { pt: "Passagem de pressão com um braço por baixo de uma perna e o outro por cima da outra, prendendo o quadril do adversário.", en: "A pressure pass with one arm under one leg and the other arm over the other leg, pinning the opponent's hips." }
 tipo: passagem
 faixa_minima: branca
 apelidos: [Over under, Por cima e por baixo]

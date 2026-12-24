@@ -1,4 +1,5 @@
 nome: { pt: Estrangulamento relógio, en: Clock choke }
+descricao: { pt: "Contra a tartaruga, você segura a gola, pesa nos ombros do adversário e caminha em volta da cabeça dele como um ponteiro de relógio.", en: "Against the turtle, you hold the collar, drop your weight on the opponent's shoulders and walk around their head like a clock hand." }
 tipo: finalizacao
 faixa_minima: branca
 apelidos: [Clock choke, Relógio]

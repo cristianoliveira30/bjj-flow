@@ -1,4 +1,5 @@
 nome: { pt: Guarda fechada, en: Closed guard }
+descricao: { pt: "Você por baixo, com as pernas cruzadas nas costas do adversário. Quebra a postura dele e ataca braço, pescoço e raspagens; quem está por cima precisa abrir as pernas antes de passar.", en: "You are on the bottom with your legs locked behind the opponent. You break their posture and attack arms, neck and sweeps; the top player must open your legs before passing." }
 categoria: guarda
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
 controles_definidores: [pernas-fechadas]

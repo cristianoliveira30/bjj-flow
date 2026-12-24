@@ -66,11 +66,12 @@ Astro (static output), GSAP + Lenis, TypeScript. Content data in Portuguese, cod
 pnpm install
 pnpm dev      # local server
 pnpm test     # unit tests (graph rules, video times, root language redirect)
+pnpm check    # types and missing translations
 pnpm build    # static site in dist/ (fails on invalid content)
 ```
 
 **Deploy**
-- **Cloudflare Workers** (`wrangler.jsonc`): serves `dist/` and runs `worker/index.js` only on `/`, which redirects to `/pt/` or `/en/` by saved choice, country, then browser language. Build command `pnpm test && pnpm build`, deploy command `npx wrangler deploy`.
+- **Cloudflare Workers** (`wrangler.jsonc`): serves `dist/` and runs `worker/index.js` only on `/`, which redirects to `/pt/` or `/en/` by saved choice, country, then browser language. Build command `pnpm test && pnpm check && pnpm build`, deploy command `npx wrangler deploy`.
 - **Docker** (any static host): `docker build -t bjj-flow . && docker run -p 8080:80 bjj-flow` (nginx; the root picks the language in the browser).
 
 Pending content decisions are tracked in [docs/PENDENCIAS.md](docs/PENDENCIAS.md).

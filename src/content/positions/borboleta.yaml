@@ -1,4 +1,5 @@
 nome: { pt: Guarda borboleta, en: Butterfly guard }
+descricao: { pt: "Guarda sentada com os ganchos por dentro das coxas do adversário. Os ganchos levantam o quadril dele e criam raspagens, arm drags e entradas nas pernas.", en: "A seated guard with both hooks inside the opponent's thighs. The hooks lift their hips and set up sweeps, arm drags and leg entries." }
 pai: guarda-aberta
 categoria: guarda
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }

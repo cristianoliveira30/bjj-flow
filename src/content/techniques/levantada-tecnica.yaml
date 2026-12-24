@@ -1,4 +1,5 @@
 nome: { pt: Levantada técnica, en: Technical stand-up }
+descricao: { pt: "Jeito seguro de sair do chão para a luta em pé, com uma mão protegendo o rosto e a base sempre firme. Também completa várias raspagens.", en: "The safe way to get from the ground to your feet, with one hand guarding your face and a solid base throughout. It also finishes many sweeps." }
 tipo: transicao
 faixa_minima: branca
 apelidos: [Technical stand-up, Levantar em base]

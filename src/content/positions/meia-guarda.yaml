@@ -1,3 +1,4 @@
 nome: { pt: Meia-guarda, en: Half guard }
+descricao: { pt: "Quem está por baixo prende uma perna do adversário entre as suas. Fica no meio do caminho entre a guarda e o 100kg: um lado busca raspar, o outro busca passar.", en: "The bottom player traps one of the opponent's legs between their own. It sits halfway between guard and side control: one side looks to sweep, the other to pass." }
 categoria: meia-guarda
 papeis: { baixo: { dominancia: 3 }, cima: { dominancia: 5 } }

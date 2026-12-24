@@ -1,4 +1,5 @@
 nome: { pt: Passagem toreando, en: Toreando pass }
+descricao: { pt: "Passagem em pé e com velocidade: controle as duas pernas na altura dos joelhos, jogue-as para um lado e contorne pelo outro.", en: "A fast standing pass: control both legs at the knees, throw them to one side and run around the other." }
 tipo: passagem
 faixa_minima: branca
 apelidos: [Toreando, Bullfighter pass]
@@ -24,7 +25,6 @@ passos:
   - texto: { pt: Caia no 100kg com o peito pressionando, en: Drop into side control with chest pressure }
 encadeia: [passagem-leg-drag, passagem-de-joelho]
 midia:
-  animacao: passagem-toreando
   videos:
     - { youtube: FbEKyrd98j0, inicio: "6:00", fim: "6:58", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Da guarda aranha: ande para trás, tire o pé do bíceps e toureie", en: "From spider guard: walk back, clear the foot from the biceps and toreando" } }
     - { youtube: FbEKyrd98j0, inicio: "7:09", fim: "7:58", canal: "Manual do Jiu-Jitsu", modalidade: kimono, idioma: pt, titulo: { pt: "Aranha com uma perna esticada: anule a pegada, tire o peso do gancho e jogue a perna", en: "Spider with one leg extended: kill the grip, take weight off the hook and throw the leg" } }

@@ -94,7 +94,7 @@ const techniques = defineCollection({
       passos: z.array(passo).default([]),
       contras: z.array(reference('techniques')).default([]),
       encadeia: z.array(reference('techniques')).default([]),
-      midia: z.object({ animacao: z.string().optional(), videos: z.array(video).default([]) }).default({ videos: [] }),
+      midia: z.object({ videos: z.array(video).default([]) }).default({ videos: [] }),
       descricao: texto.optional(),
     })
     .superRefine((t, ctx) => {

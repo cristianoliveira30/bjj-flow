@@ -1,4 +1,5 @@
 nome: { pt: Estrangulamento norte-sul, en: North-south choke }
+descricao: { pt: "Estrangulamento sem gola que prende o pescoço entre o braço e o tronco, na posição norte-sul. A pressão vem do quadril baixo e do ajuste do corpo.", en: "A choke without the collar that traps the neck between your arm and torso from north-south. The pressure comes from low hips and body angle." }
 tipo: finalizacao
 faixa_minima: branca
 apelidos: [North-south choke, Norte-sul]

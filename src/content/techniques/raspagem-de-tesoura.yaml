@@ -1,4 +1,5 @@
 nome: { pt: Raspagem de tesoura, en: Scissor sweep }
+descricao: { pt: "Uma das primeiras raspagens da guarda fechada: canela na barriga, perna de baixo atrás do joelho e as duas fechando em tesoura até a montada.", en: "One of the first sweeps from closed guard: shin across the belly, bottom leg behind the knee, and both closing like scissors into mount." }
 tipo: raspagem
 faixa_minima: branca
 transicoes:
@@ -27,7 +28,6 @@ passos:
     detalhe: { pt: "6 pontos: 2 da raspagem + 4 da montada, estabilizada por 3 s", en: "6 points: 2 for the sweep + 4 for the mount, held for 3 s" }
 encadeia: [raspagem-de-quadril]
 midia:
-  animacao: raspagem-de-tesoura
   videos:
     - { youtube: HHkaQe5pYbY, inicio: "0:00", fim: "2:30", canal: "Marcelo Galdino BJJ", modalidade: kimono, idioma: pt, foco: defesa, titulo: { pt: "Duas defesas da raspagem de tesoura: esparrame o peso sobre a perna dele e passe ou vá para as costas", en: "Two scissor sweep defenses: sprawl your weight onto their leg and pass or take the back" } }
     - { youtube: hWs2gyRp09g, inicio: "0:48", fim: "5:22", canal: "Alex Wang Long", modalidade: kimono, idioma: pt, foco: defesa, titulo: { pt: "Base para não tomar raspagem: joelhos abertos em V, quadril baixo e peso distribuído", en: "Base to avoid being swept: knees wide in a V, hips low and weight distributed" } }

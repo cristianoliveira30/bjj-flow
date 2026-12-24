@@ -30,6 +30,7 @@ const qr = pix ? await QRCode.toString(pix, { type: 'svg', margin: 1, errorCorre
         <p class="sup-key"><span class="muted">{tr('sup.key')}</span> <code>{sponsor.pixKey}</code></p>
         {sponsor.pixName && <p class="muted">{tr('sup.pixTo')}: {sponsor.pixName}</p>}
         <button class="btn btn--primary" type="button" data-copy={pix} data-done={tr('sup.copied')}>{tr('sup.copy')}</button>
+        <p class="sup-key" data-copy-text hidden><code>{pix}</code></p>
       </article>
     )}
     {sponsor.github && (
@@ -53,8 +54,13 @@ const qr = pix ? await QRCode.toString(pix, { type: 'svg', margin: 1, errorCorre
 <script>
   const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
   btn?.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(btn.dataset.copy!);
-    btn.textContent = btn.dataset.done!;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy!);
+      btn.textContent = btn.dataset.done!;
+    } catch {
+      // clipboard blocked, or missing on plain http: show the code to copy by hand
+      document.querySelector<HTMLElement>('[data-copy-text]')!.hidden = false;
+    }
   });
 </script>
 

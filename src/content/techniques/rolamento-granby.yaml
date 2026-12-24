@@ -1,4 +1,5 @@
 nome: { pt: Rolamento Granby, en: Granby roll }
+descricao: { pt: "Rolar sobre os ombros para sair da tartaruga e voltar de frente, com as pernas entre você e o adversário.", en: "Roll across your shoulders to leave the turtle and face the opponent again with your legs between you." }
 tipo: reposicao
 faixa_minima: branca
 apelidos: [Granby, Granby roll]

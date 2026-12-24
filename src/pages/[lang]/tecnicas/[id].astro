@@ -91,11 +91,12 @@ const art = {
 const videoFor = (trId: string) => videos.findIndex((v) => v.transicao === trId);
 
 const sectionN = (() => { let n = 0; return () => String(++n).padStart(2, '0'); })();
-const isSub = !!d.finalizacao;
+// same name in both languages: add the kind of move, so the two pages don't share a <title>
+const title = d.nome[other] === d.nome[lang] ? `${tx(d.nome, lang)} (${label(tipoLabel, d.tipo, lang)})` : tx(d.nome, lang);
 const description = tx(d.descricao, lang) || `${tx(d.nome, lang)} — ${label(tipoLabel, d.tipo, lang)}. ${transitions.map((tr) => `${stateText(tr.de)} → ${stateText(tr.para)}`).filter((v, i, a) => a.indexOf(v) === i).join('; ')}.`;
 ---
 
-<Base lang={lang} title={tx(d.nome, lang)} description={description}>
+<Base lang={lang} title={title} description={description}>
   <PageMotion />
   <section class="c-hero container t-hero">
     <div class="t-hero-text">

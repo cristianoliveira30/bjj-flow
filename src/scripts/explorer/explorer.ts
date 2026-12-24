@@ -1,6 +1,7 @@
 // Flow Explorer: a tiny state machine player. Plain DOM; GSAP only decorates state changes.
 import { Flip, gsap, lenis, reducedMotion, ScrollTrigger } from '../motion';
 import { fill } from '../../i18n/explorer';
+import { sideScore } from '../../lib/score';
 import type { ClientExit, ClientGraph, ClientState, Mod } from '../../lib/client-graph';
 
 interface Step { state: string | null; via: ClientExit | null; switched?: boolean }
@@ -40,7 +41,7 @@ export function initExplorer(root: HTMLElement) {
   let shown = { points: 0, dom: 0 };
 
   const cur = () => steps[steps.length - 1];
-  const score = () => steps.reduce((n, s) => n + (s.via?.pts ?? 0), 0);
+  const score = () => sideScore(steps);
   const moves = () => steps.filter((s) => s.via).length;
   const stateText = (s: ClientState) => `${s.name} · ${s.roleLabel}`;
   const visible = (e: ClientExit) => mode === 'ambos' || e.mod === 'ambos' || e.mod === mode;

@@ -1,4 +1,5 @@
 nome: { pt: Lockdown, en: Lockdown }
+descricao: { pt: "Meia-guarda em que as suas pernas travam a perna do adversário pelo tornozelo. Estica a base dele e abre a raspagem velha escola e a cadeira elétrica.", en: "A half guard where your legs lock the opponent's leg at the ankle. It stretches their base and opens the old school sweep and the electric chair." }
 pai: meia-guarda
 categoria: meia-guarda
 papeis: { baixo: { dominancia: 3 }, cima: { dominancia: 5 } }

@@ -1,4 +1,5 @@
 import type { Lang } from './ui';
+import { fill } from './explorer';
 
 // Strings for the home narrative (Hero, Concept, DominanceLadder).
 // {name} placeholders are filled by hs(lang)(key, { name: value }).
@@ -134,7 +135,7 @@ home.pt satisfies Record<HomeKey, string>;
 export const hs =
   (lang: Lang) =>
   (key: HomeKey, vars: Record<string, string | number> = {}) =>
-    home[lang][key].replace(/\{(\w+)\}/g, (m, k: string) => String(vars[k] ?? m));
+    fill(home[lang][key], vars);
 
 /** "Guarda fechada" -> "guarda fechada", for names used mid-sentence. */
 export const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);

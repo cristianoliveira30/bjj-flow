@@ -1,3 +1,4 @@
 nome: { pt: Em pé, en: Standing }
+descricao: { pt: "Onde a luta começa: os dois em pé, sem ninguém no controle. Daqui você derruba, puxa para a guarda ou ataca o pescoço.", en: "Where the fight starts: both players standing, nobody in control. From here you take them down, pull guard or attack the neck." }
 categoria: em-pe
 papeis: { neutro: { dominancia: 5 } }

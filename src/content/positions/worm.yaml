@@ -1,4 +1,5 @@
 nome: { pt: Guarda worm, en: Worm guard }
+descricao: { pt: "Guarda de kimono que passa a lapela do adversário por trás da perna dele e a segura do outro lado. A lapela funciona como uma corda: prende a base e prepara raspagens.", en: "A gi guard that feeds the opponent's lapel behind their leg and holds it on the other side. The lapel works like a rope: it ties up their base and sets up sweeps." }
 pai: guarda-aberta
 categoria: guarda
 modalidade: kimono

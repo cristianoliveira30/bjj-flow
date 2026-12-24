@@ -1,3 +1,4 @@
 nome: { pt: Joelho na barriga, en: Knee on belly }
+descricao: { pt: "Controle por cima com o joelho na barriga do adversário e a outra perna aberta como base. Pressiona, vale pontos e deixa você livre para montar ou atacar o braço.", en: "Top control with your knee on the opponent's belly and the other leg out as a base. It adds pressure, scores points and leaves you free to mount or attack the arm." }
 categoria: controle
 papeis: { cima: { dominancia: 7 }, baixo: { dominancia: 2 } }

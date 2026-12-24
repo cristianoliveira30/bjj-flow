@@ -1,3 +1,4 @@
 nome: { pt: Tartaruga, en: Turtle }
+descricao: { pt: "De quatro apoios, com cotovelos e joelhos juntos para se proteger. Quem está por baixo quer repor a guarda; quem está por cima procura as costas ou o pescoço.", en: "On all fours with elbows and knees tucked in for protection. The bottom player wants to recover guard; the top player hunts for the back or the neck." }
 categoria: tartaruga
 papeis: { cima: { dominancia: 6 }, baixo: { dominancia: 3 } }

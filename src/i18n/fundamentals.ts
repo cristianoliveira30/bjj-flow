@@ -1,5 +1,6 @@
 import type { Video } from '../content.config';
 import type { Lang } from './ui';
+import { fill } from './explorer';
 
 // Content of /fundamentos/: interface strings (fu) plus the editorial data, every text in { pt, en }.
 // Belt rules follow the IBJJF graduation system (ibjjf.com/graduation-system); history entries only
@@ -139,7 +140,7 @@ const strings = {
 
 export type FuKey = keyof (typeof strings)['en'];
 export const fu = (lang: Lang) => (key: FuKey, vars: Record<string, string | number> = {}) =>
-  strings[lang][key].replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`));
+  fill(strings[lang][key], vars);
 
 /* ---------------------------------------------------------------- theory */
 

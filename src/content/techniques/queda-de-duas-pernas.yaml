@@ -1,4 +1,5 @@
 nome: { pt: Baiana, en: Double leg takedown }
+descricao: { pt: "Queda clássica do wrestling: mudar de nível, entrar entre os pés do adversário e abraçar as duas pernas dele. Também chamada de double leg.", en: "The classic wrestling takedown: change levels, step in between the opponent's feet and wrap both legs. Known in Brazil as the baiana." }
 tipo: queda
 faixa_minima: branca
 apelidos: [Double leg, Queda de duas pernas, Morote gari]

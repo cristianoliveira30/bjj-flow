@@ -1,4 +1,5 @@
 nome: { pt: Guarda aberta, en: Open guard }
+descricao: { pt: "Qualquer guarda em que as pernas não estão fechadas nas costas do adversário. Pés, ganchos e pegadas fazem o controle, e dela nascem variações como aranha, De La Riva e borboleta.", en: "Any guard where your legs aren't locked behind the opponent. Feet, hooks and grips do the controlling, and variations such as spider, De La Riva and butterfly grow from it." }
 categoria: guarda
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }
 videos:

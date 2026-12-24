@@ -1,4 +1,5 @@
 nome: { pt: Guarda X, en: X-guard }
+descricao: { pt: "Você fica embaixo do adversário em pé, com os dois ganchos em X em volta de uma perna dele. Controla a base e o deixa muito fácil de raspar.", en: "You sit underneath a standing opponent with both hooks forming an X around one leg. It controls their base and leaves them very easy to sweep." }
 pai: guarda-aberta
 categoria: guarda
 papeis: { baixo: { dominancia: 5 }, cima: { dominancia: 3 } }

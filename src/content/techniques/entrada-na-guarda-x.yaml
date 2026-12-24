@@ -1,4 +1,5 @@
 nome: { pt: Entrada na guarda X, en: X-guard entry }
+descricao: { pt: "Caminhos para entrar embaixo do adversário e montar os ganchos da guarda X, saindo da aranha, do laço, da De La Riva ou do 50/50.", en: "Ways to get under the opponent and set the X-guard hooks, starting from spider, lasso, De La Riva or 50/50." }
 tipo: transicao
 faixa_minima: branca
 apelidos: [Entrada na X, X-guard entry]

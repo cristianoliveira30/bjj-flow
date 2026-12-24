@@ -3,8 +3,8 @@
 import { modalidadeLabel, label } from '../../i18n/terms';
 import type { Lang } from '../../i18n/ui';
 
-interface Props { modalidade: string; lang: Lang; /** custom text instead of the ruleset label */ text?: string }
-const { modalidade, lang, text } = Astro.props;
+interface Props { modalidade: string; lang: Lang }
+const { modalidade, lang } = Astro.props;
 const gi = modalidade !== 'sem-kimono';
 const nogi = modalidade !== 'kimono';
 ---
@@ -14,7 +14,7 @@ const nogi = modalidade !== 'kimono';
     {gi && <path d="M3 2l5 6.5L13 2M8 8.5V15" />}
     {nogi && <path d={gi ? 'M21 3a5 5 0 0 0 10 0M21 3v12M31 3v12' : 'M3 3a5 5 0 0 0 10 0M3 3v12M13 3v12'} />}
   </svg>
-  {text ?? label(modalidadeLabel, modalidade, lang)}
+  {label(modalidadeLabel, modalidade, lang)}
 </span>
 
 <style>

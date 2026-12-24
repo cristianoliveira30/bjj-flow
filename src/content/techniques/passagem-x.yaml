@@ -1,4 +1,5 @@
 nome: { pt: Passagem X, en: X-pass }
+descricao: { pt: "Passagem em pé que usa um passo cruzado para trás e empurra o joelho do adversário para contornar a guarda sentada ou a borboleta.", en: "A standing pass that uses a cross step behind while pushing the opponent's knee to get around seated or butterfly guard." }
 tipo: passagem
 faixa_minima: branca
 apelidos: [X-pass, X pass]

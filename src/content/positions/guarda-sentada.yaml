@@ -1,4 +1,5 @@
 nome: { pt: Guarda sentada, en: Seated guard }
+descricao: { pt: "Guarda aberta com você sentado de frente para o adversário, apoiado e pronto para se mover. Boa para arm drag, guilhotina, entradas nas pernas e para voltar em pé.", en: "An open guard where you sit facing the opponent, posted and ready to move. Good for arm drags, guillotines, leg entries and getting back to your feet." }
 pai: guarda-aberta
 categoria: guarda
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }

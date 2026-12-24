@@ -1,4 +1,5 @@
 nome: { pt: Meia-guarda profunda, en: Deep half guard }
+descricao: { pt: "Meia-guarda em que você entra embaixo do quadril do adversário e abraça a coxa dele. O peso dele fica sobre você sem base, pronto para ser raspado.", en: "A half guard where you slide under the opponent's hips and hug their thigh. Their weight sits on you without a base, ready to be swept." }
 pai: meia-guarda
 categoria: meia-guarda
 papeis: { baixo: { dominancia: 4 }, cima: { dominancia: 4 } }

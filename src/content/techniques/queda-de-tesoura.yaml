@@ -1,4 +1,5 @@
 nome: { pt: Queda de tesoura, en: Scissor takedown }
+descricao: { pt: "Queda que fecha as pernas em tesoura no adversário e termina na montada. Cair sobre o joelho dele pode lesionar: treine com cuidado.", en: "A takedown that scissors the opponent with your legs and lands in mount. Falling onto their knee can injure it: train it with care." }
 tipo: queda
 faixa_minima: branca
 apelidos: [Yoko tomoe, Tesoura em pé]

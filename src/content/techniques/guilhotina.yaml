@@ -1,4 +1,5 @@
 nome: { pt: Guilhotina, en: Guillotine choke }
+descricao: { pt: "Estrangulamento pela frente, com o antebraço sob o queixo do adversário. Pune quem entra de cabeça baixa, em pé ou dentro da guarda.", en: "A front choke with your forearm under the opponent's chin. It punishes anyone who comes in head down, standing or inside the guard." }
 tipo: finalizacao
 faixa_minima: branca
 apelidos: [Guillotine, Mae hadaka jime]

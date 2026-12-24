@@ -6,19 +6,18 @@ import { pg } from '../../i18n/pages';
 import { href, tx, type Lang } from '../../i18n/ui';
 import { loadGraph, parseState } from '../../lib/graph';
 
-interface Props { state: string | null; lang: Lang; size?: 'sm' | 'lg'; /** render as text, not a link (e.g. the current page) */ static?: boolean }
-const { state, lang, size = 'sm', static: isStatic = false } = Astro.props;
+interface Props { state: string | null; lang: Lang; size?: 'sm' | 'lg' }
+const { state, lang, size = 'sm' } = Astro.props;
 const g = await loadGraph();
 const s = state ? parseState(state) : null;
 const pos = s ? g.position.get(s.posicao) : undefined;
-const Tag = isStatic || !s ? 'span' : 'a';
 ---
 
 {s ? (
-  <Tag class:list={['state', `state--${size}`]} href={Tag === 'a' ? `${href.position(lang, s.posicao)}#${s.papel}` : undefined} data-state={state}>
+  <a class:list={['state', `state--${size}`]} href={`${href.position(lang, s.posicao)}#${s.papel}`} data-state={state}>
     <span class="state-pos">{pos ? tx(pos.data.nome, lang) : s.posicao}</span>
     <span class="state-role">{label(papelLabel, s.papel, lang)}</span>
-  </Tag>
+  </a>
 ) : (
   <span class:list={['state', 'state--end', `state--${size}`]} data-state="end">
     <span class="state-pos">{pg(lang)('end.short')}</span>

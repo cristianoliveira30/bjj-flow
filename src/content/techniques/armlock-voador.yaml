@@ -1,4 +1,5 @@
 nome: { pt: Armlock voador, en: Flying armbar }
+descricao: { pt: "Chave de braço que começa em pé: você pisa no quadril do adversário e passa a perna por cima da cabeça dele. Exige pegadas firmes e muito controle no treino.", en: "An armbar that starts on the feet: you step on the opponent's hip and swing a leg over their head. It needs firm grips and a lot of control in training." }
 tipo: finalizacao
 # IBJJF/CBJJ: o tiro de guarda (pular na guarda fechada) é proibido para a faixa branca
 faixa_minima: azul

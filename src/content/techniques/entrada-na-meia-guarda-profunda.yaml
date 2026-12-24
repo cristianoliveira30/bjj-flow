@@ -1,4 +1,5 @@
 nome: { pt: Entrada na meia-guarda profunda, en: Deep half guard entry }
+descricao: { pt: "Da meia-guarda por baixo, entrar com a cabeça e o ombro sob o quadril do adversário quando ele tira o peso.", en: "From bottom half guard, slide your head and shoulder under the opponent's hips when they lift their weight." }
 tipo: transicao
 faixa_minima: branca
 apelidos: [Deep half entry]

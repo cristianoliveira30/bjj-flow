@@ -1,4 +1,5 @@
 nome: { pt: Passagem da guarda X, en: X-guard pass }
+descricao: { pt: "Recuperar o equilíbrio, desfazer os ganchos e soltar a perna para passar a guarda X até o 100kg.", en: "Regain your balance, clear the hooks and free your leg to pass X-guard into side control." }
 tipo: passagem
 faixa_minima: branca
 apelidos: [X-guard pass, Passar a guarda X]

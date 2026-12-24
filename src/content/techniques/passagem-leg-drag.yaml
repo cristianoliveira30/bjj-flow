@@ -1,4 +1,5 @@
 nome: { pt: Passagem leg drag, en: Leg drag pass }
+descricao: { pt: "Arrastar a perna do adversário para o outro lado e prendê-la com o seu quadril, tirando a guarda do caminho.", en: "Drag the opponent's leg across to the other side and pin it with your hips, taking the guard out of the way." }
 tipo: passagem
 faixa_minima: branca
 apelidos: [Leg drag, Arrastar a perna]

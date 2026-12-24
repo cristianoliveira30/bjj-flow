@@ -1,4 +1,5 @@
 nome: { pt: Ashi garami, en: Ashi garami }
+descricao: { pt: "Entrelaçamento básico de ataque às pernas: uma perna do adversário fica presa entre as suas, com o pé dele junto ao seu corpo. Dela saem a chave de pé reta e a entrada no saddle.", en: "The basic leg-attack entanglement: one of their legs is trapped between yours, with the foot close to your body. It leads to the straight ankle lock and the saddle." }
 categoria: entrelacamento
 apelidos: [Straight ashi]
 papeis: { atacante: { dominancia: 6 }, defensor: { dominancia: 3 } }

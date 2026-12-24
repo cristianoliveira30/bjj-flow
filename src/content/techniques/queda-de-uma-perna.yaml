@@ -1,4 +1,5 @@
 nome: { pt: Queda de uma perna, en: Single leg takedown }
+descricao: { pt: "Entrar em uma perna do adversário, levantá-la e finalizar girando ou varrendo o pé de apoio. Também chamada de single leg.", en: "Shoot on one of the opponent's legs, lift it and finish by turning or sweeping the supporting foot." }
 tipo: queda
 faixa_minima: branca
 apelidos: [Single leg, Single]
