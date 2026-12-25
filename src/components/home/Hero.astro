@@ -80,6 +80,7 @@ const mapLabel = s('hero.map.label', { list: [...nodes.map((n) => name(n.id)), f
     </div>
 
     <figure class="hero__figure" data-intro>
+      <div class="hero__stage" data-stage>
       <div class="hero__map" role="img" aria-label={mapLabel}>
         <svg class="hero__svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
           <!-- belt body: only shown while animating (the static/no-JS view is the finished map) -->
@@ -104,6 +105,7 @@ const mapLabel = s('hero.map.label', { list: [...nodes.map((n) => name(n.id)), f
         <span class="hero__node hero__node--end" style={`left:${pct(finish.x, W)};top:${pct(finish.y - 44, H)}`}>{finishLabel}</span>
       </div>
       <figcaption class="hero__caption">{s('hero.caption')}</figcaption>
+      </div>
     </figure>
   </div>
 
@@ -246,8 +248,14 @@ const mapLabel = s('hero.map.label', { list: [...nodes.map((n) => name(n.id)), f
   :global(.home-anim) [data-intro] { visibility: hidden; }
   :global(.home-anim) .hero__belt { display: inline; }
 
+  /* phones: the drawing stops mid-screen while the page scrolls its ::after, and transforms there (hero.ts reads both) */
+  @media (max-width: 899.98px) and (min-height: 520px) {
+    :global(.home-anim) .hero__stage { position: sticky; top: calc(var(--header-h) + max(0.5rem, (100svh - var(--header-h) - min(100vw, 36rem)) / 2)); }
+    :global(.home-anim) .hero__figure::after { content: ''; display: block; height: 100svh; }
+  }
+
   @media (max-width: 899.98px) {
-    .hero { min-height: 0; padding-block: var(--space-4) var(--space-7); }
+    .hero { min-height: 0; padding-block: var(--space-4) var(--space-5); }
     /* narrow: title, then the belt (so the signature graphic is on the first screen), then lead + CTAs */
     .hero__inner { grid-template-columns: 1fr; gap: 0; }
     .hero__copy { display: contents; }

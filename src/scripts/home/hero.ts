@@ -54,13 +54,17 @@ function init(root: HTMLElement) {
 
   // ---- scroll: the belt unties into the map ----
   const mm = gsap.matchMedia();
+  const stage = root.querySelector<HTMLElement>('[data-stage]')!;
   mm.add({ desktop: PIN_MQ, mobile: NO_PIN_MQ }, (ctx) => {
+    const held = getComputedStyle(stage).position === 'sticky'; // phones: CSS holds the drawing on screen
     const desktop = !!ctx.conditions?.desktop;
     const tl = gsap.timeline({
       defaults: { ease: 'power3.inOut' },
       scrollTrigger: desktop
         ? { trigger: root, start: () => `top top+=${headerOffset()}`, end: '+=170%', pin: true, scrub: 1, invalidateOnRefresh: true }
-        : { trigger: map, start: 'top 32%', end: 'bottom 30%', scrub: 1 },
+        : held
+          ? { trigger: stage, start: () => `top top+=${parseFloat(getComputedStyle(stage).top)}`, end: () => `+=${innerHeight * 0.9}`, scrub: 0.5, invalidateOnRefresh: true }
+          : { trigger: map, start: 'top 32%', end: 'bottom 30%', scrub: 1 },
     });
     tl.to('[data-cue-out]', { autoAlpha: 0, duration: 0.15, ease: 'none' }, 0)
       .to('[data-belt-out]', { opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.05);

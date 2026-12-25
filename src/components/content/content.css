@@ -33,6 +33,7 @@
 
 @media (max-width: 640px) {
   .c-hero { padding-block: var(--space-5) var(--space-4); }
+  .c-hero-title { margin-top: var(--space-3); } /* air between the label and the title */
   .c-head { grid-template-columns: minmax(0, 1fr); }
   .c-head p { grid-column: 1; }
   .c-stats { gap: var(--space-4) var(--space-5); }

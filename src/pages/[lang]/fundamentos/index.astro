@@ -27,7 +27,7 @@ const toc = [
   { id: 'assistir', label: f('toc.assistir') },
 ];
 // +1: Anton's M/N/D run wider than the 0.48em average content.css assumes
-const chars = Math.max(...f('title').split(/\s+/).map((w) => w.length)) + 1;
+const chars = Math.max(...f('title').split(/\s+/).map((w) => w.length)) * 0.85; // narrow letters: room for a bigger title
 ---
 
 <Base lang={lang} title={f('title')} description={f('intro')}>
