@@ -9,3 +9,6 @@ export const sponsor = {
   pixName: 'Cristian Oliveira', // the bank app shows the full legal name on payment
 };
 export const hasDonation = Boolean(sponsor.github || sponsor.kofi || sponsor.pixKey);
+
+// The sister site, linked above the footer of every page. Both sites use /pt/ and /en/.
+export const sister = { url: 'https://thekarateflow.com', name: 'The Karate Flow' };
