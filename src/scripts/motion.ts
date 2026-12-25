@@ -17,7 +17,8 @@ export const lenis: Lenis | null = reducedMotion ? null : new Lenis({ anchors: t
 if (lenis) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
+  // after a stall (over 0.12s) an animation goes on from where it was, instead of jumping ahead
+  gsap.ticker.lagSmoothing(120, 33);
 }
 
 export { gsap, ScrollTrigger, DrawSVGPlugin, SplitText, Flip };

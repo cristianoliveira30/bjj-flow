@@ -1,8 +1,8 @@
 // Hero: the belt draws itself on load, then unties into the map as you scroll.
 // Static markup is the finished map; here we rewind every line to its belt shape first.
-import { gsap, SplitText, reducedMotion } from '../motion';
+import { gsap, lenis, SplitText, reducedMotion } from '../motion';
 import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin';
-import { headerOffset, NO_PIN_MQ, PIN_MQ } from './shared';
+import { headerOffset, NO_PIN_MQ, PIN_MQ, settled } from './shared';
 
 gsap.registerPlugin(MorphSVGPlugin); // home only, so not in motion.ts
 
@@ -30,20 +30,27 @@ function init(root: HTMLElement) {
 
   // ---- intro (on load) ----
   const split = SplitText.create(title, { type: 'words,chars' });
-  const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  const intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
   intro
     .from(split.chars, { yPercent: 115, duration: 1.2, stagger: 0.035 }, 0.1)
-    .from(edges, { drawSVG: 0, duration: 1.7, ease: 'expo.inOut', stagger: 0.045 }, 0)
-    .from('[data-belt-in]', { opacity: 0, duration: 1.2, ease: 'power2.out' }, 1)
-    .from(finish, { scaleX: 0, transformOrigin: '0% 50%', duration: 0.9 }, 1.2)
+    .from(edges, { drawSVG: 0, duration: 2.6, ease: 'power3.inOut', stagger: 0.09 }, 0.3)
+    .from('[data-belt-in]', { opacity: 0, duration: 1.4, ease: 'power2.out' }, 2.4)
+    .from(finish, { scaleX: 0, transformOrigin: '0% 50%', duration: 0.9 }, 3)
     .from(['.hero__eyebrow', '.hero__lead', '.hero__ctas', '.hero__caption'].map((s) => root.querySelector(s)), {
       autoAlpha: 0, y: 28, duration: 1.1, stagger: 0.09,
     }, 0.55)
-    .from('[data-cue-in]', { autoAlpha: 0, y: -10, duration: 0.8 }, 1.6)
+    .from('[data-cue-in]', { autoAlpha: 0, y: -10, duration: 0.8 }, 3.4)
     // dashes were only for drawing; the morph changes path lengths
     .add(() => gsap.set(edges, { clearProps: 'strokeDasharray,strokeDashoffset' }));
   // everything is in its start state now: reveal (CSS hid it to avoid a flash)
   gsap.set(root.querySelectorAll('[data-intro]'), { visibility: 'visible' });
+  // the veil (Hero.astro) covers the page until the browser can draw the intro without stuttering
+  lenis?.stop();
+  settled().then(() => {
+    document.documentElement.classList.remove('home-wait');
+    lenis?.start();
+    intro.play();
+  });
 
   // ---- scroll: the belt unties into the map ----
   const mm = gsap.matchMedia();
@@ -52,7 +59,7 @@ function init(root: HTMLElement) {
     const tl = gsap.timeline({
       defaults: { ease: 'power3.inOut' },
       scrollTrigger: desktop
-        ? { trigger: root, start: () => `top top+=${headerOffset()}`, end: '+=120%', pin: true, scrub: 1, invalidateOnRefresh: true }
+        ? { trigger: root, start: () => `top top+=${headerOffset()}`, end: '+=170%', pin: true, scrub: 1, invalidateOnRefresh: true }
         : { trigger: map, start: 'top 32%', end: 'bottom 30%', scrub: 1 },
     });
     tl.to('[data-cue-out]', { autoAlpha: 0, duration: 0.15, ease: 'none' }, 0)

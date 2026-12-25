@@ -52,10 +52,12 @@ const mapLabel = s('hero.map.label', { list: [...nodes.map((n) => name(n.id)), f
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const h = document.documentElement;
     h.classList.add('home-anim');
-    setTimeout(() => h.classList.contains('home-ready') || h.classList.remove('home-anim'), 4000);
+    if (!location.hash) h.classList.add('home-wait'); // a link to a section goes straight there
+    setTimeout(() => h.classList.contains('home-ready') || h.classList.remove('home-anim', 'home-wait'), 5000);
   }
 </script>
 
+<div class="veil" aria-hidden="true"><span></span></div>
 <section class="hero" id="hero" data-hero aria-labelledby="hero-title">
   <div class="container hero__inner">
     <div class="hero__copy">
@@ -115,6 +117,17 @@ const mapLabel = s('hero.map.label', { list: [...nodes.map((n) => name(n.id)), f
 </script>
 
 <style>
+  /* ---- loading: covers the page, under the header, while .home-wait is on ---- */
+  .veil {
+    position: fixed; inset: var(--header-h) 0 0; z-index: 40; display: grid; place-items: center; background: var(--bg);
+    visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0s 0.3s;
+  }
+  :global(.home-wait) .veil { visibility: visible; opacity: 1; transition: none; }
+  :global(.home-wait) { overflow: hidden; }
+  .veil span { width: 9rem; height: 6px; overflow: hidden; background: var(--line); }
+  .veil span::before { content: ''; display: block; height: 100%; background: var(--text); transform-origin: 0 50%; animation: veil 3s cubic-bezier(0.1, 0.6, 0.3, 1) both; }
+  @keyframes veil { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
   .hero {
     position: relative;
     min-height: calc(100svh - var(--header-h));
